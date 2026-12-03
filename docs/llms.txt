@@ -649,6 +649,7 @@ Prices are the prices in Hongdam's shop and change when the shop changes them.
 Notes on our work, newest first: https://hongdam.net/studio/notes/ · Atom https://hongdam.net/studio/feed.xml ·
 JSON Feed https://hongdam.net/studio/feed.json. A note lists its sources at the end.
 
+- 2026-12-04 · When to stop asking a model again: 238 calls instead of 400, and 2 wrong answers passed — https://hongdam.net/studio/notes/vote-stopping-rule-7-calls-certified-wrong-twice/
 - 2026-12-03 · GitHub's pull_request_target block began at 22:45 UTC: blocked runs, green pull requests — https://hongdam.net/studio/notes/github-pull-request-target-blocked-no-check-on-pr/
 - 2026-12-02 · ws ping flood: 1.3 GB in eight seconds; ethers and socket.io-client still pin old ws — https://hongdam.net/studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/
 - 2026-12-01 · Lovable retires Claude Haiku 4.5 on 2 December: requests that set a temperature fail — https://hongdam.net/studio/notes/lovable-haiku-4-5-retires-2-december-temperature-fails/
@@ -660,7 +661,6 @@ JSON Feed https://hongdam.net/studio/feed.json. A note lists its sources at the 
 - 2026-11-25 · Drupal's install.php flaw is exploited; an exact-match block let /install.php/foo through — https://hongdam.net/studio/notes/drupal-install-php-exploited-four-changes-exact-match-misses/
 - 2026-11-24 · Vercel's 20 MiB uploads need 4 GB of memory; Next.js Server Actions still stop at 1 MB — https://hongdam.net/studio/notes/vercel-20-mib-bodies-4-gb-memory-server-actions-1-mb/
 - 2026-11-23 · Workers AI retired 16 models on 20 November: 14 answer 410, two still reply — https://hongdam.net/studio/notes/workers-ai-retired-models-14-answer-410-two-still-reply/
-- 2026-11-22 · The week: Ruby fixes seven memory flaws, Cloudflare versions expire, Supabase merge tokens — https://hongdam.net/studio/notes/week-ruby-seven-fixes-versions-30-days-merge-token/
 
 ## The work
 
