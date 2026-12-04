@@ -1,0 +1,59 @@
+/* How expensive is a broken search bar? (tools/build_searchbar.py): the parts a Studio note does not have.
+   Words stay in --fg and --mut; the bad numbers wear --sig; chart series are three validated hues (dataviz check, light and dark). */
+
+.sb { --s1: #257de0; --s2: #f47230; --s3: #00b894; --c-grid: var(--faint) }
+@media (prefers-color-scheme: dark) { .sb { --s1: #338ced; --s2: #e76624; --s3: #00a888 } }
+
+.sb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 1rem 1.2rem; margin: 2rem 0 .5rem }
+.sb-stat { border-top: 2px solid var(--fg); padding-top: .55rem }
+.sb-stat.hot { border-color: var(--sig) }
+.sb-stat b { display: block; font: 760 clamp(1.9rem, 6vw, 2.6rem)/1.05 var(--s-sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums }
+.sb-stat.hot b { color: var(--sig-t) }
+.sb-stat span { display: block; margin-top: .3rem; color: var(--mut); font-size: .9rem; line-height: 1.4 }
+
+.sb figure.sb-fig { position: relative; margin: 1.6rem 0 1.8rem; padding: 1.1rem 1.1rem .9rem; border: 1px solid var(--faint); border-radius: 6px; background: var(--bg2) }
+.sb-fig svg { display: block; width: 100%; height: auto; overflow: visible }
+.sb-fig svg text { fill: var(--mut); font: 12.5px var(--s-sans) }
+.sb-fig svg text.lab { fill: var(--fg); font-weight: 650 }
+.sb-fig .hit { fill: transparent }
+.sb-fig figcaption { margin-top: .6rem; color: var(--mut); font-size: .88rem; line-height: 1.5 }
+.sb-fig details { margin-top: .5rem; font-size: .9rem }
+.sb-fig summary { cursor: pointer; font: 600 .72rem/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mut) }
+.sb-fig details table { margin-top: .4rem; font-size: .9rem }
+.sb-fig details td:not(:first-child), .sb-fig details th:not(:first-child) { text-align: right }
+.sb-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0 0 .4rem; font-size: .9rem }
+.sb-legend span { display: inline-flex; align-items: center; gap: .45rem }
+.sb-legend i { width: .75rem; height: .75rem; border-radius: 2px }
+.sb-tip { position: absolute; z-index: 2; pointer-events: none; padding: .45rem .65rem; border-radius: 5px; background: var(--fg); color: var(--bg);
+  font-size: .84rem; line-height: 1.4; white-space: nowrap; opacity: 0; transition: opacity .1s }
+
+.sb-fix { padding-left: 1.3rem }
+
+.sb-panel { margin: 1.4rem 0; padding: 1.2rem; border: 1px solid var(--faint); border-radius: 6px; background: var(--bg2) }
+.sb-panel h3 { margin: 0 0 .5rem }
+.sb-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 }
+.sb button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--fg); border-radius: 4px; background: transparent; color: var(--fg);
+  font: 650 .95rem/1.2 var(--s-sans); cursor: pointer }
+.sb button[aria-pressed=true] { background: var(--fg); color: var(--bg) }
+.sb button:focus-visible, .sb input:focus-visible, .sb summary:focus-visible { outline: 3px solid var(--sig); outline-offset: 2px }
+.sb fieldset { margin: 1.1rem 0 0; padding: 0; border: 0 }
+.sb legend { margin-bottom: .4rem; font: 700 .72rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mut) }
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .9rem 1.1rem }
+.sb label { display: block; font-weight: 650; font-size: 1rem }
+.sb label small { display: block; font-weight: 400; color: var(--mut); font-size: .84rem; line-height: 1.35 }
+.sb input[type=number] { width: 100%; margin-top: .3rem; padding: .6rem .7rem; border: 1px solid var(--faint); border-radius: 4px; background: var(--bg);
+  color: var(--fg); font: 16px/1.3 var(--mono); font-variant-numeric: tabular-nums }
+.sb-verdict { margin: 0 0 1rem; font: 740 clamp(1.3rem, 3.6vw, 1.7rem)/1.2 var(--s-sans); letter-spacing: -.025em }
+.sb-verdict .hot { color: var(--sig-t) }
+.sb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .9rem }
+.sb-card { border-top: 2px solid var(--faint); padding-top: .45rem }
+.sb-card.hot { border-color: var(--sig) }
+.sb-card .k { color: var(--mut); font-size: .88rem }
+.sb-card .v { font: 760 clamp(1.5rem, 4.4vw, 2rem)/1.15 var(--s-sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.sb-card.hot .v { color: var(--sig-t) }
+.sb-card .s { color: var(--mut); font-size: .84rem; line-height: 1.35 }
+.sb-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem }
+.sb-note { color: var(--mut); font-size: .88rem }
+.sb-checks label { display: flex; gap: .7rem; align-items: baseline; margin: .7rem 0; font-weight: 400 }
+.sb-checks input { flex: none; width: 1.2rem; height: 1.2rem; accent-color: var(--fg) }
+.sb-sr { position: absolute; left: -9999px }
