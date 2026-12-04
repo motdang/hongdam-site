@@ -55,7 +55,7 @@ BY_PATH = [
     (r"^studio/black-swan/", "tools/build_blackswan.py"),
     (r"^studio/dj/", "tools/build_dj.py"),
     (r"^studio/crypto-safety/", "tools/build_crypto.py"),
-    (r"^studio/broken-search-bar/", "docs/studio/broken-search-bar/ (by hand)"),
+    (r"^studio/broken-search-bar/", "tools/build_searchbar.py"),
     (r"^(?:(?:th|my|zh|de)/)?studio/", "tools/build_studio.py"),
     (r"^(?:(?:th|my|zh|de)/)?ask-nan/", "tools/build_asknan.py"),
     (r"^(?:(?:th|my|zh|de)/)?retreat/", "tools/build_retreat.py"),

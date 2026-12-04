@@ -5,133 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>How expensive is a broken search bar? · Hongdam Studio</title>
-<meta name="description" content="A search box cost US$1,153 in nine weeks. OpenAI's crawler made 87% of the searches, following links our own results pages handed it. The bill, the bots, the fix, and a calculator for your own numbers.">
+<meta name="description" content="A search box cost US$1,153 in nine weeks. OpenAI&#x27;s crawler made 87% of the searches, following links our own results pages handed it. The bill, the bots, the fix, and a calculator for your own numbers.">
 <link rel="canonical" href="https://hongdam.net/studio/broken-search-bar/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="Hongdam Studio notes" href="/studio/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Hongdam Studio notes" href="/studio/feed.json">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/shop.css?v=b6a7dcdd">
+<link rel="stylesheet" href="/assets/studio.css?v=8b82de04">
+<link rel="stylesheet" href="/assets/pond.css?v=714105f4">
+<meta name="theme-color" content="#0E0E10">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hongdam Studio">
-<meta property="og:title" content="How expensive is a broken search bar?">
-<meta property="og:description" content="A search box cost US$1,153 in nine weeks. OpenAI's crawler made 87% of the searches, following links our own results pages handed it. The bill, the bots, the fix, and a calculator for your own numbers.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How expensive is a broken search bar? · Hongdam Studio">
+<meta property="og:description" content="A search box cost US$1,153 in nine weeks. OpenAI&#x27;s crawler made 87% of the searches, following links our own results pages handed it. The bill, the bots, the fix, and a calculator for your own numbers.">
 <meta property="og:url" content="https://hongdam.net/studio/broken-search-bar/">
-<meta name="twitter:card" content="summary">
-<style>
-:root{color-scheme:light dark;--bg:#f7f3e8;--ink:#1b2422;--muted:#4a5a55;--line:#c9d0c8;--grid:#e2e5dc;--panel:#fffdf6;--accent:#13614c;--hot:#b2361f;--soft:#e9efe6;
- --s1:#257de0;--s2:#f47230;--s3:#00b894}
-@media(prefers-color-scheme:dark){:root{--bg:#141b19;--ink:#eef4ed;--muted:#b4c4bc;--line:#3d4d47;--grid:#2a3833;--panel:#1d2824;--accent:#8fdcae;--hot:#ff8f72;--soft:#24332e;
- --s1:#338ced;--s2:#e76624;--s3:#00a888}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 system-ui,-apple-system,sans-serif}
-main{max-width:860px;margin:auto;padding:28px 20px 64px}
-a{color:var(--accent)}
-.eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-h1{font:700 clamp(2.2rem,6.5vw,4rem)/1.03 Georgia,serif;margin:14px 0 14px}
-h2{font:700 clamp(1.4rem,3.4vw,1.8rem)/1.25 Georgia,serif;margin:44px 0 10px}
-h3{font:700 1.15rem/1.3 system-ui,sans-serif;margin:0 0 4px}
-p{margin:.6em 0}
-.lede{font-size:1.2rem}
-.muted{color:var(--muted)}
-.small{font-size:.9rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:26px 0 8px}
-.stat{border-top:3px solid var(--line);padding-top:8px}
-.stat.hot{border-color:var(--hot)}
-.stat .v{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat.hot .v{color:var(--hot)}
-.stat .k{color:var(--muted);font-size:.95rem;line-height:1.35}
-figure{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;position:relative}
-figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;margin:6px 0 2px}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{fill:var(--muted);font:13px system-ui,sans-serif}
-svg text.lab{fill:var(--ink);font-weight:600}
-svg .hit{fill:transparent;cursor:default}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.88rem;line-height:1.35;padding:7px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
-details{margin-top:6px;font-size:.92rem}
-details summary{cursor:pointer;color:var(--accent)}
-table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
-td,th{padding:3px 14px 3px 0;text-align:right}td:first-child,th:first-child{text-align:left}
-th{color:var(--muted);font-weight:600}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
-.presets{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
-button{font:inherit;font-size:1rem;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
-button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-fieldset{border:0;padding:0;margin:18px 0 0}
-legend{font-weight:700;font-size:1.05rem;margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 18px}
-label{display:block;font-weight:600}
-label small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;line-height:1.35}
-input[type=number]{font:inherit;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-.verdict{font:700 clamp(1.3rem,3.4vw,1.8rem)/1.25 Georgia,serif;margin:0 0 14px}
-.verdict .hot{color:var(--hot)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.card{border-top:3px solid var(--line);padding-top:8px}
-.card.hot{border-color:var(--hot)}
-.card .k{color:var(--muted);font-size:.95rem}
-.card .v{font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
-.card.hot .v{color:var(--hot)}
-.card .s{color:var(--muted);font-size:.9rem}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.checks label{display:flex;gap:12px;align-items:baseline;font-weight:400;margin:12px 0}
-.checks input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
-.checks b{font-weight:650}
-ol.fix{padding-left:1.3em}ol.fix li{margin:.5em 0}
-footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:.95rem}
-.sr{position:absolute;left:-9999px}
-</style>
+<meta property="og:image" content="https://hongdam.net/og/studio/front.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="How expensive is a broken search bar?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How expensive is a broken search bar? · Hongdam Studio">
+<meta name="twitter:description" content="A search box cost US$1,153 in nine weeks. OpenAI&#x27;s crawler made 87% of the searches, following links our own results pages handed it. The bill, the bots, the fix, and a calculator for your own numbers.">
+<meta name="twitter:image" content="https://hongdam.net/og/studio/front.jpg">
+<meta name="twitter:image:alt" content="How expensive is a broken search bar?">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hongdam.net/studio/#org","name":"Hongdam Studio","alternateName":"หงส์ดำ สตูดิโอ","url":"https://hongdam.net/studio/","parentOrganization":{"@id":"https://hongdam.net/#org"},"email":"nan@motdang.net","address":{"@type":"PostalAddress","addressLocality":"Chiang Rai","addressCountry":"TH"},"knowsAbout":["vibe coding","web security","large language models","machine learning","workflow automation"]},{"@type":"BlogPosting","@id":"https://hongdam.net/studio/broken-search-bar/","url":"https://hongdam.net/studio/broken-search-bar/","headline":"How expensive is a broken search bar?","description":"A search box cost US$1,153 in nine weeks. OpenAI's crawler made 87% of the searches, following links our own results pages handed it. The bill, the bots, the fix, and a calculator for your own numbers.","datePublished":"2026-12-04","inLanguage":"en","author":{"@id":"https://hongdam.net/studio/#org"},"publisher":{"@id":"https://hongdam.net/studio/#org"}}]}</script>
+<meta property="article:published_time" content="2026-12-04">
+<link rel="stylesheet" href="/assets/searchbar.css?v=db451be5">
 </head>
-<body>
-<main>
-<header>
-<div class="eyebrow"><a href="/studio/">Hongdam Studio</a> · Cloud costs · 4 December 2026</div>
+<body class="studio s-notepage">
+<header class="top"><a class="brand" href="/"><doodle-dingbat class="db mark" name="hongsa" play="loop" aria-hidden="true"></doodle-dingbat><span class="wm">Hongdam</span> <span class="wm-th" lang="th">หงส์ดำ</span></a><a class="line" href="https://line.me/R/ti/p/@964yxgnk">LINE</a></header>
+<div class="s-room">
+<nav class="s-bar" aria-label="Hongdam Studio"><a class="s-name" href="/studio/"><b>Hongdam</b> <span>Studio</span></a><ul><li><a href="/studio/#practices">Services</a></li><li><a href="/studio/notes/">Notes</a></li><li><a href="/studio/#work">Our work</a></li><li><a href="/studio/#contact">Contact</a></li></ul></nav>
+</div>
+<main id="main" class="s-wrap"><article class="s-note sb" style="--line:var(--c-fix)">
+<p class="s-meta"><span class="s-beat">Cloud costs</span> · <time datetime="2026-12-04">4 December 2026</time> · 5 minutes to read</p>
 <h1>How expensive is a broken search bar?</h1>
-<p class="lede">The search box on motdang.net cost us US$1,153 in nine weeks. People used it about 115 times. OpenAI's crawler used it 3.2 million times, following links our own results pages handed it.</p>
-</header>
-
-<div class="stats">
-<div class="stat hot"><div class="v">$1,153</div><div class="k">database reads for search, October to 4 December</div></div>
-<div class="stat"><div class="v">3.7M</div><div class="k">searches, 20 September to 4 December</div></div>
-<div class="stat"><div class="v">87%</div><div class="k">of them by GPTBot, OpenAI's crawler</div></div>
-<div class="stat"><div class="v">~115</div><div class="k">searches typed by people</div></div>
+<p class="s-dek">The search box on motdang.net cost us US$1,153 in nine weeks. People used it about 115 times. OpenAI&#x27;s crawler used it 3.2 million times, following links our own results pages handed it.</p>
+<p class="share-row"><button class="share" type="button" data-share=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button></p>
+<div class="sb-stats">
+<div class="sb-stat hot"><b>$1,153</b><span>database reads for search, October to 4 December</span></div>
+<div class="sb-stat"><b>3.7M</b><span>searches, 20 September to 4 December</span></div>
+<div class="sb-stat"><b>87%</b><span>of them by GPTBot, OpenAI's crawler</span></div>
+<div class="sb-stat"><b>~115</b><span>searches typed by people</span></div>
 </div>
 
+<div class="s-body">
 <h2>The bill went up 50 times in two months</h2>
-<p>Search runs on Cloudflare D1, a database billed by the row: every row a query reads counts, at US$0.001 per million rows past 25 billion a month. In September search cost $16. In November it cost $863, while every other service on the account cost about $25.</p>
-<figure id="fBill">
-<svg id="cBill" viewBox="0 0 800 300" role="img" aria-labelledby="dBill"><desc id="dBill">Bar chart of D1 search charges by month: September $16, October $200, November $863, December 1 to 4 $90.</desc></svg>
+<p>Search on motdang.net runs on Cloudflare D1, a database billed by the row: every row a query reads counts, at US$0.001 per million rows past 25 billion a month. In September search cost $16. In November it cost $863, while every other service on the account cost about $25.</p>
+</div>
+<figure class="sb-fig">
+<svg id="cBill" role="img" aria-labelledby="dBill"><desc id="dBill">Bar chart of D1 search charges by month: September $16, October $200, November $863, December 1 to 4 $90.</desc></svg>
 <figcaption>D1 charges for search by month, US$. December covers 1 to 4 December, up to the fix.</figcaption>
 <details><summary>Table</summary><table id="tBill"></table></details>
 </figure>
 
+<div class="s-body">
 <h2>It started on 18 October</h2>
 <p>Before that week, search got a few hundred visits a week. Then GPTBot arrived and stayed at about half a million a week. Amazonbot joined a week later and left in mid-November.</p>
-<figure id="fWeek">
-<div class="legend" id="lWeek"></div>
-<svg id="cWeek" viewBox="0 0 800 330" role="img" aria-labelledby="dWeek"><desc id="dWeek">Stacked bar chart of searches a week by GPTBot, Amazonbot and other bots, 20 September to 29 November. Near zero until the week of 18 October, then about 600,000 a week.</desc></svg>
+</div>
+<figure class="sb-fig">
+<div class="sb-legend" id="lWeek"></div>
+<svg id="cWeek" role="img" aria-labelledby="dWeek"><desc id="dWeek">Stacked bar chart of searches a week by GPTBot, Amazonbot and other bots, 20 September to 29 November. Near zero until the week of 18 October, then about 600,000 a week.</desc></svg>
 <figcaption>Searches on motdang.net/find a week, from the site's own request log. People made 14 to 260 a week, apart from 1,465 in the week of 18 October: too few to see at this scale. The last week runs to 4 December.</figcaption>
 <details><summary>Table</summary><table id="tWeek"></table></details>
 </figure>
 
+<div class="s-body">
 <h2>We invited it in</h2>
 <p>A search results page on motdang.net links to its own variations: filter by site, by date, by type, by section, by "has photos" or "has hours", clear the filters, page 2, page 3. Each variation is a new results page with its own set of links. The set of search addresses never ends.</p>
 <p>The page told crawlers <code>noindex,follow</code>: don't list this page, but do follow its links. Our robots.txt, the file crawlers read for where they may go, allowed <code>/find</code>. GPTBot did as told. Every address it followed ran a full database search, and by the end of November each search read about five times more rows than at the start, most of them spent counting every match to print a total.</p>
-<figure>
-<svg id="cTrap" viewBox="0 0 800 250" role="img" aria-labelledby="dTrap"><desc id="dTrap">Diagram: one results page links to six filtered pages; each of those links to six more, giving 36, then 216, then 1,296 addresses, each one a database search.</desc></svg>
+</div>
+<figure class="sb-fig">
+<svg id="cTrap" role="img" aria-labelledby="dTrap"><desc id="dTrap">Diagram: one results page links to six filtered pages; each of those links to six more, giving 36, then 216, then 1,296 addresses, each one a database search.</desc></svg>
 <figcaption>Six links a page, four steps deep: 1,555 searches from one starting page. Ours had more than six links a page.</figcaption>
 </figure>
 
+<div class="s-body">
 <h2>Who ran up the bill</h2>
 <p>Splitting each month's charge by who made the searches:</p>
-<figure id="fWho">
-<svg id="cWho" viewBox="0 0 800 230" role="img" aria-labelledby="dWho"><desc id="dWho">Horizontal bar chart of search cost by visitor: GPTBot about $1,006, Amazonbot about $129, all other bots about $17, people under $1.</desc></svg>
+</div>
+<figure class="sb-fig">
+<svg id="cWho" role="img" aria-labelledby="dWho"><desc id="dWho">Horizontal bar chart of search cost by visitor: GPTBot about $1,006, Amazonbot about $129, all other bots about $17, people under $1.</desc></svg>
 <figcaption>US$, October to 4 December. Each month's D1 search charge is split by share of searches, so this assumes every search read about the same number of rows.</figcaption>
 <details><summary>Table</summary><table id="tWho"></table></details>
 </figure>
 
+<div class="s-body">
 <h2>What we changed on 4 December</h2>
-<ol class="fix">
+<ol class="sb-fix">
 <li><b>A capped count.</b> The results page counts up to 1,000 matches and prints "1,000+" past that. A search now reads at most about 4,600 rows instead of up to 95,000.</li>
 <li><b>A gate for machines.</b> A browser searches as before. A crawler without a key gets a 402 ("payment required") page showing its own searches over the last 1, 7 and 30 days and its share of November's bill. The price for a key is US$0.01 a search.</li>
 <li><b>Next:</b> <code>Disallow: /find</code> in robots.txt, and filter links that crawlers are told not to follow.</li>
@@ -140,53 +103,55 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-si
 
 <h2>Try your own numbers</h2>
 <p>A per-row or per-request bill turns a small mistake into a large one. Put in what one action costs you and see what a bad month does.</p>
-<section class="panel" aria-labelledby="h-in">
+</div>
+
+<section class="sb-panel" aria-labelledby="h-in">
 <h3 id="h-in">Your numbers</h3>
-<div class="presets" role="group" aria-label="Start from">
+<div class="sb-presets" role="group" aria-label="Start from">
 <button type="button" data-preset="ours" aria-pressed="true">Our November</button>
 <button type="button" data-preset="swarm">A bot swarm for a weekend</button>
 <button type="button" data-preset="loop">A retry loop overnight</button>
 </div>
-<p class="muted small" id="presetNote"></p>
+<p class="sb-note" id="presetNote"></p>
 <fieldset>
 <legend>A normal day</legend>
-<div class="grid">
-<label>Actions a day<small>searches, page loads, jobs</small><input id="n" type="number" min="0" step="any"></label>
-<label>Units per action<small>rows read, requests, tokens: whatever you are billed for</small><input id="u" type="number" min="0" step="any"></label>
-<label>Price per million units (USD)<small>beyond the free allowance</small><input id="p" type="number" min="0" step="any"></label>
-<label>Free units a month<small>the plan's included allowance</small><input id="f" type="number" min="0" step="any"></label>
+<div class="sb-grid">
+<label>Actions a day<small>searches, page loads, jobs</small><input id="n" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Units per action<small>rows read, requests, tokens: whatever you are billed for</small><input id="u" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Price per million units (USD)<small>beyond the free allowance</small><input id="p" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Free units a month<small>the plan's included allowance</small><input id="f" type="number" min="0" step="any" inputmode="decimal"></label>
 </div>
 </fieldset>
 <fieldset>
 <legend>The bad stretch</legend>
-<div class="grid">
-<label>Traffic ×<small>more visitors or bots</small><input id="tm" type="number" min="0" step="any"></label>
-<label>Work per action ×<small>heavier query, retries, fan-out</small><input id="wm" type="number" min="0" step="any"></label>
-<label>Hours until someone notices<small>720 = the whole month</small><input id="h" type="number" min="0" max="720" step="any"></label>
-<label>Monthly budget (USD)<input id="b" type="number" min="0" step="any"></label>
+<div class="sb-grid">
+<label>Traffic ×<small>more visitors or bots</small><input id="tm" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Work per action ×<small>heavier query, retries, fan-out</small><input id="wm" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Hours until someone notices<small>720 = the whole month</small><input id="h" type="number" min="0" max="720" step="any" inputmode="decimal"></label>
+<label>Monthly budget (USD)<small>what you would accept</small><input id="b" type="number" min="0" step="any" inputmode="decimal"></label>
 </div>
 </fieldset>
 </section>
 
-<section class="panel" aria-labelledby="h-out" aria-live="polite">
-<h3 id="h-out" class="sr">Result</h3>
-<p class="verdict" id="verdict">—</p>
-<div class="cards">
-<div class="card"><div class="k">A normal month</div><div class="v" id="oNormal">—</div><div class="s" id="sNormal"></div></div>
-<div class="card hot"><div class="k">This month</div><div class="v" id="oBad">—</div><div class="s" id="sBad"></div></div>
-<div class="card"><div class="k">Budget gone after</div><div class="v" id="oWhen">—</div><div class="s" id="sWhen"></div></div>
-<div class="card"><div class="k">Budget breaks at</div><div class="v" id="oBreak">—</div><div class="s" id="sBreak"></div></div>
+<section class="sb-panel sb-fig" aria-labelledby="h-out" aria-live="polite">
+<h3 id="h-out" class="sb-sr">Result</h3>
+<p class="sb-verdict" id="verdict">—</p>
+<div class="sb-cards">
+<div class="sb-card"><div class="k">A normal month</div><div class="v" id="oNormal">—</div><div class="s" id="sNormal"></div></div>
+<div class="sb-card hot"><div class="k">This month</div><div class="v" id="oBad">—</div><div class="s" id="sBad"></div></div>
+<div class="sb-card"><div class="k">Budget gone after</div><div class="v" id="oWhen">—</div><div class="s" id="sWhen"></div></div>
+<div class="sb-card"><div class="k">Budget breaks at</div><div class="v" id="oBreak">—</div><div class="s" id="sBreak"></div></div>
 </div>
-<svg id="chart" viewBox="0 0 860 300" role="img" aria-labelledby="chartDesc" style="margin-top:18px"><desc id="chartDesc">Spend through the month.</desc></svg>
-<p class="muted small">Spend through a 30-day month: dashed is a normal month, solid is this month, the flat line is your budget. The bad stretch starts on day 1, so the free allowance takes some of it. Taxes, plan fees and other products are left out.</p>
-<div class="row">
+<svg id="chart" role="img" aria-labelledby="chartDesc" style="margin-top:1.1rem"><desc id="chartDesc">Spend through the month against the budget.</desc></svg>
+<p class="sb-note">Spend through a 30-day month: dashed is a normal month, red is this month, the flat line is your budget. The bad stretch starts on day 1, so the free allowance takes some of it. Taxes, plan fees and other products are left out.</p>
+<div class="sb-row">
 <button type="button" id="copyLink">Copy a link to these numbers</button>
 <button type="button" id="copySum">Copy a summary</button>
-<span id="copyStatus" class="muted" role="status"></span>
+<span id="copyStatus" class="sb-note" role="status"></span>
 </div>
 </section>
 
-<section class="panel checks" aria-labelledby="h-check">
+<section class="sb-panel sb-checks" aria-labelledby="h-check">
 <h3 id="h-check">Before you ship it</h3>
 <label><input type="checkbox"><span><b>Price one action.</b> Count what a single request reads and writes, not just how many requests come in.</span></label>
 <label><input type="checkbox"><span><b>Cap the work.</b> Put a limit on rows, retries and fan-out per action. Exact totals (a count of every match) are often the expensive part.</span></label>
@@ -194,170 +159,21 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-si
 <label><input type="checkbox"><span><b>Find out who is calling.</b> Log the user agent on expensive routes and look at it weekly.</span></label>
 <label><input type="checkbox"><span><b>Set an alert below the budget.</b> An alert at half our budget would have fired within days of GPTBot arriving.</span></label>
 <label><input type="checkbox"><span><b>Write down the off switch.</b> Who turns it off, how, and how to roll back.</span></label>
-<p id="checkStatus" class="muted"></p>
+<p id="checkStatus" class="sb-note"></p>
 </section>
 
-<footer>
-<p>Want someone to look over your app's bill and code? Hongdam does this under <a href="/buy/?c=vibe">Finish my vibe code: check</a>; the shop shows the current price and scope.</p>
-<p><a href="https://developers.cloudflare.com/d1/platform/pricing/">Cloudflare D1 pricing</a> · <a href="https://developers.cloudflare.com/billing/manage/spend-management/">Cloudflare spending limits</a> · <a href="https://platform.openai.com/docs/bots">OpenAI's crawlers</a></p>
-</footer>
+<div class="s-body">
+<p>Want someone to look over your app's bill and code? We do this under <a href="/buy/?c=vibe">Finish my vibe code: check</a>; the shop shows the current price and scope.</p>
+<p class="sb-note"><a href="https://developers.cloudflare.com/d1/platform/pricing/">Cloudflare D1 pricing</a> · <a href="https://developers.cloudflare.com/billing/manage/spend-management/">Cloudflare spending limits</a> · <a href="https://platform.openai.com/docs/bots">OpenAI's crawlers</a></p>
+</div>
+</article>
 </main>
-
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const usd=(x,d)=>{if(!isFinite(x))return '—';d=d??(Math.abs(x)<10?2:0);return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d}).format(x)};
-const fmt=x=>Math.round(x).toLocaleString('en-US');
-const NS='http://www.w3.org/2000/svg';
-const el=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
-/* bar with 4px rounded top, square at the baseline */
-const barPath=(x,y,w,h,r=4)=>{r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
-const hbarPath=(x,y,w,h,r=4)=>{r=Math.min(r,w,h/2);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
-function tipFor(fig){let t=fig.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';fig.appendChild(t)}return t}
-function hover(svg,node,html){const fig=svg.closest('figure');const t=tipFor(fig);
- const show=e=>{t.innerHTML=html;t.style.opacity=1;const r=fig.getBoundingClientRect();let x=e.clientX-r.left+12,y=e.clientY-r.top-12-t.offsetHeight;if(x+t.offsetWidth>r.width)x=r.width-t.offsetWidth-4;t.style.left=x+'px';t.style.top=Math.max(0,y)+'px'};
- node.addEventListener('pointermove',show);node.addEventListener('pointerleave',()=>t.style.opacity=0)}
-function table(id,head,rows){$(id).innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}
-function niceMax(v){const p=10**Math.floor(Math.log10(v));for(const m of [1,2,2.5,5,10])if(m*p>=v)return m*p}
-
-/* ---- 1. bill by month ---- */
-(function(){
- const D=[['September',16.24],['October',199.72],['November',862.89],['1–4 December',89.96]];
- const svg=$('cBill'),W=800,H=300,L=56,R=10,T=24,B=34,cw=W-L-R,ch=H-T-B,top=1000;
- const y=v=>T+ch-v/top*ch;
- for(let v=0;v<=top;v+=250){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v?'var(--grid)':'var(--line)'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},'$'+v.toLocaleString('en-US')))}
- const slot=cw/D.length,bw=Math.min(110,slot*.55);
- D.forEach(([m,v],i)=>{const x=L+slot*i+(slot-bw)/2;
-  svg.append(el('path',{d:barPath(x,y(v),bw,y(0)-y(v)),fill:i===2?'var(--hot)':'var(--accent)'}));
-  svg.append(el('text',{x:x+bw/2,y:y(v)-8,'text-anchor':'middle',class:'lab'},usd(v,0)));
-  svg.append(el('text',{x:x+bw/2,y:H-10,'text-anchor':'middle'},m));
-  const hit=el('rect',{x:L+slot*i,y:T,width:slot,height:ch,class:'hit'});svg.append(hit);
-  hover(svg,hit,`<b>${m}</b><br>${usd(v,2)} for search reads`)});
- table('tBill',['Month','US$'],D.map(([m,v])=>[m,usd(v,2)]));
-})();
-
-/* ---- 2. searches a week, stacked ---- */
-(function(){
- const S=[['GPTBot','--s1'],['Amazonbot','--s2'],['Other bots','--s3']];
- const W8=[['20 Sep',0,21,127,256],['27 Sep',0,2,605,106],['4 Oct',0,0,346,59],['11 Oct',0,0,3054,37],['18 Oct',521145,8413,8773,1465],['25 Oct',474636,129493,5183,137],['1 Nov',497487,134516,4674,14],['8 Nov',482130,129296,2216,99],['15 Nov',458456,14846,1223,67],['22 Nov',459754,5263,16888,193],['29 Nov',333700,176,16554,67]];
- $('lWeek').innerHTML=S.map(([n,c])=>`<span><i style="background:var(${c})"></i>${n}</span>`).join('');
- const svg=$('cWeek'),W=800,H=330,L=60,R=10,T=14,B=34,cw=W-L-R,ch=H-T-B,top=700000;
- const y=v=>T+ch-v/top*ch;
- for(let v=0;v<=top;v+=100000){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v?'var(--grid)':'var(--line)'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v?(v/1000)+'k':'0'))}
- const slot=cw/W8.length,bw=Math.min(44,slot*.7);
- W8.forEach((r,i)=>{const x=L+slot*i+(slot-bw)/2;let acc=0;const vals=[r[1],r[2],r[3]];
-  const lastIdx=vals.map((v,k)=>v>0?k:-1).filter(k=>k>=0).pop();
-  vals.forEach((v,k)=>{if(!v)return;const y0=y(acc),y1=y(acc+v);acc+=v;let h=y0-y1-(k?2:0);if(h<=0)return;
-   svg.append(el('path',{d:k===lastIdx?barPath(x,y1,bw,h):`M${x},${y1}h${bw}v${h}h${-bw}Z`,fill:`var(${S[k][1]})`}))});
-  if(i%2===0||i===W8.length-1)svg.append(el('text',{x:x+bw/2,y:H-10,'text-anchor':'middle'},r[0]));
-  const hit=el('rect',{x:L+slot*i,y:T,width:slot,height:ch,class:'hit'});svg.append(hit);
-  hover(svg,hit,`<b>Week of ${r[0]}</b><br>GPTBot ${fmt(r[1])}<br>Amazonbot ${fmt(r[2])}<br>Other bots ${fmt(r[3])}<br>People ${fmt(r[4])}`)});
- const xi=L+slot*4+slot/2;svg.append(el('line',{x1:xi,x2:xi,y1:y(640000),y2:y(560000),stroke:'var(--muted)'}));
- svg.append(el('text',{x:xi-6,y:y(650000),'text-anchor':'end',class:'lab'},'18 Oct: GPTBot arrives'));
- table('tWeek',['Week of','GPTBot','Amazonbot','Other bots','People'],W8.map(r=>[r[0],...r.slice(1).map(fmt)]));
-})();
-
-/* ---- 3. the crawl trap ---- */
-(function(){
- const svg=$('cTrap'),cols=[{x:70,n:1,label:'1 page'},{x:260,n:6,label:'6'},{x:450,n:36,label:'36'},{x:640,n:216,label:'216'}];
- const H=210,T=10;
- const pos=c=>{const k=Math.min(c.n,36);return Array.from({length:k},(_,i)=>T+(i+.5)*H/k)};
- cols.forEach((c,ci)=>{const ys=pos(c);
-  if(ci){const prev=pos(cols[ci-1]);ys.forEach((yy,i)=>{const py=prev[Math.floor(i*prev.length/ys.length)];svg.append(el('line',{x1:cols[ci-1].x,y1:py,x2:c.x,y2:yy,stroke:'var(--line)'}))})}
-  ys.forEach(yy=>svg.append(el('circle',{cx:c.x,cy:yy,r:ci===0?9:ci===1?6:ci===2?2.4:1.5,fill:ci===0?'var(--accent)':'var(--s1)'})));
-  svg.append(el('text',{x:c.x,y:H+34,'text-anchor':'middle',class:'lab'},c.label));
- });
- svg.append(el('text',{x:740,y:T+H/2-6,'text-anchor':'middle',class:'lab'},'1,296'));
- svg.append(el('text',{x:740,y:T+H/2+14,'text-anchor':'middle'},'and on'));
- svg.append(el('text',{x:70,y:T+H/2+30,'text-anchor':'middle'},'/find?q=…'));
-})();
-
-/* ---- 4. who paid ---- */
-(function(){
- const D=[['GPTBot (OpenAI)',1006,'--s1'],['Amazonbot',129,'--s2'],['Other bots',17,'--s3'],['People',0.5,'--muted']];
- const svg=$('cWho'),W=800,L=150,R=80,T=10,rowH=52,bh=26,cw=W-L-R,top=1100;
- const x=v=>L+v/top*cw;
- svg.append(el('line',{x1:L,x2:L,y1:T,y2:T+rowH*D.length,stroke:'var(--line)'}));
- D.forEach(([n,v,c],i)=>{const yy=T+i*rowH+(rowH-bh)/2;
-  svg.append(el('text',{x:L-10,y:yy+bh/2+5,'text-anchor':'end',class:'lab'},n));
-  const w=Math.max(2,x(v)-L);svg.append(el('path',{d:hbarPath(L,yy,w,bh),fill:`var(${c})`}));
-  svg.append(el('text',{x:L+w+8,y:yy+bh/2+5},v<1?'under $1':'≈ '+usd(v,0)));
-  const hit=el('rect',{x:0,y:T+i*rowH,width:W,height:rowH,class:'hit'});svg.append(hit);
-  hover(svg,hit,`<b>${n}</b><br>${v<1?'under $1':'about '+usd(v,0)}`)});
- svg.setAttribute('viewBox',`0 0 ${W} ${T+rowH*D.length+10}`);
- table('tWho',['Who','Oct','Nov','1–4 Dec','Total'],[['GPTBot','$173','$748','$86','≈ $1,006'],['Amazonbot','$24','$105','—','≈ $129'],['Other bots','$3','$10','$4','≈ $17'],['People','<$1','<$1','<$1','under $1']]);
-})();
-
-/* ---- calculator ---- */
-const F=['n','u','p','f','tm','wm','h','b'];
-const PRESETS={
- ours:{v:{n:600000,u:2200,p:0.001,f:25e9,tm:1,wm:22,h:720,b:50},
-  note:'Cloudflare D1 rows read, $0.001 per million beyond 25 billion a month. About 600,000 searches a day. After the fix a search reads about 2,200 rows on average; in November it read about 48,000, roughly 29 billion rows a day.'},
- swarm:{v:{n:600000,u:2200,p:0.001,f:25e9,tm:50,wm:1,h:48,b:50},
-  note:'Same search after the fix, then 50 times the traffic from Friday night to Sunday night.'},
- loop:{v:{n:600000,u:2200,p:0.001,f:25e9,tm:1,wm:200,h:10,b:50},
-  note:'Same search, but a client retries each failed request 200 times for ten hours before anyone wakes up.'}
-};
-const big=x=>{const a=Math.abs(x);if(a>=1e12)return +(x/1e12).toPrecision(3)+' trillion';if(a>=1e9)return +(x/1e9).toPrecision(3)+' billion';if(a>=1e6)return +(x/1e6).toPrecision(3)+' million';return Math.round(x).toLocaleString('en-US')};
-const dur=hrs=>{if(hrs<1)return Math.max(1,Math.round(hrs*60))+' min';if(hrs<48)return +hrs.toPrecision(2)+' h';return +(hrs/24).toPrecision(2)+' days'};
-const H=720;let summary='';
-function read(){const o={};for(const k of F){const x=$(k);if(x.value.trim()===''||!x.checkValidity())return null;o[k]=Number(x.value)}return o}
-function fill(v){for(const k of F)$(k).value=v[k]}
-function calc(){
- const v=read();
- if(!v){['oNormal','oBad','oWhen','oBreak'].forEach(i=>$(i).textContent='—');$('verdict').textContent='Fill in every box with a number of zero or more (hours: 720 at most).';$('chart').innerHTML='';summary='';return}
- const {n,u,p,f,tm,wm,h,b}=v;
- const base=n*u/24, bad=base*tm*wm;
- const unitsAt=t=>t<=h?bad*t:bad*h+base*(t-h);
- const cost=U=>Math.max(0,U-f)*p/1e6;
- const normalMonth=cost(base*H), badMonth=cost(unitsAt(H)), extra=badMonth-normalMonth;
- const need=b*1e6/(p||Infinity)+f; let when=Infinity;
- if(p>0){ if(bad*h>=need) when=bad>0?need/bad:Infinity; else if(base>0) when=h+(need-bad*h)/base; if(when>H) when=Infinity }
- let brk=NaN; const perT=base*wm*h, rest=base*(H-h);
- if(p>0&&perT>0) brk=(need-rest)/perT;
- $('oNormal').textContent=usd(normalMonth);
- $('sNormal').textContent=big(base*24)+' units a day';
- $('oBad').textContent=usd(badMonth);
- $('sBad').textContent=extra>0?usd(extra)+' more than normal':'same as normal';
- $('oWhen').textContent=when===Infinity?'—':dur(when);
- $('sWhen').textContent=when===Infinity?'the month ends first':'from the 1st of the month';
- if(isNaN(brk)){$('oBreak').textContent='—';$('sBreak').textContent='no bad stretch to scale'}
- else if(brk<=0){$('oBreak').textContent='already';$('sBreak').textContent='a normal month alone is over budget'}
- else if(brk<1){$('oBreak').textContent=Math.max(1,Math.round(brk*100))+'%';$('sBreak').textContent='of normal traffic, at this work ×'}
- else{$('oBreak').textContent=(brk<10?+brk.toPrecision(2):Math.round(brk).toLocaleString('en-US'))+'× traffic';$('sBreak').textContent='at this work × and these hours'}
- const over=badMonth-b;
- $('verdict').innerHTML=normalMonth>b?'A normal month is already <span class="hot">'+usd(normalMonth-b)+' over</span> budget.'
-  :over>0?'This month costs <span class="hot">'+usd(badMonth)+'</span>, '+(b>0?(badMonth/b>=2?Math.round(badMonth/b)+' times':usd(over)+' over')+' your budget.':'over a zero budget.')
-  :'This month stays inside budget, '+usd(-over)+' to spare.';
- draw(unitsAt,cost,base,b,h,Math.max(badMonth,normalMonth,b));
- summary=`Cloud cost stress test\nNormal: ${big(n)} actions/day × ${big(u)} units, $${p}/M units, ${big(f)} free a month\nBad stretch: traffic ×${tm}, work ×${wm}, ${h} h until noticed\nNormal month: ${usd(normalMonth)}\nThis month: ${usd(badMonth)}\nBudget ${usd(b)}: ${when===Infinity?'not used up':'gone after '+dur(when)}\n${location.href.split('#')[0]}#${hash(v)}`;
- history.replaceState(null,'','#'+hash(v));
-}
-function draw(unitsAt,cost,base,b,h,top){
- const W=860,Ht=300,L=70,R=20,T=16,B=36,cw=W-L-R,ch=Ht-T-B;top=niceMax(top*1.05)||1;
- const x=t=>L+t/H*cw,y=c=>T+ch-c/top*ch;
- const pts=fn=>{let s='';for(let t=0;t<=H;t+=6)s+=(t?'L':'M')+x(t).toFixed(1)+' '+y(fn(t)).toFixed(1);return s};
- let g='';
- for(let i=0;i<=4;i++){const c=top*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(c)}" y2="${y(c)}" stroke="${i?'var(--grid)':'var(--line)'}" stroke-width="1"/><text x="${L-8}" y="${y(c)+4}" text-anchor="end">${usd(c)}</text>`}
- for(const d of [1,8,15,22,30])g+=`<text x="${x((d-1)*24+(d===30?24:0))}" y="${Ht-12}" text-anchor="middle">day ${d}</text>`;
- if(h>0&&h<H)g+=`<rect x="${L}" y="${T}" width="${x(h)-L}" height="${ch}" fill="var(--hot)" opacity=".07"/><text x="${Math.min(x(h)+6,W-R-80)}" y="${T+16}">noticed</text>`;
- g+=`<line x1="${L}" x2="${W-R}" y1="${y(b)}" y2="${y(b)}" stroke="var(--accent)" stroke-width="2"/><text x="${W-R}" y="${y(b)-6}" text-anchor="end" style="fill:var(--accent)">budget ${usd(b)}</text>`;
- g+=`<path d="${pts(t=>cost(base*t))}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>`;
- g+=`<path d="${pts(t=>cost(unitsAt(t)))}" fill="none" stroke="var(--hot)" stroke-width="2.5"/>`;
- $('chart').innerHTML='<desc id="chartDesc">Spend through the month against the budget.</desc>'+g;
-}
-const hash=v=>F.map(k=>k+'='+v[k]).join('&');
-function fromHash(){const q=new URLSearchParams(location.hash.slice(1));if(!F.every(k=>q.has(k)))return false;const v={};F.forEach(k=>v[k]=q.get(k));fill(v);return true}
-function pick(name){document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.preset===name));const P=PRESETS[name];$('presetNote').textContent=P?P.note:'Your own numbers.';if(P)fill(P.v);calc()}
-document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.preset)));
-F.forEach(k=>$(k).addEventListener('input',()=>{document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('presetNote').textContent='Your own numbers.';calc()}));
-async function copy(text,msg){try{await navigator.clipboard.writeText(text);$('copyStatus').textContent=msg}catch{$('copyStatus').textContent='This browser blocked the clipboard.'}}
-$('copyLink').addEventListener('click',()=>copy(location.href,'Link copied.'));
-$('copySum').addEventListener('click',()=>copy(summary,'Summary copied.'));
-const boxes=[...document.querySelectorAll('.checks input')];
-const tally=()=>$('checkStatus').textContent=boxes.filter(x=>x.checked).length+' of '+boxes.length+' ticked.';
-boxes.forEach(x=>x.addEventListener('change',tally));tally();
-if(fromHash()){$('presetNote').textContent='Numbers from the link.';document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));calc()}else pick('ours');
-</script>
+<footer><p>Pay with PromptPay from any Thai bank app, or PayPal, Wise or bitcoin Lightning from anywhere.</p><p>Hongdam หงส์ดำ · Chiang Rai, Thailand · <a href="mailto:nan@motdang.net">nan@motdang.net</a> · <a href="https://line.me/R/ti/p/@964yxgnk">LINE @964yxgnk</a></p><p><a href="/portfolio/">Our work</a> · <a href="/tasks">Post a job on the task board</a> · For AI assistants: <a href="/llms.txt">llms.txt</a> · Crypto to baht: <a href="https://offrampt.net/">offrampt.net</a></p></footer>
+<script type="application/json" id="shop">{"lang": "en", "langs": ["en", "th", "my", "zh", "de"], "front": false, "home": "/", "lineUrl": "https://line.me/R/ti/p/@964yxgnk", "ui": {"title": "Hongdam — we do the work for you · Chiang Rai", "desc": "We make phone calls in Thai, book repairs, translate documents, build websites, arrange shipping and more. Pick a service, pay, and we start.", "lede": "We make phone calls in Thai, book repairs, translate documents, build websites, arrange shipping and more.", "tagline": "We do the work for you. Pick a service, pay, and we start.", "place": "We work in Chiang Rai and Chiang Mai, Thailand.", "how": ["1 Pick a service", "2 Pay", "3 We start work"], "language": "Language", "search": "What do you need?", "searchPh": "plumber, translation, website, Grab…", "popular": "Popular services", "cats": "All our services, by topic", "buy": "Buy", "book": "Book", "open": "Open", "go": "Go to site", "free": "Free", "from": "from {p}", "notHere": "Not on the list? Write to us, in any language.", "askBtn": "Write to us", "askH": "What do you need?", "askWhat": "Tell us what you need, in any language.", "send": "Send", "asked": "Sent. We reply using the LINE ID, phone number or email you gave us.", "home": "All services", "noresult": "Nothing found. Write to us on LINE.", "nocard": "We could not find that service. Pick one from the list.", "noscript": "Please turn on JavaScript in your browser to use this page. You can also message us on LINE.", "payMethods": "Pay with PromptPay (the Thai bank QR payment) in any Thai bank app. From another country, pay with PayPal or Wise.", "where": "Hongdam หงส์ดำ · Chiang Rai, Thailand", "portfolio": "Our work", "tasks": "Post a job on the task board", "llms": "For AI assistants", "choose": "Choose", "qty": "How many", "total": "Total", "half": "Pay half now ({now}). Pay the rest when the work is done.", "reach": "Your LINE ID, phone or email", "note": "Anything we should know (you may leave this empty)", "next": "Continue to payment", "sending": "Sending…", "order": "Order", "payNow": "Pay now", "payHalf": "Pay half now", "pp": "PromptPay · any Thai bank app", "scan": "Scan with your bank app. Your app shows who receives the money before you pay. Then upload your payment slip (the receipt from your bank app).", "slip": "Your payment slip (receipt from your bank app)", "slipBtn": "Send my payment slip", "checking": "Checking…", "paid": "Paid. Order", "abroad": "Send {amount} by PayPal or Wise. Write {ref} in the payment note.", "ipaid": "I paid by", "claimed": "Thank you. We check the payment, then message you. Order", "msgUs": "Message us on LINE", "err": {"contact": "Please write your LINE ID, phone or email.", "what": "Please say what you need.", "limit": "Limit reached: five orders a day from one internet connection. Message us on LINE.", "card": "Pick a service from the list.", "price": "We could not calculate this price. Message us on LINE.", "off": "Ordering is not working right now. Message us on LINE.", "service": "The page could not reach us. Try again, or message us on LINE.", "nofile": "Choose the picture of your payment slip first.", "unread": "We cannot read a bank slip in that picture.", "amount": "The slip shows a different amount.", "receiver": "The slip shows a different receiver.", "used": "That slip was already used for a payment.", "late": "That slip is too old to check.", "ref": "We do not have that order number.", "state": "That order is closed. Message us on LINE.", "origin": "Place your order on hongdam.net.", "body": "Something went wrong. Try again.", "route": "Something went wrong. Try again.", "tries": "Too many tries for this order today. Send us your slip on LINE.", "paypal": "PayPal could not confirm this payment. Message us on LINE with your order number.", "pending": "PayPal is still checking this payment. We message you when PayPal confirms it.", "ln": "Lightning is not answering. Try again in a minute, or pay another way."}, "know": "Useful facts", "costs": "What other offices and companies charge", "read": "We read the sources on {date}. Each link opens in a new tab.", "rateQ": "How is this translation?", "rateGood": "Good", "rateBetter": "Could be better", "rateText": "Your correction (you may leave this empty)", "rateSend": "Send", "rateThanks": "Thank you. Sent to the team.", "cardH": "Card or PayPal", "cardNote": "You pay on PayPal's page, with a card or your PayPal account. Then you return to this page.", "cardBtn": "Pay {amount}", "cardBack": "Checking the payment with PayPal…", "cardCancel": "The card payment was not finished. Message us on LINE to pay another way.", "payMethodsLn": "Pay with PromptPay from any Thai bank app, or PayPal, Wise or bitcoin Lightning from anywhere.", "lnH": "Bitcoin · Lightning", "lnNote": "From any Lightning wallet, anywhere. The bill is in sats, hundred-millionths of a bitcoin, at this minute's price.", "lnBtn": "Pay {amount} in bitcoin", "lnScan": "Scan with your Lightning wallet, or open your wallet on this phone.", "lnOpen": "Open wallet", "lnCopy": "Copy bill", "lnCopied": "Copied", "lnUntil": "This price holds until {time}.", "lnWait": "Waiting for the payment…", "lnOld": "This bill ran out. Press the button for a new one.", "lnMore": "Bitcoin and baht in Thailand: offrampt.net", "offrampt": "Crypto to baht", "buyAgain": "Order again", "askedRef": "Your request number: {ref}", "payRest": "The rest, paid when the work is done", "notFee": "Not in our fee:", "tOrdered": "Ordered", "tPaid": "Paid", "tChecking": "Checking payment", "tStarted": "Work started", "tDone": "Done", "trackH": "Your order", "trackKeep": "Save the link to this page. It shows the status of your order.", "ladder": "On the 1st of each month, prices go up if many people bought and down if few did.", "priceNow": "Price now", "lo": "lowest", "hi": "highest", "slotsOpen": "{n} places left this month", "share": "Share"}, "cardsUrl": "/assets/shop-en.json?v=e2c88bd4", "group": null, "ladder": [10, 20, 30, 50, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 60000, 80000, 100000, 150000, 200000], "master": [{"db": "manicule"}, {"db": "scan"}, {"db": "gears"}], "glyphs": {"telephone": "Phone", "chat": "Talk", "nib": "Notes", "home": "Home", "wrench": "Repair", "calendar": "Booked", "translate": "Translate", "eye": "Checked", "cart": "Shop", "scooter": "On the way", "done": "Done", "page": "Paper", "pencil": "Filled in", "angry": "Trouble", "smile": "Solved", "thinking": "Question", "lightbulb": "Plan", "stamp": "Stamped", "lock": "Locked", "key": "Signed in", "thumbs-up": "OK", "heart": "Care", "coin": "Price", "wai": "Thank you", "server": "Server", "laptop": "Website", "earth": "Online", "abacus": "Counted", "airplane": "Abroad", "balloon": "Balloon", "bell": "Alert", "bookmark": "Saved", "camera": "Photos", "check": "Checked", "chedi": "Temple", "clap": "Team", "clock": "Hours", "cloud": "Air", "coffee": "Coffee", "compass": "Route", "copy": "Sheets", "crossed-fingers": "Luck", "crown": "Award", "dice": "Game", "dna": "Lab", "envelope": "Mail", "error": "Broken", "flag": "Sign", "frying-pan": "Cooking", "gear": "Test", "gears": "We start", "gift": "Gift", "hot": "Busy", "khao-soi": "Lunch", "lantern": "Lanterns", "laugh": "Fun", "leaf": "Palm leaf", "lightning": "Attack", "link": "Link", "lotus": "Merit", "mailbox": "Inbox", "megaphone": "Promote", "mic": "Record", "moon": "Night", "muscle": "Muay thai", "naga": "Yant", "noodles": "Menu", "octopus": "GitHub", "orrery": "Chart", "paper-boat": "Shipped", "parcel": "Parcel", "party": "Event", "passport": "Papers", "phuang-malai": "Garland", "pin": "Map", "play": "Video", "power": "Standby", "refresh": "Updated", "robot": "AI", "rocket": "Launch", "save": "Backup", "scan": "Pay", "scissors": "Edit", "search": "Search", "send": "Ordered", "share": "Shared", "skull": "Hacked", "sleepy": "Quiet", "songthaew": "Car", "sound": "Read aloud", "spade": "Cards", "sparkle": "Blessed", "spider": "Web bot", "spirit-house": "Spirit house", "sprout": "Farm", "star": "Done well", "star-struck": "Wow", "sun": "Day", "sundial": "Good date", "tuk-tuk": "Getting around", "typewriter": "Typed", "warning": "Trouble", "wave": "Hello", "wifi": "Works offline", "manicule": "Pick"}, "ln": true, "db": {"core": "/assets/db/core.js?v=6edb81ac", "groups": {"front": "/assets/db/front.js?v=a6a079e8", "care": "/assets/db/care.js?v=c7d0a6df", "visa": "/assets/db/visa.js?v=3ec7ef77", "fix": "/assets/db/fix.js?v=ef663330", "money": "/assets/db/money.js?v=3e797f42", "web": "/assets/db/web.js?v=8948869a", "stay": "/assets/db/stay.js?v=fdbec4f8", "ai": "/assets/db/ai.js?v=63f99ec1", "moving": "/assets/db/moving.js?v=53bf679b", "design": "/assets/db/design.js?v=08043e2c", "charity": "/assets/db/charity.js?v=46d7b180", "help": "/assets/db/help.js?v=bbffe3c0", "luck": "/assets/db/luck.js?v=2ca0b735", "translate": "/assets/db/translate.js?v=8c0e3adf", "shop": "/assets/db/shop.js?v=835251dc", "ship": "/assets/db/ship.js?v=dd8d8f8c", "data": "/assets/db/data.js?v=e747afa7", "merit": "/assets/db/merit.js?v=1781de22", "tours": "/assets/db/tours.js?v=411744f8", "outsource": "/assets/db/outsource.js?v=81dc7162", "weddings": "/assets/db/weddings.js?v=7fa7c0e1", "p-404": "/assets/db/p-404.js?v=ac564c0d", "p-own": "/assets/db/p-own.js?v=fab0e8da", "p-redteam": "/assets/db/p-redteam.js?v=dc3b2c10", "p-market": "/assets/db/p-market.js?v=4d8eda87", "p-bots": "/assets/db/p-bots.js?v=2f06f0e2", "p-github": "/assets/db/p-github.js?v=6ac8f864", "p-translation": "/assets/db/p-translation.js?v=bb7e9227", "p-tasks-graph": "/assets/db/p-tasks-graph.js?v=45dcf4cf", "p-tasks": "/assets/db/p-tasks.js?v=f7b79d29", "p-events": "/assets/db/p-events.js?v=d695f4a3", "p-stats": "/assets/db/p-stats.js?v=6d57ed29", "p-invoice": "/assets/db/p-invoice.js?v=ed8f7132", "p-portfolio": "/assets/db/p-portfolio.js?v=8a3afa88", "p-questions": "/assets/db/p-questions.js?v=497f48e1", "p-agreement": "/assets/db/p-agreement.js?v=ed8f7132", "p-asknan": "/assets/db/p-asknan.js?v=01e6f2f7", "p-blackswan": "/assets/db/p-blackswan.js?v=4f3c7d7c", "p-dj": "/assets/db/p-dj.js?v=3aa3ab23", "p-retreat": "/assets/db/p-retreat.js?v=a1ad528c", "p-arrange": "/assets/db/p-arrange.js?v=fe4b5b11"}}}</script>
+<script type="module" src="/assets/shop.js?v=0098a402"></script>
+<script type="module" src="/assets/share.js?v=95e47def"></script>
+<script defer src="/assets/pond.js?v=714105f4"></script>
+<script type="module" src="/assets/studio.js?v=1dcef51b"></script>
+<script defer src="/assets/searchbar.js?v=db451be5"></script>
 </body>
 </html>

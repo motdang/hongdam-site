@@ -302,9 +302,9 @@ def front(lang, ns):
 
 
 def search_bar_band():
-    """The link to How expensive is a broken search bar? (docs/studio/broken-search-bar/, by hand, English only)."""
-    return ('<section class="s-wrap cs-band"><a class="cs-off" href="/studio/broken-search-bar/"><span><b>How expensive is a broken search bar?</b> '
-            'US$1,153 in nine weeks, mostly GPTBot. The bill, the bots, the fix, and a calculator.</span><span class="s-go">Open</span></a></section>\n')
+    """The link to How expensive is a broken search bar? (tools/build_searchbar.py), under Crypto safety."""
+    import build_searchbar as SB
+    return SB.band()
 
 
 def crypto_band(lang):
