@@ -258,7 +258,7 @@ def front(lang, ns):
         E(B.SHOP["ui"][lang]["askBtn"]), notes_url, E(u["ctaNotes"]), B.share_btn(lang))
     out += '<p class="s-counts">%s</p>\n' % E(fill(u["counts"], lang, len(ns)))
     out += '<button class="s-swan" type="button" aria-label="Hongdam">%s</button>\n' % B.db("hongsa", play="loop")
-    out += '</section>\n</div>\n<main id="main">\n' + crypto_band(lang) + swan_band(lang)
+    out += '</section>\n</div>\n<main id="main">\n' + crypto_band(lang) + search_bar_band() + swan_band(lang)
     # practices
     out += '<section id="practices" class="s-wrap"><h2 class="s-h">%s</h2>\n<ol class="s-practices">\n' % E(u["practicesH"])
     for i, p in enumerate(S["practices"], 1):
@@ -299,6 +299,12 @@ def front(lang, ns):
         out += '<ul class="s-svc s-crew">%s</ul>\n' % svc_row(crew, lang)
     out += '</section>\n</main>\n' + foot(lang)
     return out
+
+
+def search_bar_band():
+    """The link to How expensive is a broken search bar? (docs/studio/broken-search-bar/, by hand, English only)."""
+    return ('<section class="s-wrap cs-band"><a class="cs-off" href="/studio/broken-search-bar/"><span><b>How expensive is a broken search bar?</b> '
+            'US$1,153 in nine weeks, mostly GPTBot. The bill, the bots, the fix, and a calculator.</span><span class="s-go">Open</span></a></section>\n')
 
 
 def crypto_band(lang):
