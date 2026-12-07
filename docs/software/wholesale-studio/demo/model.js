@@ -15,7 +15,15 @@
   const required = { products: ['name'], customers: ['name'], suppliers: ['name'] }
   const numeric = { price: 4, cost: 4, stock: 3 }   // field: decimal places allowed
   const currencies = ['USD', 'THB', 'EUR', 'GBP', 'AUD', 'SGD', 'JPY', 'CAD', 'MYR', 'CNY', 'INR', 'NZD', 'KHR', 'LAK', 'MMK', 'VND']
-  const LIMIT = 25000
+  const LIMIT = 25000, BIN_MAX = 5000, IMPORTS_MAX = 50, CUSTOM_MAX = 20
+  // words the owner can rename (Settings → Names): list names, one of each, field labels
+  const TERM_KEYS = ['products', 'customers', 'suppliers', 'product', 'customer', 'supplier', ...new Set(Object.values(fields).flat().map((f) => 'f_' + f))]
+
+  /** The owner's own fields on a list: [{key: 'c_…', label, type: 'text' | 'number'}]. */
+  const customOf = (state, kind) => (state && state.custom && state.custom[kind]) || []
+  /** Every field of a list: the built-in ones, then the owner's own. */
+  const fieldsOf = (state, kind) => [...fields[kind], ...customOf(state, kind).map((c) => c.key)]
+  const isNum = (state, kind, f) => (kind === 'products' && f in numeric) || customOf(state, kind).some((c) => c.key === f && c.type === 'number')
 
   const blank = () => ({ version: 1, brand: { name: 'Wholesale Studio', subtitle: 'Your business, organized', accent: '#176e67', currency: 'USD' }, products: [], customers: [], suppliers: [] })
   const uid = () => globalThis.crypto?.randomUUID?.() || 'r-' + Date.now() + '-' + Math.random().toString(36).slice(2)
@@ -24,10 +32,12 @@
   const now = () => new Date().toISOString()
 
   /** "1,200.50", "$12", "฿ 300", "12,5" (comma as decimal mark) → "1200.5" · "" stays "" · anything else throws. */
-  function parseNumber(v, field = 'price') {
+  function parseNumber(v, field = 'price', { neg = false } = {}) {
     let s = clean(v).replace(/[\s\u00a0]/g, '').replace(/^(?:US\$|S\$|A\$|RM|[A-Z]{3}|[$€£¥฿₫₭៛₹])(?=\d)/i, '').replace(/(?<=\d)(?:[A-Z]{3}|[$€£¥฿₫₭៛₹]|บาท)$/i, '')
     if (s === '') return ''
-    if (/^-/.test(s)) throw Error(label(field) + ' cannot be negative')
+    const minus = /^-/.test(s)
+    if (minus && !neg) throw Error(label(field) + ' cannot be negative')
+    if (minus) s = s.slice(1)
     if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '')            // 1,200.50
     else if (/^\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.')   // 1.200,50 · 1.200.000
     else if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.')                    // 12,5
@@ -35,11 +45,11 @@
     if (!new RegExp('^\\d+(?:\\.\\d{1,' + places + '})?$').test(s)) throw Error(label(field) + ' must be a number, like 12 or 12.50')
     const n = Number(s)
     if (!Number.isFinite(n) || n > 1e9) throw Error(label(field) + ' is too large')
-    return String(n)
+    return String(minus && n ? -n : n)
   }
   const label = (f) => f[0].toUpperCase() + f.slice(1)
 
-  function normalize(kind, raw) {
+  function normalize(kind, raw, state) {
     if (!fields[kind] || !raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('Invalid record')
     const out = {}
     for (const f of fields[kind]) {
@@ -48,6 +58,12 @@
       if (required[kind].includes(f) && !v) throw Error(label(f) + ' is required')
       if (f in numeric && kind === 'products') v = parseNumber(v, f)
       out[f] = v
+    }
+    for (const c of customOf(state, kind)) {
+      let v = clean(raw[c.key])
+      if (v.length > 4000) throw Error(c.label + ' is too long')
+      if (c.type === 'number') v = parseNumber(v, c.label, { neg: true })
+      out[c.key] = v
     }
     if (kind === 'products') {
       out.unit = out.unit || 'each'
@@ -60,7 +76,7 @@
   const skuTaken = (rows, sku, exceptId) => !!sku && rows.some((p) => p.id !== exceptId && p.sku.toLowerCase() === sku.toLowerCase())
 
   function saveRecord(state, kind, raw, id) {
-    const record = normalize(kind, raw), next = clone(state)
+    const record = normalize(kind, raw, state), next = clone(state)
     if (kind === 'products' && skuTaken(next.products, record.sku, id)) throw Error('SKU ' + record.sku + ' already exists')
     const index = id ? next[kind].findIndex((r) => r.id === id) : -1
     if (id && index < 0) throw Error('Record not found')
@@ -72,10 +88,38 @@
   }
 
   function removeRecord(state, kind, id) { return removeMany(state, kind, [id]) }
+  /** Removed records go to the bin (newest first, up to BIN_MAX), where they can be put back. */
   function removeMany(state, kind, ids) {
     if (!fields[kind]) throw Error('Invalid collection')
-    const gone = new Set(ids), next = clone(state)
+    const gone = new Set(ids), next = clone(state), at = now()
+    const out = next[kind].filter((r) => gone.has(r.id))
     next[kind] = next[kind].filter((r) => !gone.has(r.id))
+    if (out.length) next.bin = [...out.map((record) => ({ kind, record, at })), ...(next.bin || [])].slice(0, BIN_MAX)
+    return next
+  }
+  /** Put records from the bin back in their lists. ids: record ids. Gives {state, restored, skipped: [message]}. */
+  function restoreFromBin(state, ids) {
+    const want = new Set(ids), next = clone(state), skipped = []
+    let restored = 0
+    next.bin = (next.bin || []).filter((b) => {
+      if (!want.has(b.record.id)) return true
+      if (!fields[b.kind]) return false
+      const list = next[b.kind]
+      if (list.some((r) => r.id === b.record.id)) { restored++; return false }   // already back (undo)
+      let row
+      try { row = normalize(b.kind, b.record, next) } catch (e) { skipped.push((b.record.name || 'A record') + ': ' + e.message); return true }
+      if (b.kind === 'products' && skuTaken(list, row.sku)) { skipped.push(row.name + ': SKU ' + row.sku + ' is used by another product'); return true }
+      if (list.length >= LIMIT) { skipped.push(row.name + ': the list is full'); return true }
+      list.push({ ...row, id: b.record.id, updatedAt: now() })
+      restored++
+      return false
+    })
+    return { state: next, restored, skipped }
+  }
+  /** Delete from the bin for good. ids: record ids, or null for everything in it. */
+  function emptyBin(state, ids = null) {
+    const next = clone(state), want = ids && new Set(ids)
+    next.bin = want ? (next.bin || []).filter((b) => !want.has(b.record.id)) : []
     return next
   }
 
@@ -105,8 +149,8 @@
     next[kind] = next[kind].map((r) => {
       if (!want.has(r.id)) return r
       let row
-      try { row = normalize(kind, edit({ ...r })) } catch (e) { throw Error((r.name || 'A record') + ': ' + e.message) }
-      if (fields[kind].every((f) => row[f] === r[f])) return r
+      try { row = normalize(kind, edit({ ...r }), next) } catch (e) { throw Error((r.name || 'A record') + ': ' + e.message) }
+      if (fieldsOf(next, kind).every((f) => row[f] === (r[f] ?? ''))) return r
       changed++
       return { ...row, id: r.id, updatedAt: now() }
     })
@@ -123,7 +167,7 @@
 
   /** Set one field to one value on many records. */
   const setField = (state, kind, ids, field, value) => {
-    if (!fields[kind].includes(field)) throw Error('Unknown field')
+    if (!fieldsOf(state, kind).includes(field)) throw Error('Unknown field')
     if (field === 'sku' && clean(value) && ids.length > 1) throw Error('Each product needs its own SKU')
     return changeMany(state, kind, ids, (r) => ({ ...r, [field]: value }))
   }
@@ -155,7 +199,7 @@
     if (!find) throw Error('Enter the text to find')
     const flags = matchCase ? 'g' : 'gi', esc = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     const re = new RegExp(whole ? '^' + esc + '$' : esc, flags)
-    const targets = field === '*' ? fields[kind] : [field]
+    const targets = field === '*' ? fieldsOf(state, kind) : [field]
     let hits = 0
     const r = changeMany(state, kind, ids, (row) => {
       for (const f of targets) {
@@ -170,7 +214,7 @@
 
   /** Paste a block of cells (rows × columns of text) into the sheet at (rowIndex, field), over the rows in the
       order shown (order: ids). Rows past the end become new records when addRows. One step to undo. */
-  function pasteBlock(state, kind, order, rowIndex, field, matrix, { addRows = true, cols = fields[kind] } = {}) {
+  function pasteBlock(state, kind, order, rowIndex, field, matrix, { addRows = true, cols = fieldsOf(state, kind) } = {}) {
     const c0 = cols.indexOf(field)
     if (c0 < 0) throw Error('Unknown field')
     if (!matrix.length) throw Error('Nothing to paste')
@@ -274,21 +318,39 @@
     notes: ['notes', 'note', 'remarks', 'comment', 'comments', 'หมายเหตุ'],
   }
   const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9฀-๿]/g, '')
-  /** The header that best matches each field, or '' — {field: header}. */
-  function guessMapping(kind, headers) {
-    const out = {}, used = new Set()
+  /** The header that best matches each field, or '' — {field: header}. state: for the owner's own fields and names. */
+  function guessMapping(kind, headers, state) {
+    const out = {}, used = new Set(), own = Object.fromEntries(customOf(state, kind).map((c) => [c.key, [c.label]]))
+    const renamed = (f) => (state && state.terms && state.terms['f_' + f] ? [state.terms['f_' + f]] : [])
     const pass = (test) => {
-      for (const f of fields[kind]) {
+      for (const f of fieldsOf(state, kind)) {
         if (out[f]) continue
-        const names = (ALIASES[f] || [f]).map(norm)
+        const names = [...(own[f] || ALIASES[f] || [f]), ...renamed(f)].map(norm).filter(Boolean)
         const h = headers.find((x) => !used.has(x) && test(norm(x), names))
         if (h) { out[f] = h; used.add(h) }
       }
     }
     pass((h, names) => names.includes(h))                                                  // "Price"
     pass((h, names) => names.some((n) => n.length >= 3 && (h.startsWith(n) || h.endsWith(n))))   // "Price (฿)", "รายการ / Description"
-    for (const f of fields[kind]) out[f] = out[f] || ''
+    for (const f of fieldsOf(state, kind)) out[f] = out[f] || ''
     return out
+  }
+
+  /** Column choices remembered for files with the same column names (Bring in data). */
+  const importKey = (kind, headers) => kind + '|' + headers.map(norm).sort().join('|')
+  function savedImport(state, kind, headers) {
+    const m = state && state.imports && state.imports[importKey(kind, headers)]
+    if (!m) return null
+    const all = fieldsOf(state, kind), out = {}
+    for (const f of all) out[f] = headers.includes(m[f]) ? m[f] : ''
+    return out
+  }
+  function rememberImport(state, kind, headers, mapping) {
+    const next = clone(state), key = importKey(kind, headers)
+    const keep = Object.fromEntries(Object.entries(mapping).filter(([f, h]) => fieldsOf(state, kind).includes(f) && headers.includes(h)))
+    const rest = Object.entries(next.imports || {}).filter(([k]) => k !== key).slice(-(IMPORTS_MAX - 1))
+    next.imports = Object.fromEntries([...rest, [key, keep]])
+    return next
   }
 
   /** mode 'skip': a product whose SKU is already there is skipped. mode 'update': it is updated from the mapped
@@ -301,20 +363,20 @@
     return parsed.rows.map((r, i) => {
       try {
         const raw = {}
-        for (const f of fields[kind]) { const idx = parsed.headers.indexOf(mapping[f]); if (idx >= 0) raw[f] = r[idx] }
+        for (const f of fieldsOf(state, kind)) { const idx = parsed.headers.indexOf(mapping[f]); if (idx >= 0) raw[f] = r[idx] }
         const key = kind === 'products' ? clean(raw.sku).toLowerCase() : ''
         if (key && seen.has(key)) return { line: i + 2, status: 'skip', message: 'SKU appears twice in this file' }
         if (key) seen.add(key)
         const old = key && existing.get(key)
         if (old) {
-          if (mode !== 'update') return { line: i + 2, status: 'skip', message: 'SKU already exists', record: normalize(kind, old) }
+          if (mode !== 'update') return { line: i + 2, status: 'skip', message: 'SKU already exists', record: normalize(kind, old, state) }
           const patch = Object.fromEntries(Object.entries(raw).filter(([, v]) => clean(v)))
-          const record = normalize(kind, { ...old, ...patch })
-          const diff = fields[kind].filter((f) => record[f] !== old[f])
+          const record = normalize(kind, { ...old, ...patch }, state)
+          const diff = fieldsOf(state, kind).filter((f) => record[f] !== (old[f] ?? ''))
           return diff.length ? { line: i + 2, status: 'update', id: old.id, record, diff } : { line: i + 2, status: 'same', record, message: 'No change' }
         }
         if (kind === 'products' && !clean(raw.currency)) raw.currency = state.brand.currency
-        return { line: i + 2, status: 'new', record: normalize(kind, raw) }
+        return { line: i + 2, status: 'new', record: normalize(kind, raw, state) }
       } catch (e) { return { line: i + 2, status: 'error', message: e.message } }
     })
   }
@@ -329,9 +391,9 @@
       if (r.status === 'update') {
         const i = at.get(r.id)
         if (i === undefined) throw Error('The list changed while you were looking. Review again.')
-        next[kind][i] = { ...normalize(kind, r.record), id: r.id, updatedAt: now() }
+        next[kind][i] = { ...normalize(kind, r.record, next), id: r.id, updatedAt: now() }
       } else if (r.status === 'new') {
-        const record = normalize(kind, r.record)
+        const record = normalize(kind, r.record, next)
         if (kind === 'products' && record.sku) {
           const key = record.sku.toLowerCase()
           if (seen.has(key)) throw Error('The list changed while you were looking. Review again.')
@@ -351,19 +413,21 @@
       return '"' + s.replace(/"/g, '""') + '"'
     }).join(',')).join('\r\n')
   }
-  /** Tab-separated cells for pasting into Excel, Sheets or Numbers. */
+  /** Tab-separated cells for pasting into Excel, Sheets or Numbers. A cell starting with = + - @ gets a ' in front,
+      so a spreadsheet reads it as text and not as a formula. */
   const tsv = (rows) => rows.map((r) => r.map((v) => {
-    const s = String(v ?? '')
+    let s = String(v ?? '')
+    if (/^[\s]*[=+@-]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s
     return /[\t\n"]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s
   }).join('\t')).join('\n')
 
   /** Rows matching a search (every word, any field), a category, and sorted by a field. */
   function view(state, kind, { q = '', category = '', sort = '', dir = 'asc' } = {}) {
-    const words = clean(q).toLowerCase().split(/\s+/).filter(Boolean)
+    const words = clean(q).toLowerCase().split(/\s+/).filter(Boolean), all = fieldsOf(state, kind)
     let rows = state[kind].filter((r) => (!category || (r.category || '') === category) &&
-      words.every((w) => fields[kind].some((f) => String(r[f] ?? '').toLowerCase().includes(w))))
-    if (sort && fields[kind].includes(sort)) {
-      const num = sort in numeric && kind === 'products', m = dir === 'desc' ? -1 : 1
+      words.every((w) => all.some((f) => String(r[f] ?? '').toLowerCase().includes(w))))
+    if (sort && all.includes(sort)) {
+      const num = isNum(state, kind, sort), m = dir === 'desc' ? -1 : 1
       const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
       rows = rows.slice().sort((a, b) => {
         const x = a[sort] ?? '', y = b[sort] ?? ''
@@ -374,10 +438,22 @@
     }
     return rows
   }
+  /** Every list at once: {products: [...], customers: [...], suppliers: [...]}, up to max rows each. */
+  function searchAll(state, q, max = 50) {
+    const out = {}
+    for (const kind of Object.keys(fields)) out[kind] = clean(q) ? view(state, kind, { q }).slice(0, max) : []
+    return out
+  }
   const categories = (state) => [...new Set(state.products.map((p) => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b))
 
   function brand(raw) {
     const b = { name: clean(raw.name), subtitle: clean(raw.subtitle), accent: clean(raw.accent), currency: clean(raw.currency) }
+    const logo = clean(raw.logo)
+    if (logo) {
+      if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(logo)) throw Error('The logo must be a PNG, JPEG, WebP or GIF picture')
+      if (logo.length > 300000) throw Error('The logo is too large: under 200 KB, please')
+      b.logo = logo
+    }
     if (!b.name || b.name.length > 64) throw Error('The name needs 1 to 64 characters')
     if (b.subtitle.length > 100) throw Error('The subtitle is over 100 characters')
     if (!/^#[a-f0-9]{6}$/i.test(b.accent)) throw Error('Pick a colour')
@@ -385,15 +461,76 @@
     return b
   }
 
+  /** The owner's own fields for one list, checked: [{key?, label, type}] → [{key, label, type}]. New ones get a key. */
+  function checkCustom(kind, list) {
+    if (!Array.isArray(list) || list.length > CUSTOM_MAX) throw Error('Up to ' + CUSTOM_MAX + ' fields of your own on a list')
+    const keys = new Set(), labels = new Set(fields[kind].map((f) => f.toLowerCase()))
+    return list.map((c) => {
+      const lab = clean(c && c.label), type = c && c.type === 'number' ? 'number' : 'text'
+      if (!lab || lab.length > 40) throw Error('A field name needs 1 to 40 characters')
+      if (labels.has(lab.toLowerCase())) throw Error('Two fields are called ' + lab)
+      labels.add(lab.toLowerCase())
+      let key = clean(c.key)
+      if (key && !/^c_[a-z0-9]{1,12}$/.test(key)) throw Error('Invalid field')
+      if (!key) do key = 'c_' + Math.random().toString(36).slice(2, 8); while (keys.has(key))
+      if (keys.has(key)) throw Error('Invalid field')
+      keys.add(key)
+      return { key, label: lab, type }
+    })
+  }
+  /** Set the owner's own fields on a list. A field taken away takes its values with it (one step to undo). */
+  function setCustom(state, kind, list) {
+    if (!fields[kind]) throw Error('Invalid collection')
+    const next = clone(state), was = customOf(state, kind), now_ = checkCustom(kind, list)
+    for (const c of now_) { const old = was.find((x) => x.key === c.key); if (old && old.type !== c.type && c.type === 'number') {
+      for (const r of next[kind]) { try { r[c.key] = parseNumber(r[c.key] ?? '', c.label, { neg: true }) } catch { throw Error(c.label + ': ' + (r.name || 'a record') + ' has “' + r[c.key] + '”, which is not a number') } }
+    } }
+    const keep = new Set(now_.map((c) => c.key))
+    for (const r of next[kind]) for (const c of was) if (!keep.has(c.key)) delete r[c.key]
+    next.custom = { ...(next.custom || {}), [kind]: now_ }
+    return next
+  }
+  /** The owner's names for lists and fields. Empty = the app's own word. */
+  function setTerms(state, terms) {
+    const next = clone(state), out = {}
+    for (const [k, v] of Object.entries(terms || {})) {
+      if (!TERM_KEYS.includes(k)) continue
+      const w = clean(v)
+      if (w.length > 40) throw Error('A name is over 40 characters')
+      if (w) out[k] = w
+    }
+    next.terms = out
+    return next
+  }
+  /** Built-in fields a list does not use: left out of the sheet, forms and files. Their values stay. */
+  function setHidden(state, kind, list) {
+    const next = clone(state)
+    next.hidden = { ...(next.hidden || {}), [kind]: (list || []).filter((f) => fields[kind].includes(f) && !required[kind].includes(f)) }
+    return next
+  }
+
   function validateBackup(input) {
     if (!input || input.version !== 1) throw Error('This is not a Wholesale Studio backup')
     const out = blank()
     out.brand = brand(input.brand || {})
+    if (input.custom) for (const kind of Object.keys(fields)) if (input.custom[kind]) out.custom = { ...(out.custom || {}), [kind]: checkCustom(kind, input.custom[kind]) }
+    if (input.terms) out.terms = setTerms(out, input.terms).terms
+    if (input.hidden) for (const kind of Object.keys(fields)) if (Array.isArray(input.hidden[kind])) out.hidden = setHidden(out, kind, input.hidden[kind]).hidden
+    if (input.imports && typeof input.imports === 'object') {
+      out.imports = Object.fromEntries(Object.entries(input.imports).slice(-IMPORTS_MAX).filter(([k, m]) => typeof k === 'string' && k.length < 2000 && m && typeof m === 'object')
+        .map(([k, m]) => [k, Object.fromEntries(Object.entries(m).filter(([f, h]) => typeof f === 'string' && typeof h === 'string').map(([f, h]) => [f.slice(0, 20), h.slice(0, 200)]))]))
+    }
+    if (input.bin) {
+      if (!Array.isArray(input.bin) || input.bin.length > BIN_MAX) throw Error('Invalid bin')
+      out.bin = input.bin.filter((b) => b && fields[b.kind] && b.record && typeof b.record.id === 'string').map((b) => {
+        try { return { kind: b.kind, record: { ...normalize(b.kind, b.record, out), id: b.record.id, updatedAt: clean(b.record.updatedAt) }, at: clean(b.at) } } catch { return null }
+      }).filter(Boolean)
+    }
     for (const kind of Object.keys(fields)) {
       if (!Array.isArray(input[kind]) || input[kind].length > LIMIT) throw Error('Invalid ' + kind)
       const ids = new Set(), skus = new Set()
       out[kind] = input[kind].map((r) => {
-        const row = normalize(kind, r)
+        const row = normalize(kind, r, out)
         if (typeof r.id !== 'string' || !r.id || ids.has(r.id)) throw Error('Duplicate or missing record ID')
         ids.add(r.id)
         if (kind === 'products') {
@@ -424,7 +561,8 @@
     return s
   }
 
-  return { fields, required, numeric, currencies, blank, parseNumber, normalize, saveRecord, removeRecord, removeMany, duplicate, setField,
-    adjustNumbers, replaceText, pasteBlock, detectDelimiter, parseCSV, parseCells, guessMapping, previewImport, appendImport, csv, tsv,
-    view, categories, brand, validateBackup, sample }
+  return { fields, required, numeric, currencies, TERM_KEYS, blank, parseNumber, normalize, saveRecord, removeRecord, removeMany, restoreFromBin, emptyBin,
+    duplicate, setField, adjustNumbers, replaceText, pasteBlock, detectDelimiter, parseCSV, parseCells, guessMapping, savedImport, rememberImport,
+    previewImport, appendImport, csv, tsv, view, searchAll, categories, brand, customOf, fieldsOf, isNum, setCustom, setTerms, setHidden,
+    validateBackup, sample }
 })

@@ -8050,7 +8050,43 @@
    "act": "buy",
    "opts": [
     {
-     "i": "wholesale-studio"
+     "i": "wholesale-studio",
+     "n": {
+      "en": "Personal: one business",
+      "th": "ส่วนตัว: หนึ่งธุรกิจ",
+      "my": "ကိုယ်ပိုင်: လုပ်ငန်းတစ်ခု",
+      "zh": "个人版：一家企业",
+      "de": "Personal: ein Unternehmen"
+     },
+     "price": {
+      "usd": 19
+     }
+    },
+    {
+     "i": "wholesale-studio-setup",
+     "n": {
+      "en": "Set up for you",
+      "th": "เราตั้งค่าให้",
+      "my": "ကျွန်ုပ်တို့ စီစဉ်ပေးမည်",
+      "zh": "我们为您设置",
+      "de": "Für Sie eingerichtet"
+     },
+     "price": {
+      "usd": 299
+     }
+    },
+    {
+     "i": "wholesale-studio-partner",
+     "n": {
+      "en": "Partner: up to 10 clients, a year",
+      "th": "พาร์ทเนอร์: ลูกค้าได้ถึง 10 ราย ต่อปี",
+      "my": "မိတ်ဖက်: ဖောက်သည် ၁၀ ဦးအထိ၊ တစ်နှစ်",
+      "zh": "合作伙伴：最多 10 家客户，每年",
+      "de": "Partner: bis zu 10 Kunden, pro Jahr"
+     },
+     "price": {
+      "usd": 499
+     }
     }
    ],
    "feat": true

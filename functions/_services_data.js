@@ -1531,12 +1531,33 @@ export const SERVICES = {
   "slots": 3
  },
  "wholesale-studio": {
-  "en": "Wholesale Studio, your own copy",
-  "th": "Wholesale Studio \u0e09\u0e1a\u0e31\u0e1a\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13\u0e40\u0e2d\u0e07",
-  "open": 2000,
-  "floor": 1000,
-  "ceiling": 5000,
-  "slots": 20,
+  "en": "Wholesale Studio Personal, for one business",
+  "th": "Wholesale Studio \u0e09\u0e1a\u0e31\u0e1a\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27 \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08",
+  "open": 19,
+  "floor": 9,
+  "ceiling": 49,
+  "slots": 30,
+  "usd": true,
+  "opened": "2026-12"
+ },
+ "wholesale-studio-partner": {
+  "en": "Wholesale Studio Partner, up to 10 client businesses",
+  "th": "Wholesale Studio \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e1e\u0e32\u0e23\u0e4c\u0e17\u0e40\u0e19\u0e2d\u0e23\u0e4c \u0e25\u0e39\u0e01\u0e04\u0e49\u0e32\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e44\u0e14\u0e49\u0e16\u0e36\u0e07 10 \u0e23\u0e32\u0e22",
+  "open": 499,
+  "floor": 299,
+  "ceiling": 999,
+  "slots": 5,
+  "usd": true,
+  "opened": "2026-12"
+ },
+ "wholesale-studio-setup": {
+  "en": "Wholesale Studio, set up for you",
+  "th": "Wholesale Studio \u0e40\u0e23\u0e32\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e43\u0e2b\u0e49",
+  "open": 299,
+  "floor": 199,
+  "ceiling": 499,
+  "slots": 4,
+  "usd": true,
   "opened": "2026-12"
  },
  "media-graphics": {

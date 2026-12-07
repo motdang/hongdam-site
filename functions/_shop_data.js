@@ -2409,7 +2409,26 @@ export const CARDS = {
    {
     "id": "wholesale-studio",
     "price": {
-     "walk": true
+     "usd": 19,
+     "w": "wholesale-studio"
+    },
+    "unit": false,
+    "max": 99
+   },
+   {
+    "id": "wholesale-studio-setup",
+    "price": {
+     "usd": 299,
+     "w": "wholesale-studio-setup"
+    },
+    "unit": false,
+    "max": 99
+   },
+   {
+    "id": "wholesale-studio-partner",
+    "price": {
+     "usd": 499,
+     "w": "wholesale-studio-partner"
     },
     "unit": false,
     "max": 99

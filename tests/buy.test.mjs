@@ -134,8 +134,9 @@ console.log('buy ok')
   assert.equal(CARDS['wholesale-studio'].act, 'buy')
   const orders = { 'HD-AAAAA1': { ref: 'HD-AAAAA1', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'booked' },
     'HD-AAAAA2': { ref: 'HD-AAAAA2', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'paid' },
-    'HD-AAAAA3': { ref: 'HD-AAAAA3', card: 'call', opt: 'call', state: 'paid' } }
-  const kv = new Map([[FILES['wholesale-studio'].key, new Uint8Array([80, 75, 3, 4]).buffer]])
+    'HD-AAAAA3': { ref: 'HD-AAAAA3', card: 'call', opt: 'call', state: 'paid' },
+    'HD-AAAAA4': { ref: 'HD-AAAAA4', card: 'wholesale-studio', opt: 'wholesale-studio-partner', state: 'paid' } }
+  const kv = new Map([[FILES['wholesale-studio'].key, new Uint8Array([80, 75, 3, 4]).buffer], ['file:wholesale-studio-partner', new Uint8Array([80, 75, 9, 9]).buffer]])
   const fenv = { TASKS: { prepare: () => ({ bind: (ref) => ({ first: async () => orders[ref] || null }) }) }, RT_LIMIT: { get: async (k) => kv.get(k) || null } }
   const get = (path) => onRequest({ env: fenv, params: { path }, waitUntil: () => {}, request: new Request('https://hongdam.net/api/buy/' + path.join('/')) })
   let t = await (await get(['HD-AAAAA1'])).json()
@@ -149,6 +150,10 @@ console.log('buy ok')
   assert.deepEqual([...new Uint8Array(await f.arrayBuffer())], [80, 75, 3, 4])
   assert.equal((await get(['HD-AAAAA3', 'file'])).status, 404)
   assert.equal((await get(['HD-ZZZZZZ', 'file'])).status, 404)
+  // the partner option downloads the partner zip
+  f = await get(['HD-AAAAA4', 'file'])
+  assert.match(f.headers.get('content-disposition'), /wholesale-studio-partner\.zip/)
+  assert.deepEqual([...new Uint8Array(await f.arrayBuffer())], [80, 75, 9, 9])
   kv.clear()
   assert.equal((await get(['HD-AAAAA2', 'file'])).status, 503)
 }
