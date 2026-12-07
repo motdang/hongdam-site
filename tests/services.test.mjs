@@ -1,5 +1,5 @@
 import assert from 'node:assert'
-import { SERVICES, walk, pricesFrom, monthOf, monthStart, OPENED_MONTH, rungOf, ladderOf } from '../functions/_services.js'
+import { SERVICES, walk, pricesFrom, monthOf, monthStart, OPENED_MONTH, openedOf, rungOf, ladderOf } from '../functions/_services.js'
 import { LADDER, PCT_LADDER } from '../functions/_services_data.js'
 
 const at = (m, day = 15) => monthStart(m) + (day - 1) * 864e5
@@ -11,13 +11,13 @@ assert.equal(monthOf(Date.parse('2026-11-01T00:30:00+07:00')), 2026 * 12 + 10)
 assert.equal(monthOf(Date.parse('2026-10-31T23:59:00+07:00')), 2026 * 12 + 9)
 
 for (const id of site) {
-  const s = SERVICES[id]
+  const s = SERVICES[id], O = openedOf(id)   // its own first month, when it came later than the shop
   // before the first check the opening price holds
-  assert.equal(walk(id, {}, at(OPENED_MONTH)).price, s.open, id)
+  assert.equal(walk(id, {}, at(O)).price, s.open, id)
   // no orders: one step down a month, then the floor
   let prev = s.open
   for (let k = 1; k <= 12; k++) {
-    const p = walk(id, {}, at(OPENED_MONTH + k)).price
+    const p = walk(id, {}, at(O + k)).price
     assert.ok(p <= prev && p >= s.floor, id)
     if (prev > s.floor) assert.equal(rungOf(p, ladderOf(id)), rungOf(prev, ladderOf(id)) - 1, id)
     prev = p
@@ -25,16 +25,22 @@ for (const id of site) {
   assert.equal(prev, s.floor, id)
   // every slot taken: one step up a month, then the ceiling
   const full = {}
-  for (let k = 0; k < 24; k++) full[OPENED_MONTH + k] = s.slots
-  assert.equal(walk(id, full, at(OPENED_MONTH + 24)).price, s.ceiling, id)
+  for (let k = 0; k < 24; k++) full[O + k] = s.slots
+  assert.equal(walk(id, full, at(O + 24)).price, s.ceiling, id)
   // 70% of the slots: no change
   const mid = {}
-  for (let k = 0; k < 6; k++) mid[OPENED_MONTH + k] = Math.round(s.slots * 0.7)
+  for (let k = 0; k < 6; k++) mid[O + k] = Math.round(s.slots * 0.7)
   if (Math.round(s.slots * 0.7) / s.slots > 0.6 && Math.round(s.slots * 0.7) / s.slots <= 0.8) {
-    assert.equal(walk(id, mid, at(OPENED_MONTH + 6)).price, s.open, id)
+    assert.equal(walk(id, mid, at(O + 6)).price, s.open, id)
   }
   const L = ladderOf(id)
   assert.ok(L.includes(s.open) && L.includes(s.floor) && L.includes(s.ceiling), id)
+}
+
+// an item added later ("opened") starts at its opening price in its own first month, not walked down for months before it
+if (SERVICES['wholesale-studio']) {
+  assert.ok(openedOf('wholesale-studio') > OPENED_MONTH)
+  assert.equal(walk('wholesale-studio', {}, at(openedOf('wholesale-studio'))).price, SERVICES['wholesale-studio'].open)
 }
 
 // the Desk bot's services show its posted price, or the opening one

@@ -1536,7 +1536,8 @@ export const SERVICES = {
   "open": 2000,
   "floor": 1000,
   "ceiling": 5000,
-  "slots": 20
+  "slots": 20,
+  "opened": "2026-12"
  },
  "media-graphics": {
   "en": "Graphics and brand look",

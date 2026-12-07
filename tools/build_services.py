@@ -176,6 +176,8 @@ def check(data, graph):
                 bad.append("%s: %s %s is not on the ladder" % (it["id"], f, it.get(f)))
         if not it.get("floor", 0) <= it[o] <= it.get("ceiling", 0):
             bad.append("%s: opening price outside floor and ceiling" % it["id"])
+        if it.get("opened") and not re.match(r"^\d{4}-\d{2}$", it["opened"]):
+            bad.append("%s: opened is a month, like 2026-12" % it["id"])
         if not isinstance(it.get("slots"), int) or it["slots"] < 1:
             bad.append("%s: slots a month missing" % it["id"])
         if "{price}" not in it["p_en"] or "{price}" not in it["p_th"]:
@@ -198,7 +200,8 @@ def walk_js(data):
     svcs = {it["id"]: {"en": it["en"], "th": it["th"], "open": it.get("baht", it.get("pct", it.get("usd"))), "floor": it["floor"], "ceiling": it["ceiling"], "slots": it["slots"],
                        **({"pct": True} if "pct" in it else {}), **({"usd": True} if "usd" in it else {}),
                        **({"tail": it["tail"]} if "tail" in it else {}), **({"tail_usd": True} if it.get("tail_usd") else {}),
-                       **({"walk": it["walk"]} if it.get("walk") else {})} for it in walking(data)}
+                       **({"walk": it["walk"]} if it.get("walk") else {}),
+                       **({"opened": it["opened"]} if it.get("opened") else {})} for it in walking(data)}
     return ("// Written by tools/build_services.py from data/services.json; changes go there.\n"
             "export const LADDER = %s\nexport const PCT_LADDER = %s\nexport const USD_LADDER = %s\nexport const OPENED = %s\nexport const SERVICES = %s\n"
             % (json.dumps(data["ladder"]), json.dumps(data["pct_ladder"]), json.dumps(data["usd_ladder"]), json.dumps(data["opened"]), json.dumps(svcs, indent=1)))
