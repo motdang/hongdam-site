@@ -7,7 +7,8 @@
  * same currency, with price.part "tail" for an item's second price. The total is worked out here,
  * never taken from the browser.
  *
- * Under ฿10,000 (US$300) the buyer pays it all; from there, half now and half at delivery.
+ * Under ฿10,000 (US$300) the buyer pays it all; from there, half now and half at delivery. An option marked full
+ * (a download, which opens once paid) is paid in full at any price.
  */
 import { CARDS } from './_shop_data.js'
 import { prices } from './_services.js'
@@ -70,7 +71,7 @@ export function quote(card, opt, qty, addon, walked) {
     k = add.unit ? Math.max(1, Math.min(add.max || 8, Math.floor(Number(addon)) || 1)) : n
     total += (walkNum(add.w && walked[add.w], 'price', 'THB') ?? add.fixed) * k
   }
-  const due = total >= HALF_FROM[cur] ? Math.ceil(total / 2) : total
+  const due = total >= HALF_FROM[cur] && !o.full ? Math.ceil(total / 2) : total
   return { total, due, cur, qty: n, opt: o.id, addon: k }
 }
 

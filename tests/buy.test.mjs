@@ -131,6 +131,9 @@ console.log('buy ok')
 // a card sold as a download (FILES in functions/_shop.js): the tracker names the file; the file waits for payment
 {
   const { FILES } = await import('../functions/_shop.js')
+  // a download is paid in full, even over US$300; a service of the same size is not
+  const pq = quote('wholesale-studio', 'wholesale-studio-partner', 1, false, { 'wholesale-studio-partner': { price: 499, cur: 'USD' } })
+  assert.equal(pq.total, 499); assert.equal(pq.due, 499)
   assert.equal(CARDS['wholesale-studio'].act, 'buy')
   const orders = { 'HD-AAAAA1': { ref: 'HD-AAAAA1', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'booked' },
     'HD-AAAAA2': { ref: 'HD-AAAAA2', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'paid' },

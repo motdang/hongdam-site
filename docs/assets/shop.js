@@ -748,7 +748,7 @@ async function startBuy() {
     return t
   }
   const cur = (o) => (o.price.usd ? 'USD' : 'THB')
-  const half = (t, c) => t >= (c === 'USD' ? 300 : 10000)
+  const half = (t, c) => !opt.full && t >= (c === 'USD' ? 300 : 10000)
   root.innerHTML = `<h1>${esc(card.n)}</h1>
 ${orderLine(card, 1, [word(T.how[0]), word(T.how[1])])}<p class="lede">${esc(card.l)}</p>
 <form id="bf">

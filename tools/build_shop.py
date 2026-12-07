@@ -412,6 +412,8 @@ def client_cards(lang):
                       "unit": bool(o.get("u")), "max": o.get("max", 99),
                       "unitMany": tr(SHOP["units"][o["u"]]["many"], lang) if o.get("u") else "",
                       "per": (" / " + unit_one(o.get("u"), lang)) if o.get("u") else ""}
+                if o.get("full"):
+                    od["full"] = True   # paid in full, never half now (a download: functions/_shop.js)
                 if it.get("d_" + lang):
                     od["d"] = it["d_" + lang]
                 if ex_text(o["i"], lang):
@@ -722,7 +724,7 @@ def shop_js_data():
     for c in SHOP["cards"]:
         e = {"act": c["act"], "en": tr(c["n"], "en")}
         if c["act"] == "buy":
-            e["opts"] = [{"id": o["i"], "price": price_rule(o), "unit": bool(o.get("u")), "max": o.get("max", 99)} for o in c["opts"]]
+            e["opts"] = [{"id": o["i"], "price": price_rule(o), "unit": bool(o.get("u")), "max": o.get("max", 99), **({"full": True} if o.get("full") else {})} for o in c["opts"]]
             if c.get("add"):
                 e["add"] = add_rule(c)
         cards[c["id"]] = e
