@@ -15,6 +15,14 @@
   const required = { products: ['name'], customers: ['name'], suppliers: ['name'] }
   const numeric = { price: 4, cost: 4, stock: 3 }   // field: decimal places allowed
   const currencies = ['USD', 'THB', 'EUR', 'GBP', 'AUD', 'SGD', 'JPY', 'CAD', 'MYR', 'CNY', 'INR', 'NZD', 'KHR', 'LAK', 'MMK', 'VND']
+  // Words and signs for a currency, in a cell ("฿", "baht") or a column name ("THB / บาท", "Price (฿)")
+  const CUR_SIGNS = [['THB', /฿|บาท|\bbaht\b/i], ['EUR', /€|\beuros?\b/i], ['GBP', /£/], ['VND', /₫|\bdong\b/i], ['LAK', /₭|\bkip\b/i], ['KHR', /៛|\briels?\b/i],
+    ['INR', /₹|\brupees?\b/i], ['MMK', /\bkyats?\b|ကျပ်/i], ['USD', /\bus\$|\bdollars?\b/i], ['SGD', /\bs\$/i], ['AUD', /\ba\$/i], ['MYR', /\bringgit\b/i], ['JPY', /\byen\b/i]]
+  function currencyIn(text) {
+    const s = String(text || '')
+    const code = currencies.find((c) => new RegExp('(^|[^A-Za-z])' + c + '([^A-Za-z]|$)', 'i').test(s))
+    return code || (CUR_SIGNS.find(([, re]) => re.test(s)) || [])[0] || ''
+  }
   const LIMIT = 25000, BIN_MAX = 5000, IMPORTS_MAX = 50, CUSTOM_MAX = 20
   // words the owner can rename (Settings → Names): list names, one of each, field labels
   const TERM_KEYS = ['products', 'customers', 'suppliers', 'product', 'customer', 'supplier', ...new Set(Object.values(fields).flat().map((f) => 'f_' + f))]
@@ -67,7 +75,9 @@
     }
     if (kind === 'products') {
       out.unit = out.unit || 'each'
-      out.currency = (out.currency || 'USD').toUpperCase()
+      const c = (out.currency || 'USD').toUpperCase()
+      out.currency = currencies.includes(c) ? c : currencyIn(c) || c
+      if (/^[\d\s.,]+$/.test(out.currency)) throw Error('Currency ' + out.currency + ' is a number. Set Currency to “Every row: …” instead of a column.')
       if (!currencies.includes(out.currency)) throw Error('Currency ' + out.currency + ' is not in the list')
     }
     return out
@@ -332,22 +342,33 @@
     }
     pass((h, names) => names.includes(h))                                                  // "Price"
     pass((h, names) => names.some((n) => n.length >= 3 && (h.startsWith(n) || h.endsWith(n))))   // "Price (฿)", "รายการ / Description"
+    if (kind === 'products' && !out.currency) {                                             // "THB / บาท", "Price (฿)"
+      const h = headers.find((x) => currencyIn(x))
+      if (h) {
+        out.currency = '=' + currencyIn(h)
+        if (!used.has(h) && !out.price) { out.price = h; used.add(h) }
+      }
+    }
     for (const f of fieldsOf(state, kind)) out[f] = out[f] || ''
     return out
   }
 
+  /** "=THB": the same currency for every row, in place of a column. */
+  const everyRow = (h) => typeof h === 'string' && h[0] === '=' && currencies.includes(h.slice(1))
   /** Column choices remembered for files with the same column names (Bring in data). */
   const importKey = (kind, headers) => kind + '|' + headers.map(norm).sort().join('|')
   function savedImport(state, kind, headers) {
     const m = state && state.imports && state.imports[importKey(kind, headers)]
     if (!m) return null
     const all = fieldsOf(state, kind), out = {}
-    for (const f of all) out[f] = headers.includes(m[f]) ? m[f] : ''
+    for (const f of all) out[f] = headers.includes(m[f]) || everyRow(m[f]) ? m[f] : ''
+    if (out.currency && !everyRow(out.currency) && all.some((f) => f !== 'currency' && out[f] === out.currency))
+      out.currency = currencyIn(out.currency) ? '=' + currencyIn(out.currency) : ''
     return out
   }
   function rememberImport(state, kind, headers, mapping) {
     const next = clone(state), key = importKey(kind, headers)
-    const keep = Object.fromEntries(Object.entries(mapping).filter(([f, h]) => fieldsOf(state, kind).includes(f) && headers.includes(h)))
+    const keep = Object.fromEntries(Object.entries(mapping).filter(([f, h]) => fieldsOf(state, kind).includes(f) && (headers.includes(h) || everyRow(h))))
     const rest = Object.entries(next.imports || {}).filter(([k]) => k !== key).slice(-(IMPORTS_MAX - 1))
     next.imports = Object.fromEntries([...rest, [key, keep]])
     return next
@@ -364,6 +385,7 @@
       try {
         const raw = {}
         for (const f of fieldsOf(state, kind)) { const idx = parsed.headers.indexOf(mapping[f]); if (idx >= 0) raw[f] = r[idx] }
+        if (everyRow(mapping.currency)) raw.currency = mapping.currency.slice(1)
         const key = kind === 'products' ? clean(raw.sku).toLowerCase() : ''
         if (key && seen.has(key)) return { line: i + 2, status: 'skip', message: 'SKU appears twice in this file' }
         if (key) seen.add(key)
@@ -562,7 +584,7 @@
   }
 
   return { fields, required, numeric, currencies, TERM_KEYS, blank, parseNumber, normalize, saveRecord, removeRecord, removeMany, restoreFromBin, emptyBin,
-    duplicate, setField, adjustNumbers, replaceText, pasteBlock, detectDelimiter, parseCSV, parseCells, guessMapping, savedImport, rememberImport,
+    duplicate, setField, adjustNumbers, replaceText, pasteBlock, detectDelimiter, parseCSV, parseCells, guessMapping, currencyIn, savedImport, rememberImport,
     previewImport, appendImport, csv, tsv, view, searchAll, categories, brand, customOf, fieldsOf, isNum, setCustom, setTerms, setHidden,
     validateBackup, sample }
 })
