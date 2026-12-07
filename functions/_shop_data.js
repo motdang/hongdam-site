@@ -2413,7 +2413,8 @@ export const CARDS = {
      "w": "wholesale-studio"
     },
     "unit": false,
-    "max": 99
+    "max": 99,
+    "full": true
    },
    {
     "id": "wholesale-studio-setup",
@@ -2431,7 +2432,8 @@ export const CARDS = {
      "w": "wholesale-studio-partner"
     },
     "unit": false,
-    "max": 99
+    "max": 99,
+    "full": true
    }
   ]
  },
