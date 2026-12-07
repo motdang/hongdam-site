@@ -23,7 +23,8 @@ const numField = (k, f) => S.isNum(db, k, f)
 const listName = (k) => t(k).toLowerCase ? (lang === 'en' ? t(k).toLowerCase() : t(k)) : t(k)
 
 // ---- workspace ----
-let db = S.blank(), journal = J.start(db), page = 'home', storageOK = true, loadFailed = false, loadedRaw = null
+const fresh = () => { const b = S.blank(); b.brand.currency = S.localCurrency(navigator.language); return b }
+let db = fresh(), journal = J.start(db), page = 'home', storageOK = true, loadFailed = false, loadedRaw = null
 let store = null, rev = 0, saveState = 'saved', savedAt = null, globalQ = ''
 const narrow = () => window.matchMedia('(max-width: 760px)').matches
 const ui = Object.fromEntries(KINDS.map((k) => [k, { q: '', cat: '', sort: '', dir: 'asc', mode: prefs['mode_' + k] || (narrow() ? 'cards' : k === 'products' ? 'sheet' : 'list'), sel: new Set(), limit: PAGE_ROWS }]))
@@ -91,7 +92,7 @@ function writeJournal(next) {
 async function reload() {
   const r = await store.load()
   rev = r.rev
-  journal = r.journal ? J.read(r.journal, S.validateBackup) : J.start(S.blank())
+  journal = r.journal ? J.read(r.journal, S.validateBackup) : J.start(fresh())
   db = journal.state; loadFailed = false
   for (const k of KINDS) for (const id of ui[k].sel) if (!db[k].some((x) => x.id === id)) ui[k].sel.delete(id)
   render()
@@ -447,7 +448,7 @@ async function readFiles(files) {
         }
         const tb = P.table(words)
         if (!tb.rows.length) throw Error(t('pdfNone', { f: f.name }))
-        tables.push({ file: f.name, headers: tb.headers, rows: tb.rows, hasHead: tb.guessedHeader })
+        tables.push({ file: f.name, raw: tb.guessedHeader ? [tb.headers, ...tb.rows] : tb.rows })
       } else if (name.endsWith('.xlsx')) {
         const sheets = (await X.read(await f.arrayBuffer())).filter((s) => s.rows.length)
         if (!sheets.length) throw Error(t('noneYet', { list: f.name }))
@@ -456,8 +457,7 @@ async function readFiles(files) {
         tables.push({ file: f.name + (sheets.length > 1 ? ' · ' + s.name : ''), raw: s.rows })
       } else if (name.endsWith('.xls')) throw Error(t('xlsOld'))
       else if (/\.(csv|tsv|txt)$/.test(name) || /^text\//.test(f.type)) {
-        const p = S.parseCSV(await f.text())
-        tables.push({ file: f.name, headers: p.headers, rows: p.rows, hasHead: true })
+        tables.push({ file: f.name, raw: S.readGrid(S.decodeText(await f.arrayBuffer())) })
       } else throw Error(t('unknownFile'))
     } catch (e) { problems.push(e.message || String(e)) }
   }
@@ -488,17 +488,15 @@ function pickSheet(file, sheets) {
 }
 /** Several tables → one: columns joined by name. */
 function joinTables(tables, firstRowHeads) {
-  const heads = [], rows = []
+  const heads = [], rows = [], notes = { title: [], repeats: 0, totals: 0, sections: 0, currency: '' }
   // "Code" and "Item code", "Price" and "Price (฿)": the same column when both name the same field
   const kind = KINDS.includes(bringKind) ? bringKind : 'products'
   const key = (h) => { const g = S.guessMapping(kind, [h], db); const f = S.fieldsOf(db, kind).find((x) => g[x] === h); return f ? 'f:' + f : 'h:' + h.trim().toLowerCase() }
   for (const tb of tables) {
-    let headers, body
-    if (tb.raw) { headers = firstRowHeads ? tb.raw[0].map((h, i) => String(h).trim() || 'Column ' + (i + 1)) : tb.raw[0].map((_, i) => 'Column ' + (i + 1)); body = firstRowHeads ? tb.raw.slice(1) : tb.raw }
-    else if (tb.hasHead && !firstRowHeads) { headers = tb.headers.map((_, i) => 'Column ' + (i + 1)); body = [tb.headers, ...tb.rows] }
-    else { headers = tb.headers; body = tb.rows }
-    const seen = new Map(), mine = new Set()
-    headers = headers.map((h) => { const c = (seen.get(h.toLowerCase()) || 0) + 1; seen.set(h.toLowerCase(), c); return c > 1 ? h + ' ' + c : h })
+    const shaped = S.shapeTable(tb.raw, { heads: firstRowHeads ? 'auto' : false })
+    const headers = shaped.headers, body = shaped.rows, mine = new Set()
+    notes.title.push(...shaped.notes.title); notes.currency = notes.currency || shaped.notes.currency
+    for (const n of ['repeats', 'totals', 'sections']) notes[n] += shaped.notes[n]
     const idx = headers.map((h) => {
       let k = key(h)
       if (mine.has(k)) k = 'h:' + h.trim().toLowerCase()   // a second price column in one file stays its own column
@@ -509,17 +507,20 @@ function joinTables(tables, firstRowHeads) {
     })
     for (const r of body) { const row = []; r.forEach((v, j) => { row[idx[j]] = String(v ?? '').trim() }); rows.push(row) }
   }
-  return { headers: heads.map((x) => x.h), rows: rows.map((r) => Array.from({ length: heads.length }, (_, i) => r[i] ?? '')).filter((r) => r.some(Boolean)) }
+  return { headers: heads.map((x) => x.h), rows: rows.map((r) => Array.from({ length: heads.length }, (_, i) => r[i] ?? '')).filter((r) => r.some(Boolean)), notes }
 }
 let tableCtx = null
 function tableModal(tables, problems = []) {
-  tableCtx = { tables, heads: tables.some((x) => x.raw) ? true : tables.every((x) => x.hasHead !== false) }
+  tableCtx = { tables, heads: true }
   drawTableModal(problems)
 }
 function drawTableModal(problems = []) {
   const j = joinTables(tableCtx.tables, tableCtx.heads), files = tableCtx.tables.map((x) => x.file).join(', ')
   tableCtx.joined = j
+  const left = [j.notes.title.length && t('leftTitle', { n: j.notes.title.length }), j.notes.repeats && t('leftRepeats', { n: j.notes.repeats }), j.notes.totals && t('leftTotals', { n: j.notes.totals })].filter(Boolean)
   modal(toExcelOnly ? t('pdfToExcel') : t('bringTitle'), `<p><b>${esc(t('pdfFound', { r: j.rows.length, c: j.headers.length, f: files }))}</b></p>${problems.length ? `<p class="alert">${esc(problems.join(' · '))}</p>` : ''}` +
+    (left.length ? `<p class="note">${esc(t('leftOut'))}: ${esc(left.join(', '))}${j.notes.title.length ? ` <span class="tag">${esc(j.notes.title.join(' · ').slice(0, 120))}</span>` : ''}</p>` : '') +
+    (j.notes.sections ? `<p class="note">${esc(t('sectionsMade', { n: j.notes.sections }))}</p>` : '') +
     `<label class="check"><input type="checkbox" id="headsBox" ${tableCtx.heads ? 'checked' : ''}> ${esc(t('firstRowHeads'))}</label>` +
     `<div class="tablewrap preview"><table class="mini"><thead><tr>${j.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${j.rows.slice(0, 12).map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` +
     (j.rows.length > 12 ? `<p class="note">${12} ${esc(t('of', { n: j.rows.length }))}</p>` : '') +
@@ -528,26 +529,41 @@ function drawTableModal(problems = []) {
 const mappingSample = (parsed, h) => { const i = parsed.headers.indexOf(h); const r = parsed.rows.find((x) => x[i]); return r ? r[i] : '' }
 function importModal(parsed, k) {
   if (page !== k) { page = k; render() }
-  const saved = S.savedImport(db, k, parsed.headers), guess = saved || S.guessMapping(k, parsed.headers, db)
-  importCtx = { parsed, k, baseline: JSON.stringify(db[k]), preview: null, mode: 'skip' }
+  const saved = S.savedImport(db, k, parsed.headers)
+  const plan = S.planImport(db, k, parsed)
+  importCtx = { source: parsed, plan, k, offered: plan.added, baseline: JSON.stringify(db[k]), preview: null, mode: 'skip' }
+  const guess = plan.mapping, heads = plan.table.headers
   const hasSkus = k === 'products' && db.products.some((p) => p.sku)
-  modal(t('bringTitle') + ' → ' + t(k), `<p>${esc(t('mapLead'))}</p>${saved ? `<p class="note ok">${esc(t('mapSaved'))}</p>` : ''}<form id="mapForm"><div class="formgrid">${shownFields(k).map((f) => `<label>${esc(fl(f))}${S.required[k].includes(f) ? ' *' : ''}<select name="${f}"><option value="">${esc(f === 'currency' ? t('everyRow', { c: db.brand.currency }) : t('leaveOut'))}</option>${f === 'currency' ? `<optgroup label="${esc(t('everyRowGroup'))}">${S.currencies.filter((c) => c !== db.brand.currency).map((c) => `<option value="=${c}" ${guess[f] === '=' + c ? 'selected' : ''}>${esc(t('everyRow', { c }))}</option>`).join('')}</optgroup><optgroup label="${esc(t('fromColumn'))}">` : ''}${parsed.headers.map((h) => `<option value="${esc(h)}" ${guess[f] === h ? 'selected' : ''}>${esc(h)}${mappingSample(parsed, h) ? ' — ' + esc(t('sample', { v: mappingSample(parsed, h).slice(0, 30) })) : ''}</option>`).join('')}${f === 'currency' ? '</optgroup>' : ''}</select></label>`).join('')}</div>` +
+  const opt = (h, f) => `<option value="${esc(h)}" ${guess[f] === h ? 'selected' : ''}>${esc(h)}${mappingSample(plan.table, h) ? ' — ' + esc(t('sample', { v: mappingSample(plan.table, h).slice(0, 30) })) : ''}</option>`
+  const cur = db.brand.currency
+  const select = (f) => f === 'currency'
+    ? `<select name="currency"><optgroup label="${esc(t('everyRowGroup'))}">${[cur, ...S.currencies.filter((c) => c !== cur)].map((c) => `<option value="=${c}" ${(guess.currency || '=' + cur) === '=' + c ? 'selected' : ''}>${esc(t('everyRow', { c }))}</option>`).join('')}</optgroup><optgroup label="${esc(t('fromColumn'))}">${heads.map((h) => opt(h, f)).join('')}</optgroup></select>`
+    : `<select name="${f}"><option value="">${esc(t('leaveOut'))}</option>${heads.map((h) => opt(h, f)).join('')}</select>`
+  modal(t('bringTitle') + ' → ' + t(k), `<p>${esc(t('mapLead'))}</p>${saved ? `<p class="note ok">${esc(t('mapSaved'))}</p>` : ''}<form id="mapForm"><div class="formgrid">${shownFields(k).map((f) => `<label>${esc(fl(f))}${S.required[k].includes(f) ? ' *' : ''}${select(f)}</label>`).join('')}</div>` +
+    (plan.added.length ? `<fieldset class="choice" id="ownBox"><legend>${esc(t('newOwnFields'))}</legend><p class="note">${esc(t('newOwnHint'))}</p>${plan.added.map((h) => `<label class="check"><input type="checkbox" name="__keep" value="${esc(h)}" checked> ${esc(h)}${mappingSample(plan.table, h) ? ' — ' + esc(t('sample', { v: mappingSample(plan.table, h).slice(0, 30) })) : ''}</label>`).join('')}</fieldset>` : '') +
     (hasSkus ? `<fieldset class="choice"><legend>${esc(t('whenSku'))}</legend><label class="check"><input type="radio" name="__mode" value="skip" checked> ${esc(t('skipIt'))}</label><label class="check"><input type="radio" name="__mode" value="update"> ${esc(t('updateIt'))}</label></fieldset>` : '') +
     `</form><div id="importPreview"></div>`, true)
   preview()
 }
+/** The form's choices → the columns for each field, and the columns kept as the owner's own fields. */
+function mapChoices() {
+  const fd = new FormData($('mapForm')), o = {}
+  for (const [k, v] of fd) if (!k.startsWith('__')) o[k] = v
+  return { mapping: o, keep: fd.getAll('__keep').map(String), mode: fd.get('__mode') || 'skip' }
+}
 function preview() {
   const x = importCtx, form = $('mapForm')
   if (!x || !form) return
-  const o = Object.fromEntries(new FormData(form))
-  x.mode = o.__mode || 'skip'; delete o.__mode
+  const c0 = mapChoices()
+  x.mode = c0.mode
   try {
-    x.preview = S.previewImport(db, x.k, x.parsed, o, x.mode)
+    x.plan = S.planImport(db, x.k, x.source, { mapping: c0.mapping, keep: c0.keep })
+    x.preview = S.previewImport(x.plan.state, x.k, x.plan.table, x.plan.mapping, x.mode)
     const c = { new: 0, update: 0, skip: 0, error: 0, same: 0 }
     x.preview.forEach((r) => c[r.status]++)
     const n = c.new + c.update
     const show = [...x.preview.filter((r) => r.status === 'error'), ...x.preview.filter((r) => r.status !== 'error')].slice(0, 100)
-    const desc = (r) => r.status === 'update' ? esc(r.record.name) + ' · ' + r.diff.map((f) => esc(fl(f)) + ' → ' + esc(r.record[f])).join(', ') : esc(r.record?.name || '') + (r.record?.sku ? ' · ' + esc(r.record.sku) : '') + (r.message ? ` <span class="warn">${esc(r.message)}</span>` : '')
+    const desc = (r) => r.status === 'update' ? esc(r.record.name) + ' · ' + r.diff.map((f) => esc(fl(f)) + ' → ' + esc(r.record[f])).join(', ') : esc(r.record?.name || '') + (r.record?.sku ? ' · ' + esc(r.record.sku) : '') + (r.record?.price ? ' · ' + esc(money(r.record.price, r.record.currency)) : '') + (r.message ? ` <span class="warn">${esc(r.message)}</span>` : '')
     $('importPreview').innerHTML = `<div class="counts">${['new', 'update', 'same', 'skip', 'error'].filter((s) => c[s]).map((s) => `<span class="pill ${s}">${esc(t('count' + { new: 'New', update: 'Upd', same: 'Same', skip: 'Skip', error: 'Err' }[s], { n: c[s] }))}</span>`).join('')}</div>` +
       `<div class="tablewrap preview"><table class="mini"><thead><tr><th>${esc(t('line'))}</th><th>${esc(t('status'))}</th><th>${esc(fl('name'))}</th></tr></thead><tbody>${show.map((r) => `<tr><td>${r.line}</td><td class="st ${r.status}">${esc(t('st_' + r.status))}</td><td>${desc(r)}</td></tr>`).join('')}</tbody></table></div>` +
       (c.error ? `<label class="check"><input type="checkbox" id="skipErrors"> ${esc(t('leaveErrors'))}</label>` : '') +
@@ -634,17 +650,20 @@ function act(a, b) {
     const j = tableCtx.joined, base = (tableCtx.tables[0].file.replace(/\.[^.]+$/, '') || 'table') + (tableCtx.tables.length > 1 ? '-and-more' : '')
     if (a === 'table-xlsx') download(base + '.xlsx', X.write([{ name: base.slice(0, 31), rows: [j.headers, ...j.rows], numeric: new Set(j.headers.map((_, i) => i).filter((i) => j.rows.length && j.rows.every((r) => !r[i] || /^-?\d+(\.\d+)?$/.test(r[i])))) }]), xlsxType)
     else download(base + '.csv', '﻿' + S.csv([j.headers, ...j.rows]), 'text/csv;charset=utf-8')
-  } else if (a === 'table-use') { const into = $('intoKind').value; const j = tableCtx.joined; tableCtx = null; importModal({ headers: j.headers, rows: j.rows }, into) }
+  } else if (a === 'table-use') { const into = $('intoKind').value; const j = tableCtx.joined; tableCtx = null; importModal({ headers: j.headers, rows: j.rows, notes: j.notes }, into) }
   else if (a === 'apply-import') {
     const x = importCtx
     if (!x?.preview || x.baseline !== JSON.stringify(db[x.k])) throw Error(t('changedWhileOpen'))
     const c = { new: 0, update: 0 }
     const skipErrors = !!$('skipErrors')?.checked
     x.preview.forEach((r) => { if (r.status in c) c[r.status]++ })
-    const m = Object.fromEntries(new FormData($('mapForm'))); delete m.__mode
-    persist(S.rememberImport(S.appendImport(db, x.k, x.preview, { skipErrors }), x.k, x.parsed.headers, m), 'Brought in ' + x.k)
+    let next = S.rememberImport(S.appendImport(x.plan.state, x.k, x.preview, { skipErrors }), x.k, x.source.headers, x.plan.mapping)
+    const curs = new Set(x.preview.filter((r) => r.status === 'new').map((r) => r.record.currency))
+    const first = x.k === 'products' && !db.products.length && curs.size === 1 && !curs.has(db.brand.currency) ? [...curs][0] : ''
+    if (first) next = { ...next, brand: { ...next.brand, currency: first } }
+    persist(next, 'Brought in ' + x.k)
     $('dialog').close(); importCtx = null; render()
-    toast(t('imported', { a: c.new, u: c.update }), { undo: true })
+    toast(t('imported', { a: c.new, u: c.update }) + (first ? ' · ' + t('currencyNow', { c: first }) : ''), { undo: true })
   }
 }
 document.addEventListener('click', (e) => {
@@ -696,8 +715,7 @@ document.addEventListener('submit', (e) => {
     else if (f.id === 'pasteForm') {
       const text = String(new FormData(f).get('text') || '')
       if (!text.trim()) return
-      const p = S.parseCSV(text)
-      tableModal([{ file: '—', headers: p.headers, rows: p.rows, hasHead: true }])
+      tableModal([{ file: '—', raw: S.readGrid(text, text.includes('\t') ? '\t' : undefined) }])
     }
   } catch (x) { if (x && x.demo) return fail(x); const e2 = $('formError') || $('fieldsError') || err; if (e2) e2.textContent = x.message; else fail(x) }
 })
