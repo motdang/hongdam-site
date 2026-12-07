@@ -65,6 +65,8 @@ BY_PATH = [
     (r"^invoice/", "tools/build_invoice.py"),
     (r"^tasks/", "tools/build_tasks.py"),
     (r"^market/", "tools/build_market.py"),
+    (r"^software/wholesale-studio/demo/", "../wholesale-studio tools/package.py --demo-into (the app's demo)"),
+    (r"^software/wholesale-studio/", "tools/pages.py"),
     (r"^(?:own|redteam|bots|github|php|web|visa|money|moving|stay|care|ai|fix|help|luck|merit|design|charity|ship|tours|translate|outsource|weddings|data|shop|media)/", "tools/pages.py"),
 ]
 

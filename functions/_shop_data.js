@@ -2402,6 +2402,20 @@ export const CARDS = {
   "act": "ask",
   "en": "Thai places data"
  },
+ "wholesale-studio": {
+  "act": "buy",
+  "en": "Wholesale Studio: your product list app",
+  "opts": [
+   {
+    "id": "wholesale-studio",
+    "price": {
+     "walk": true
+    },
+    "unit": false,
+    "max": 99
+   }
+  ]
+ },
  "merit-dead": {
   "act": "buy",
   "en": "Merit (Buddhist good deeds) for someone who died",

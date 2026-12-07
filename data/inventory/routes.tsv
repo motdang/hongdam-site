@@ -18,12 +18,15 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /ask-nan/	en	docs/ask-nan/index.html	asknan	tools/build_asknan.py				Ask Nan a question	#ask	yes	/ask-nan/	en,th	
 /ask-nan/ai-built-my-app-whats-left/	en	docs/ask-nan/ai-built-my-app-whats-left/index.html	asknan	tools/build_asknan.py				Run the two-minute check	https://hongdam.net/studio/notes/supabase-public-key-open-tables/	yes	/ask-nan/ai-built-my-app-whats-left/		
 /ask-nan/can-i-pay-in-art/	en	docs/ask-nan/can-i-pay-in-art/index.html	asknan	tools/build_asknan.py				See the art trades	https://motdang.net/sites/paid-in-art/	yes	/ask-nan/can-i-pay-in-art/		
+/ask-nan/can-strangers-trick-my-chatbot/	en	docs/ask-nan/can-strangers-trick-my-chatbot/index.html	asknan	tools/build_asknan.py				Test your chatbot free	https://hongdam.net/redteam/	yes	/ask-nan/can-strangers-trick-my-chatbot/		
 /ask-nan/gas-means-lpg-in-thailand/	en	docs/ask-nan/gas-means-lpg-in-thailand/index.html	asknan	tools/build_asknan.py				Open Gas and Diesel	https://motdang.net/sites/gas-and-diesel/	yes	/ask-nan/gas-means-lpg-in-thailand/		
 /ask-nan/how-to-use-a-bum-gun/	en	docs/ask-nan/how-to-use-a-bum-gun/index.html	asknan	tools/build_asknan.py				Open the bum gun page	https://motdang.net/sites/bum-gun/	yes	/ask-nan/how-to-use-a-bum-gun/		
 /ask-nan/if-my-ai-goes-away/	en	docs/ask-nan/if-my-ai-goes-away/index.html	asknan	tools/build_asknan.py				Plan your move	https://nanobotco.github.io/moving-day/	yes	/ask-nan/if-my-ai-goes-away/		
 /ask-nan/most-of-my-readers-are-robots/	en	docs/ask-nan/most-of-my-readers-are-robots/index.html	asknan	tools/build_asknan.py				Read What Bots Craaave	https://nanobotco.github.io/bots-crave/	yes	/ask-nan/most-of-my-readers-are-robots/		
+/ask-nan/mountain-vanishes-at-8am-smoke-season/	en	docs/ask-nan/mountain-vanishes-at-8am-smoke-season/index.html	asknan	tools/build_asknan.py				Open The Smoky Season	https://motdang.net/sites/smoky-season/	yes	/ask-nan/mountain-vanishes-at-8am-smoke-season/		
 /ask-nan/sending-things-across-thailand/	en	docs/ask-nan/sending-things-across-thailand/index.html	asknan	tools/build_asknan.py				Choose what and where to send	https://motdang.net/sites/send-it/	yes	/ask-nan/sending-things-across-thailand/		
 /ask-nan/seven-eleven-at-home/	en	docs/ask-nan/seven-eleven-at-home/index.html	asknan	tools/build_asknan.py				Find my microwave time	https://motdang.net/sites/wave-at-home/	yes	/ask-nan/seven-eleven-at-home/		
+/ask-nan/ship-a-whole-house-to-thailand/	en	docs/ask-nan/ship-a-whole-house-to-thailand/index.html	asknan	tools/build_asknan.py				Count your boxes	https://motdang.net/sites/ship-to-thailand/	yes	/ask-nan/ship-a-whole-house-to-thailand/		
 /ask-nan/should-i-pay-a-bot/	en	docs/ask-nan/should-i-pay-a-bot/index.html	asknan	tools/build_asknan.py				See the bot bounty	https://motdang.net/anthill/bounty	yes	/ask-nan/should-i-pay-a-bot/		
 /ask-nan/two-drums-means-8pm/	en	docs/ask-nan/two-drums-means-8pm/index.html	asknan	tools/build_asknan.py				Open Telling Time in Thai	https://nanobotco.github.io/thai-time/	yes	/ask-nan/two-drums-means-8pm/		
 /ask-nan/va-sign-in-from-thailand/	en	docs/ask-nan/va-sign-in-from-thailand/index.html	asknan	tools/build_asknan.py				Getting In, in Thai	https://nanobotco.github.io/getting-in/th/	yes	/ask-nan/va-sign-in-from-thailand/		
@@ -189,7 +192,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /de/shop/signs/	de	docs/de/shop/signs/index.html	p-m	tools/build_minisites.py	signs	card	buy	Kaufen	/de/buy/?c=signs	yes	/de/shop/signs/	de,en,my,th,zh	
 /de/shop/stall-page/	de	docs/de/shop/stall-page/index.html	p-m	tools/build_minisites.py	stall-page	card	buy	Kaufen	/de/buy/?c=stall-page	yes	/de/shop/stall-page/	de,en,my,th,zh	
 /de/shop/trade-photos/	de	docs/de/shop/trade-photos/index.html	p-m	tools/build_minisites.py	trade-photos	card	buy	Kaufen	/de/buy/?c=trade-photos	yes	/de/shop/trade-photos/	de,en,my,th,zh	
-/de/software/	de	docs/de/software/index.html	p-soft	tools/build_arrange.py software				So funktioniert es (öffnet pm.nanobotco.workers.dev, die eig	https://pm.nanobotco.workers.dev/about/	yes	/de/software/	de,en,my,th,zh	
+/de/software/	de	docs/de/software/index.html	p-soft	tools/build_arrange.py software				Demo ausprobieren (öffnet hongdam.net, die eigene Seite)	/software/wholesale-studio/demo/	yes	/de/software/	de,en,my,th,zh	
 /de/stay/	de	docs/de/stay/index.html	p-cat	tools/build_shop.py category()	stay	category		Kaufen	/de/buy/?c=stay-check	yes	/de/stay/	de,en,my,th,zh	
 /de/stay/agency-sheet/	de	docs/de/stay/agency-sheet/index.html	p-m	tools/build_minisites.py	agency-sheet	card	buy	Kaufen	/de/buy/?c=agency-sheet	yes	/de/stay/agency-sheet/	de,en,my,th,zh	
 /de/stay/npa-homes/	de	docs/de/stay/npa-homes/index.html	p-m	tools/build_minisites.py	npa-homes	card	buy	Kaufen	/de/buy/?c=npa-homes	yes	/de/stay/npa-homes/	de,en,my,th,zh	
@@ -453,7 +456,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /my/shop/signs/	my	docs/my/shop/signs/index.html	p-m	tools/build_minisites.py	signs	card	buy	ဝယ်ရန်	/my/buy/?c=signs	yes	/my/shop/signs/	de,en,my,th,zh	
 /my/shop/stall-page/	my	docs/my/shop/stall-page/index.html	p-m	tools/build_minisites.py	stall-page	card	buy	ဝယ်ရန်	/my/buy/?c=stall-page	yes	/my/shop/stall-page/	de,en,my,th,zh	
 /my/shop/trade-photos/	my	docs/my/shop/trade-photos/index.html	p-m	tools/build_minisites.py	trade-photos	card	buy	ဝယ်ရန်	/my/buy/?c=trade-photos	yes	/my/shop/trade-photos/	de,en,my,th,zh	
-/my/software/	my	docs/my/software/index.html	p-soft	tools/build_arrange.py software				အလုပ်လုပ်ပုံ ကြည့်ရန် (pm.nanobotco.workers.dev ကို ဖွင့်သည်	https://pm.nanobotco.workers.dev/about/	yes	/my/software/	de,en,my,th,zh	
+/my/software/	my	docs/my/software/index.html	p-soft	tools/build_arrange.py software				စမ်းသပ်ဗားရှင်း (hongdam.net ကို ဖွင့်သည် (၎င်း၏ ကိုယ်ပိုင်ဆ	/software/wholesale-studio/demo/	yes	/my/software/	de,en,my,th,zh	
 /my/stay/	my	docs/my/stay/index.html	p-cat	tools/build_shop.py category()	stay	category		ဝယ်ရန်	/my/buy/?c=stay-check	yes	/my/stay/	de,en,my,th,zh	
 /my/stay/agency-sheet/	my	docs/my/stay/agency-sheet/index.html	p-m	tools/build_minisites.py	agency-sheet	card	buy	ဝယ်ရန်	/my/buy/?c=agency-sheet	yes	/my/stay/agency-sheet/	de,en,my,th,zh	
 /my/stay/npa-homes/	my	docs/my/stay/npa-homes/index.html	p-m	tools/build_minisites.py	npa-homes	card	buy	ဝယ်ရန်	/my/buy/?c=npa-homes	yes	/my/stay/npa-homes/	de,en,my,th,zh	
@@ -537,7 +540,9 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /shop/signs/	en	docs/shop/signs/index.html	p-m	tools/build_minisites.py	signs	card	buy	Buy	/buy/?c=signs	yes	/shop/signs/	de,en,my,th,zh	
 /shop/stall-page/	en	docs/shop/stall-page/index.html	p-m	tools/build_minisites.py	stall-page	card	buy	Buy	/buy/?c=stall-page	yes	/shop/stall-page/	de,en,my,th,zh	
 /shop/trade-photos/	en	docs/shop/trade-photos/index.html	p-m	tools/build_minisites.py	trade-photos	card	buy	Buy	/buy/?c=trade-photos	yes	/shop/trade-photos/	de,en,my,th,zh	
-/software/	en	docs/software/index.html	p-soft	tools/build_arrange.py software				See how it works (opens pm.nanobotco.workers.dev, its own si	https://pm.nanobotco.workers.dev/about/	yes	/software/	de,en,my,th,zh	
+/software/	en	docs/software/index.html	p-soft	tools/build_arrange.py software				Try the demo (opens hongdam.net, its own site)	/software/wholesale-studio/demo/	yes	/software/	de,en,my,th,zh	
+/software/wholesale-studio/	en	docs/software/wholesale-studio/index.html	-	tools/pages.py				Buy · ซื้อ	/buy/?c=wholesale-studio	yes	/software/wholesale-studio/		
+/software/wholesale-studio/demo/	en	docs/software/wholesale-studio/demo/index.html	-	../wholesale-studio tools/package.py --demo-into (the app's demo)						no			
 /stats/	en	docs/stats/index.html	-	docs/stats/ (by hand; reads /api/hit)						noindex			
 /stay/	en	docs/stay/index.html	p-cat	tools/build_shop.py category()	stay	category		Buy	/buy/?c=stay-check	yes	/stay/	de,en,my,th,zh	
 /stay/agency-sheet/	en	docs/stay/agency-sheet/index.html	p-m	tools/build_minisites.py	agency-sheet	card	buy	Buy	/buy/?c=agency-sheet	yes	/stay/agency-sheet/	de,en,my,th,zh	
@@ -549,6 +554,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /studio/	en	docs/studio/index.html	studio	tools/build_studio.py						yes	/studio/	de,en,my,th,zh	
 /studio/black-swan/	en	docs/studio/black-swan/index.html	studio	tools/build_studio.py						yes	/studio/black-swan/	de,en,my,th,zh	
 /studio/black-swan/one/	en	docs/studio/black-swan/one/index.html	studio	tools/build_studio.py						no			
+/studio/broken-search-bar/	en	docs/studio/broken-search-bar/index.html	studio	tools/build_studio.py						no	/studio/broken-search-bar/		
 /studio/crypto-safety/	en	docs/studio/crypto-safety/index.html	studio	tools/build_studio.py						yes	/studio/crypto-safety/	de,en,my,th,zh	
 /studio/dj/	en	docs/studio/dj/index.html	studio	tools/build_studio.py						noindex	/studio/dj/	en,th	
 /studio/notes/	en	docs/studio/notes/index.html	studio	tools/build_studio.py						yes	/studio/notes/	en,th	
@@ -556,27 +562,46 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /studio/notes/automation-cost-per-run/	en	docs/studio/notes/automation-cost-per-run/index.html	studio	tools/build_studio.py						yes	/studio/notes/automation-cost-per-run/		
 /studio/notes/cloudflare-dns-scan-list-dkim-generated-names/	en	docs/studio/notes/cloudflare-dns-scan-list-dkim-generated-names/index.html	studio	tools/build_studio.py						yes	/studio/notes/cloudflare-dns-scan-list-dkim-generated-names/		
 /studio/notes/deepseek-flash-1017-faster-not-shorter/	en	docs/studio/notes/deepseek-flash-1017-faster-not-shorter/index.html	studio	tools/build_studio.py						yes	/studio/notes/deepseek-flash-1017-faster-not-shorter/		
+/studio/notes/domain-move-one-pages-line-147-urls-posts-become-get/	en	docs/studio/notes/domain-move-one-pages-line-147-urls-posts-become-get/index.html	studio	tools/build_studio.py						yes	/studio/notes/domain-move-one-pages-line-147-urls-posts-become-get/		
+/studio/notes/drupal-install-php-exploited-four-changes-exact-match-misses/	en	docs/studio/notes/drupal-install-php-exploited-four-changes-exact-match-misses/index.html	studio	tools/build_studio.py						yes	/studio/notes/drupal-install-php-exploited-four-changes-exact-match-misses/		
 /studio/notes/github-agentic-workflows-default-cap/	en	docs/studio/notes/github-agentic-workflows-default-cap/index.html	studio	tools/build_studio.py						yes	/studio/notes/github-agentic-workflows-default-cap/		
+/studio/notes/github-pull-request-target-blocked-no-check-on-pr/	en	docs/studio/notes/github-pull-request-target-blocked-no-check-on-pr/index.html	studio	tools/build_studio.py						yes	/studio/notes/github-pull-request-target-blocked-no-check-on-pr/		
 /studio/notes/glm-5-3-flash-replacements-gemma-4-qwen-3-8-measured/	en	docs/studio/notes/glm-5-3-flash-replacements-gemma-4-qwen-3-8-measured/index.html	studio	tools/build_studio.py						yes	/studio/notes/glm-5-3-flash-replacements-gemma-4-qwen-3-8-measured/		
 /studio/notes/glm-5-3-leak-canary-test/	en	docs/studio/notes/glm-5-3-leak-canary-test/index.html	studio	tools/build_studio.py						yes	/studio/notes/glm-5-3-leak-canary-test/		
+/studio/notes/hy-mt3-thai-1-35-gb-judge-it-outranks/	en	docs/studio/notes/hy-mt3-thai-1-35-gb-judge-it-outranks/index.html	studio	tools/build_studio.py						yes	/studio/notes/hy-mt3-thai-1-35-gb-judge-it-outranks/		
 /studio/notes/inkling-2-small-reasoning-effort-none-still-thinks/	en	docs/studio/notes/inkling-2-small-reasoning-effort-none-still-thinks/index.html	studio	tools/build_studio.py						yes	/studio/notes/inkling-2-small-reasoning-effort-none-still-thinks/		
 /studio/notes/link-cards-mastodon-bluesky/	en	docs/studio/notes/link-cards-mastodon-bluesky/index.html	studio	tools/build_studio.py						yes	/studio/notes/link-cards-mastodon-bluesky/		
 /studio/notes/llama-cpp-1-0-0-removed-calls-fp8-kv-cache/	en	docs/studio/notes/llama-cpp-1-0-0-removed-calls-fp8-kv-cache/index.html	studio	tools/build_studio.py						yes	/studio/notes/llama-cpp-1-0-0-removed-calls-fp8-kv-cache/		
 /studio/notes/lovable-agent-tools-no-rate-limit/	en	docs/studio/notes/lovable-agent-tools-no-rate-limit/index.html	studio	tools/build_studio.py						yes	/studio/notes/lovable-agent-tools-no-rate-limit/		
+/studio/notes/lovable-haiku-4-5-retires-2-december-temperature-fails/	en	docs/studio/notes/lovable-haiku-4-5-retires-2-december-temperature-fails/index.html	studio	tools/build_studio.py						yes	/studio/notes/lovable-haiku-4-5-retires-2-december-temperature-fails/		
 /studio/notes/magento-polyshell-on-cisa-kev/	en	docs/studio/notes/magento-polyshell-on-cisa-kev/index.html	studio	tools/build_studio.py						yes	/studio/notes/magento-polyshell-on-cisa-kev/		
 /studio/notes/n8n-3-npm-ends-timeouts-no-way-back/	en	docs/studio/notes/n8n-3-npm-ends-timeouts-no-way-back/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-3-npm-ends-timeouts-no-way-back/		
+/studio/notes/n8n-global-credential-runs-stop-blanking/	en	docs/studio/notes/n8n-global-credential-runs-stop-blanking/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-global-credential-runs-stop-blanking/		
+/studio/notes/n8n-trigger-retries-25-in-72-hours-crash-shutoff-off/	en	docs/studio/notes/n8n-trigger-retries-25-in-72-hours-crash-shutoff-off/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-trigger-retries-25-in-72-hours-crash-shutoff-off/		
+/studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/	en	docs/studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/index.html	studio	tools/build_studio.py						yes	/studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/		
 /studio/notes/npm-install-scripts-before-vercel/	en	docs/studio/notes/npm-install-scripts-before-vercel/index.html	studio	tools/build_studio.py						yes	/studio/notes/npm-install-scripts-before-vercel/		
 /studio/notes/openssh-10-6p2-alpine-musl-password-bypass-fixed/	en	docs/studio/notes/openssh-10-6p2-alpine-musl-password-bypass-fixed/index.html	studio	tools/build_studio.py						yes	/studio/notes/openssh-10-6p2-alpine-musl-password-bypass-fixed/		
+/studio/notes/order-tickets-symbol-codes-186-of-660-wrong-json-46/	en	docs/studio/notes/order-tickets-symbol-codes-186-of-660-wrong-json-46/index.html	studio	tools/build_studio.py						yes	/studio/notes/order-tickets-symbol-codes-186-of-660-wrong-json-46/		
 /studio/notes/php2shell-fixed-releases-and-restart/	en	docs/studio/notes/php2shell-fixed-releases-and-restart/index.html	studio	tools/build_studio.py						yes	/studio/notes/php2shell-fixed-releases-and-restart/		
+/studio/notes/qwen4-35b-a3b-is-57b-on-disk-ngram-table-11-gb/	en	docs/studio/notes/qwen4-35b-a3b-is-57b-on-disk-ngram-table-11-gb/index.html	studio	tools/build_studio.py						yes	/studio/notes/qwen4-35b-a3b-is-57b-on-disk-ngram-table-11-gb/		
+/studio/notes/secrets-scanner-wore-16-ai-crawler-names/	en	docs/studio/notes/secrets-scanner-wore-16-ai-crawler-names/index.html	studio	tools/build_studio.py						yes	/studio/notes/secrets-scanner-wore-16-ai-crawler-names/		
 /studio/notes/state-tracking-one-go-vs-written-steps/	en	docs/studio/notes/state-tracking-one-go-vs-written-steps/index.html	studio	tools/build_studio.py						yes	/studio/notes/state-tracking-one-go-vs-written-steps/		
 /studio/notes/supabase-cbc-ciphers-removed-9-of-163-clients-fail/	en	docs/studio/notes/supabase-cbc-ciphers-removed-9-of-163-clients-fail/index.html	studio	tools/build_studio.py						yes	/studio/notes/supabase-cbc-ciphers-removed-9-of-163-clients-fail/		
 /studio/notes/supabase-cli-v3-default-db-push-stops-in-ci/	en	docs/studio/notes/supabase-cli-v3-default-db-push-stops-in-ci/index.html	studio	tools/build_studio.py						yes	/studio/notes/supabase-cli-v3-default-db-push-stops-in-ci/		
 /studio/notes/supabase-public-key-open-tables/	en	docs/studio/notes/supabase-public-key-open-tables/index.html	studio	tools/build_studio.py						yes	/studio/notes/supabase-public-key-open-tables/		
 /studio/notes/thai-tokens-cost-by-model/	en	docs/studio/notes/thai-tokens-cost-by-model/index.html	studio	tools/build_studio.py						yes	/studio/notes/thai-tokens-cost-by-model/		
+/studio/notes/vercel-20-mib-bodies-4-gb-memory-server-actions-1-mb/	en	docs/studio/notes/vercel-20-mib-bodies-4-gb-memory-server-actions-1-mb/index.html	studio	tools/build_studio.py						yes	/studio/notes/vercel-20-mib-bodies-4-gb-memory-server-actions-1-mb/		
+/studio/notes/vote-stopping-rule-7-calls-certified-wrong-twice/	en	docs/studio/notes/vote-stopping-rule-7-calls-certified-wrong-twice/index.html	studio	tools/build_studio.py						yes	/studio/notes/vote-stopping-rule-7-calls-certified-wrong-twice/		
+/studio/notes/week-node-security-9-december-github-tokens-r2-limit/	en	docs/studio/notes/week-node-security-9-december-github-tokens-r2-limit/index.html	studio	tools/build_studio.py						yes	/studio/notes/week-node-security-9-december-github-tokens-r2-limit/		
+/studio/notes/week-ruby-seven-fixes-versions-30-days-merge-token/	en	docs/studio/notes/week-ruby-seven-fixes-versions-30-days-merge-token/index.html	studio	tools/build_studio.py						yes	/studio/notes/week-ruby-seven-fixes-versions-30-days-merge-token/		
 /studio/notes/week-supabase-grants-brotli-mistral/	en	docs/studio/notes/week-supabase-grants-brotli-mistral/index.html	studio	tools/build_studio.py						yes	/studio/notes/week-supabase-grants-brotli-mistral/		
+/studio/notes/week-vercel-build-minutes-free-email-supabase-jsonc/	en	docs/studio/notes/week-vercel-build-minutes-free-email-supabase-jsonc/index.html	studio	tools/build_studio.py						yes	/studio/notes/week-vercel-build-minutes-free-email-supabase-jsonc/		
 /studio/notes/week-workers-ai-deprecations-node-gemini/	en	docs/studio/notes/week-workers-ai-deprecations-node-gemini/index.html	studio	tools/build_studio.py						yes	/studio/notes/week-workers-ai-deprecations-node-gemini/		
 /studio/notes/week-workers-spend-limits-node-fixes-brownout/	en	docs/studio/notes/week-workers-spend-limits-node-fixes-brownout/index.html	studio	tools/build_studio.py						yes	/studio/notes/week-workers-spend-limits-node-fixes-brownout/		
 /studio/notes/wordpress-upgrade-window-partial-vs-full/	en	docs/studio/notes/wordpress-upgrade-window-partial-vs-full/index.html	studio	tools/build_studio.py						yes	/studio/notes/wordpress-upgrade-window-partial-vs-full/		
+/studio/notes/workers-ai-hidden-date-llama-3-3-gpt-oss-day-behind/	en	docs/studio/notes/workers-ai-hidden-date-llama-3-3-gpt-oss-day-behind/index.html	studio	tools/build_studio.py						yes	/studio/notes/workers-ai-hidden-date-llama-3-3-gpt-oss-day-behind/		
+/studio/notes/workers-ai-retired-models-14-answer-410-two-still-reply/	en	docs/studio/notes/workers-ai-retired-models-14-answer-410-two-still-reply/index.html	studio	tools/build_studio.py						yes	/studio/notes/workers-ai-retired-models-14-answer-410-two-still-reply/		
+/studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/	en	docs/studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/index.html	studio	tools/build_studio.py						yes	/studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/		
 /tasks/graph/	en	docs/tasks/graph/index.html	-	tools/build_tasks.py				Post a task · ลงงาน	/tasks#post	yes	/tasks/graph/		
 /th/	th	docs/th/index.html	p-front	tools/build_shop.py front()				ให้เราจัดการให้	#jobs	yes	/th/	de,en,my,th,zh	
 /th/ai/	th	docs/th/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		ซื้อ	/th/buy/?c=ai-assistant	yes	/th/ai/	de,en,my,th,zh	
@@ -709,7 +734,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /th/shop/signs/	th	docs/th/shop/signs/index.html	p-m	tools/build_minisites.py	signs	card	buy	ซื้อ	/th/buy/?c=signs	yes	/th/shop/signs/	de,en,my,th,zh	
 /th/shop/stall-page/	th	docs/th/shop/stall-page/index.html	p-m	tools/build_minisites.py	stall-page	card	buy	ซื้อ	/th/buy/?c=stall-page	yes	/th/shop/stall-page/	de,en,my,th,zh	
 /th/shop/trade-photos/	th	docs/th/shop/trade-photos/index.html	p-m	tools/build_minisites.py	trade-photos	card	buy	ซื้อ	/th/buy/?c=trade-photos	yes	/th/shop/trade-photos/	de,en,my,th,zh	
-/th/software/	th	docs/th/software/index.html	p-soft	tools/build_arrange.py software				ดูว่าใช้งานอย่างไร (เปิด pm.nanobotco.workers.dev เว็บของแอป	https://pm.nanobotco.workers.dev/about/	yes	/th/software/	de,en,my,th,zh	
+/th/software/	th	docs/th/software/index.html	p-soft	tools/build_arrange.py software				ลองฉบับทดลอง (เปิด hongdam.net เว็บของแอปเอง)	/software/wholesale-studio/demo/	yes	/th/software/	de,en,my,th,zh	
 /th/stay/	th	docs/th/stay/index.html	p-cat	tools/build_shop.py category()	stay	category		ซื้อ	/th/buy/?c=stay-check	yes	/th/stay/	de,en,my,th,zh	
 /th/stay/agency-sheet/	th	docs/th/stay/agency-sheet/index.html	p-m	tools/build_minisites.py	agency-sheet	card	buy	ซื้อ	/th/buy/?c=agency-sheet	yes	/th/stay/agency-sheet/	de,en,my,th,zh	
 /th/stay/npa-homes/	th	docs/th/stay/npa-homes/index.html	p-m	tools/build_minisites.py	npa-homes	card	buy	ซื้อ	/th/buy/?c=npa-homes	yes	/th/stay/npa-homes/	de,en,my,th,zh	
@@ -944,7 +969,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /zh/shop/signs/	zh	docs/zh/shop/signs/index.html	p-m	tools/build_minisites.py	signs	card	buy	购买	/zh/buy/?c=signs	yes	/zh/shop/signs/	de,en,my,th,zh	
 /zh/shop/stall-page/	zh	docs/zh/shop/stall-page/index.html	p-m	tools/build_minisites.py	stall-page	card	buy	购买	/zh/buy/?c=stall-page	yes	/zh/shop/stall-page/	de,en,my,th,zh	
 /zh/shop/trade-photos/	zh	docs/zh/shop/trade-photos/index.html	p-m	tools/build_minisites.py	trade-photos	card	buy	购买	/zh/buy/?c=trade-photos	yes	/zh/shop/trade-photos/	de,en,my,th,zh	
-/zh/software/	zh	docs/zh/software/index.html	p-soft	tools/build_arrange.py software				看看怎么用 (打开 pm.nanobotco.workers.dev（它自己的网站）)	https://pm.nanobotco.workers.dev/about/	yes	/zh/software/	de,en,my,th,zh	
+/zh/software/	zh	docs/zh/software/index.html	p-soft	tools/build_arrange.py software				试用演示版 (打开 hongdam.net（它自己的网站）)	/software/wholesale-studio/demo/	yes	/zh/software/	de,en,my,th,zh	
 /zh/stay/	zh	docs/zh/stay/index.html	p-cat	tools/build_shop.py category()	stay	category		购买	/zh/buy/?c=stay-check	yes	/zh/stay/	de,en,my,th,zh	
 /zh/stay/agency-sheet/	zh	docs/zh/stay/agency-sheet/index.html	p-m	tools/build_minisites.py	agency-sheet	card	buy	购买	/zh/buy/?c=agency-sheet	yes	/zh/stay/agency-sheet/	de,en,my,th,zh	
 /zh/stay/npa-homes/	zh	docs/zh/stay/npa-homes/index.html	p-m	tools/build_minisites.py	npa-homes	card	buy	购买	/zh/buy/?c=npa-homes	yes	/zh/stay/npa-homes/	de,en,my,th,zh	

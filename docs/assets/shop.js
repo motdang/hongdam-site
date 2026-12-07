@@ -704,6 +704,8 @@ async function track(root, ref, note = '') {
     `<p class="state" role="status">${esc(said[o.state] || T.tOrdered)}</p>` +
     orderLine(card, at, [word(T.how[0]), word(T.how[1])]) +
     (note ? `<p class="note" role="alert">${esc(note)}</p>` : '') +
+    // a card sold as a file: the download, once paid
+    (o.file && ['paid', 'started', 'done'].includes(o.state) && T.tDl ? `<p><a class="btn" href="${esc(o.file)}" download>${esc(T.tDl)}</a></p><p class="note">${esc(T.tDlNote || '')}</p>` : '') +
     `<p class="note">${esc(T.trackKeep)}</p><p><a class="btn alt" href="${esc(D.lineUrl)}">${esc(T.msgUs)} · ${esc(o.ref)}</a>` +
     (o.state === 'done' && T.buyAgain ? ` <a class="btn" href="${esc(location.pathname)}?c=${encodeURIComponent(o.card)}&o=${encodeURIComponent(o.opt)}">${esc(T.buyAgain)}</a>` : '') + '</p>'
   glyphs(card.cat)

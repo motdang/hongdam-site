@@ -22,6 +22,12 @@ export const PAY = {
   lightning: 'g77kszun@pig.gy',
 }
 
+// Cards sold as a download: the file is the KV value at RT_LIMIT key 'file:<card>' (uploaded with wrangler, not
+// in this public repo). GET /api/buy/HD-xxxxxx/file hands it over once the order is paid.
+export const FILES = {
+  'wholesale-studio': { key: 'file:wholesale-studio', name: 'wholesale-studio.zip', type: 'application/zip' },
+}
+
 export const optionOf = (card, opt) => {
   const c = CARDS[card]
   if (!c || c.act !== 'buy') return null

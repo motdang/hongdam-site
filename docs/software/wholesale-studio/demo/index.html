@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="google" content="notranslate">
+<title>Wholesale Studio · demo · Hongdam</title>
+<meta name="description" content="Try Wholesale Studio: products, customers and suppliers, PDF price lists into Excel. Up to 25 records in each list.">
+<meta property="og:title" content="Wholesale Studio · demo">
+<meta property="og:description" content="Products, customers and suppliers. PDF price lists into Excel.">
+<meta property="og:image" content="https://hongdam.net/og/wholesale-studio.jpg">
+<meta property="og:url" content="https://hongdam.net/software/wholesale-studio/demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=31228e1f">
+</head>
+<body translate="no">
+<aside>
+  <div class="brand"><span class="mark" id="mark">W</span><div><strong id="brandName">Wholesale Studio</strong><small id="brandSubtitle">Your business, organized</small></div></div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <div id="demo" class="demo" hidden></div>
+  <header><div id="crumb">Overview</div><div class="hbtns"><span id="status" role="status"></span><button id="undo" class="secondary" disabled>Undo</button><button id="redo" class="secondary" disabled>Redo</button><button id="backup" class="secondary">Backup ↓</button></div></header>
+  <section id="view"></section>
+</main>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+<input id="file" type="file" hidden>
+<div id="toast" role="status"></div>
+<div id="dropShade" aria-hidden="true"><div>CSV · Excel · PDF</div></div>
+<script src="edition.js?v=b40b2f53"></script>
+<script src="i18n.js?v=d57a9b5b"></script>
+<script src="model.js?v=8268ea18"></script>
+<script src="journal.js?v=a0f6142c"></script>
+<script src="xlsx.js?v=8433c960"></script>
+<script src="pdftable.js?v=a2913f24"></script>
+<script src="app.js?v=392d9d86"></script>
+</body>
+</html>

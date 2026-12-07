@@ -1098,6 +1098,122 @@
  ],
  "software": [
   {
+   "id": "wholesale-studio",
+   "line": "data",
+   "pic": [
+    "page",
+    "parcel",
+    "coin"
+   ],
+   "n": {
+    "en": "Wholesale Studio",
+    "th": "Wholesale Studio",
+    "my": "Wholesale Studio",
+    "zh": "Wholesale Studio",
+    "de": "Wholesale Studio"
+   },
+   "l": {
+    "en": "Your product list, customers and suppliers in one app. Paste from Excel, change many rows at once, turn PDF price lists into Excel.",
+    "th": "รายการสินค้า ลูกค้า ซัพพลายเออร์ ในแอปเดียว วางจาก Excel แก้ทีละหลายแถว แปลงใบราคา PDF เป็น Excel",
+    "my": "ကုန်ပစ္စည်းစာရင်း၊ ဖောက်သည်နှင့် ပေးသွင်းသူများ အက်ပ်တစ်ခုတည်းတွင်။ Excel မှ ကူးထည့်ပါ၊ အတန်းများစွာကို တစ်ပြိုင်နက် ပြင်ပါ၊ PDF စျေးနှုန်းစာရင်းကို Excel အဖြစ် ပြောင်းပါ။",
+    "zh": "商品清单、客户和供应商，一个应用搞定。从 Excel 粘贴，一次修改多行，把 PDF 价目表转成 Excel。",
+    "de": "Produktliste, Kunden und Lieferanten in einer App. Aus Excel einfügen, viele Zeilen auf einmal ändern, PDF-Preislisten in Excel umwandeln."
+   },
+   "for": {
+    "en": "Shops, traders and wholesalers with a product list and price lists from suppliers.",
+    "th": "ร้านค้า ผู้ค้า และผู้ค้าส่งที่มีรายการสินค้าและใบราคาจากซัพพลายเออร์",
+    "my": "ကုန်ပစ္စည်းစာရင်းနှင့် ပေးသွင်းသူ စျေးနှုန်းစာရင်းရှိသော ဆိုင်များ၊ ကုန်သည်များနှင့် လက်ကားရောင်းသူများ။",
+    "zh": "有商品清单和供应商价目表的商店、贸易商和批发商。",
+    "de": "Läden, Händler und Großhändler mit einer Produktliste und Preislisten von Lieferanten."
+   },
+   "steps": [
+    {
+     "en": "Open the demo, or download your copy after paying.",
+     "th": "เปิดฉบับทดลอง หรือดาวน์โหลดฉบับของคุณหลังจ่ายเงิน",
+     "my": "စမ်းသပ်ဗားရှင်းကို ဖွင့်ပါ၊ သို့မဟုတ် ငွေပေးပြီးနောက် သင့်မိတ္တူကို ဒေါင်းလုဒ်လုပ်ပါ။",
+     "zh": "打开演示版，或付款后下载您的副本。",
+     "de": "Die Demo öffnen, oder nach dem Bezahlen Ihre Kopie herunterladen."
+    },
+    {
+     "en": "Drop in a supplier's PDF price list, an Excel file or a CSV.",
+     "th": "ลากใบราคา PDF ของซัพพลายเออร์ ไฟล์ Excel หรือ CSV มาวาง",
+     "my": "ပေးသွင်းသူ၏ PDF စျေးနှုန်းစာရင်း၊ Excel ဖိုင် သို့မဟုတ် CSV ကို ဆွဲထည့်ပါ။",
+     "zh": "拖入供应商的 PDF 价目表、Excel 文件或 CSV。",
+     "de": "Eine PDF-Preisliste eines Lieferanten, eine Excel-Datei oder eine CSV hineinziehen."
+    },
+    {
+     "en": "Check the columns, then bring the rows in.",
+     "th": "ตรวจคอลัมน์ แล้วนำแถวเข้า",
+     "my": "ကော်လံများကို စစ်ပြီး အတန်းများကို ထည့်ပါ။",
+     "zh": "核对各列，然后导入。",
+     "de": "Die Spalten prüfen, dann die Zeilen übernehmen."
+    },
+    {
+     "en": "Tick rows to raise prices, set a category, or find and replace. Undo puts it back.",
+     "th": "ติ๊กแถวเพื่อขึ้นราคา ตั้งหมวด หรือค้นหาและแทนที่ กดย้อนกลับเพื่อเอาคืน",
+     "my": "အတန်းများကို အမှန်ခြစ်ပြီး စျေးတင်ပါ၊ အမျိုးအစားသတ်မှတ်ပါ သို့မဟုတ် ရှာပြီးအစားထိုးပါ။ Undo က ပြန်ထားပေးသည်။",
+     "zh": "勾选多行即可涨价、设分类或查找替换。撤销即可恢复。",
+     "de": "Zeilen ankreuzen, um Preise zu erhöhen, eine Kategorie zu setzen oder zu suchen und ersetzen. Rückgängig stellt es wieder her."
+    }
+   ],
+   "first": {
+    "en": "Drop one supplier price list into the demo.",
+    "th": "ลากใบราคาจากซัพพลายเออร์หนึ่งใบมาวางในฉบับทดลอง",
+    "my": "ပေးသွင်းသူ စျေးနှုန်းစာရင်းတစ်ခုကို စမ်းသပ်ဗားရှင်းထဲ ဆွဲထည့်ပါ။",
+    "zh": "把一份供应商价目表拖进演示版。",
+    "de": "Eine Lieferanten-Preisliste in die Demo ziehen."
+   },
+   "access": {
+    "en": "A download: a folder you open in the web browser on your computer. Your records are saved in that browser.",
+    "th": "ดาวน์โหลดเป็นโฟลเดอร์ เปิดในเบราว์เซอร์บนคอมพิวเตอร์ของคุณ รายการบันทึกในเบราว์เซอร์นั้น",
+    "my": "ဒေါင်းလုဒ် — သင့်ကွန်ပျူတာ၏ ဘရောက်ဇာတွင် ဖွင့်သော ဖိုင်တွဲ။ မှတ်တမ်းများကို ထိုဘရောက်ဇာတွင် သိမ်းသည်။",
+    "zh": "下载后是一个文件夹，在电脑浏览器中打开。记录保存在该浏览器中。",
+    "de": "Ein Download: ein Ordner, den Sie im Browser Ihres Computers öffnen. Ihre Daten liegen in diesem Browser."
+   },
+   "price": {
+    "en": "{p:wholesale-studio}, paid once. The demo is free.",
+    "th": "{p:wholesale-studio} จ่ายครั้งเดียว ฉบับทดลองฟรี",
+    "my": "{p:wholesale-studio}၊ တစ်ကြိမ်ပေး။ စမ်းသပ်ဗားရှင်း အခမဲ့။",
+    "zh": "{p:wholesale-studio}，一次付款。演示版免费。",
+    "de": "{p:wholesale-studio}, einmal bezahlt. Die Demo ist kostenlos."
+   },
+   "help": {
+    "en": "LINE @964yxgnk",
+    "th": "LINE @964yxgnk",
+    "my": "LINE @964yxgnk",
+    "zh": "LINE @964yxgnk",
+    "de": "LINE @964yxgnk"
+   },
+   "setup": {
+    "en": "English and Thai on screen. Reads CSV, Excel (.xlsx) and PDF; saves Excel and CSV.",
+    "th": "หน้าจอภาษาไทยและอังกฤษ อ่าน CSV, Excel (.xlsx) และ PDF บันทึกเป็น Excel และ CSV",
+    "my": "မျက်နှာပြင် အင်္ဂလိပ်နှင့် ထိုင်း။ CSV၊ Excel (.xlsx) နှင့် PDF ဖတ်သည်၊ Excel နှင့် CSV သိမ်းသည်။",
+    "zh": "界面有英文和泰文。可读 CSV、Excel (.xlsx) 和 PDF，可存为 Excel 和 CSV。",
+    "de": "Oberfläche auf Englisch und Thai. Liest CSV, Excel (.xlsx) und PDF; speichert Excel und CSV."
+   },
+   "site": "hongdam.net",
+   "try": {
+    "href": "/software/wholesale-studio/demo/",
+    "n": {
+     "en": "Try the demo",
+     "th": "ลองฉบับทดลอง",
+     "my": "စမ်းသပ်ဗားရှင်း",
+     "zh": "试用演示版",
+     "de": "Demo ausprobieren"
+    }
+   },
+   "get": {
+    "href": "/software/wholesale-studio/",
+    "n": {
+     "en": "Buy",
+     "th": "ซื้อ",
+     "my": "ဝယ်ရန်",
+     "zh": "购买",
+     "de": "Kaufen"
+    }
+   }
+  },
+  {
    "id": "team-wheel",
    "line": "web",
    "pic": [
