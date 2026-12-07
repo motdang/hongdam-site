@@ -127,3 +127,28 @@ const dr = await onRequest({ env: { TASKS: down }, params: {}, waitUntil: () => 
 assert.equal(dr.status, 503); assert.deepEqual(await dr.json(), { ok: false, why: 'price', retry: true })
 globalThis.fetch = realFetch
 console.log('buy ok')
+
+// a card sold as a download (FILES in functions/_shop.js): the tracker names the file; the file waits for payment
+{
+  const { FILES } = await import('../functions/_shop.js')
+  assert.equal(CARDS['wholesale-studio'].act, 'buy')
+  const orders = { 'HD-AAAAA1': { ref: 'HD-AAAAA1', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'booked' },
+    'HD-AAAAA2': { ref: 'HD-AAAAA2', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'paid' },
+    'HD-AAAAA3': { ref: 'HD-AAAAA3', card: 'call', opt: 'call', state: 'paid' } }
+  const kv = new Map([[FILES['wholesale-studio'].key, new Uint8Array([80, 75, 3, 4]).buffer]])
+  const fenv = { TASKS: { prepare: () => ({ bind: (ref) => ({ first: async () => orders[ref] || null }) }) }, RT_LIMIT: { get: async (k) => kv.get(k) || null } }
+  const get = (path) => onRequest({ env: fenv, params: { path }, waitUntil: () => {}, request: new Request('https://hongdam.net/api/buy/' + path.join('/')) })
+  let t = await (await get(['HD-AAAAA1'])).json()
+  assert.equal(t.file, '/api/buy/HD-AAAAA1/file')
+  assert.equal((await (await get(['HD-AAAAA3'])).json()).file, undefined)
+  let f = await get(['HD-AAAAA1', 'file'])
+  assert.equal(f.status, 402); assert.equal((await f.json()).why, 'unpaid')
+  f = await get(['HD-AAAAA2', 'file'])
+  assert.equal(f.status, 200); assert.equal(f.headers.get('content-type'), 'application/zip')
+  assert.match(f.headers.get('content-disposition'), /wholesale-studio\.zip/)
+  assert.deepEqual([...new Uint8Array(await f.arrayBuffer())], [80, 75, 3, 4])
+  assert.equal((await get(['HD-AAAAA3', 'file'])).status, 404)
+  assert.equal((await get(['HD-ZZZZZZ', 'file'])).status, 404)
+  kv.clear()
+  assert.equal((await get(['HD-AAAAA2', 'file'])).status, 503)
+}

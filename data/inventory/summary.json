@@ -1,7 +1,7 @@
 {
- "pages": 1001,
+ "pages": 1026,
  "by_language": {
-  "en": 257,
+  "en": 282,
   "de": 185,
   "my": 185,
   "th": 189,
@@ -10,13 +10,13 @@
  "by_template": {
   "tools/build_minisites.py": 755,
   "tools/build_shop.py category()": 100,
-  "tools/build_studio.py": 49,
+  "tools/build_studio.py": 69,
   "tools/build_arrange.py": 25,
-  "tools/build_asknan.py": 16,
+  "tools/build_asknan.py": 19,
   "docs/for/ (client pages, by hand)": 11,
+  "tools/pages.py": 6,
   "tools/build_shop.py front()": 5,
   "tools/build_shop.py ask_page() + assets/shop.js": 5,
-  "tools/pages.py": 5,
   "tools/build_shop.py buy_page() + assets/shop.js": 5,
   "tools/build_questions.py": 5,
   "tools/build_arrange.py software": 5,
@@ -27,6 +27,7 @@
   "tools/build_agreement.py": 1,
   "tools/build_market.py": 1,
   "tools/build_work.py (data/work.json)": 1,
+  "../wholesale-studio tools/package.py --demo-into (the app's demo)": 1,
   "docs/stats/ (by hand; reads /api/hit)": 1,
   "tools/build_tasks.py": 1
  },
@@ -35,7 +36,7 @@
   "book": 5,
   "quote": 5
  },
- "sitemap_addresses": 967,
+ "sitemap_addresses": 990,
  "redirects": [
   "/services / 301",
   "/services/ / 301"
@@ -43,23 +44,23 @@
  "function_routes": 21,
  "search": {
   "en": {
-   "cards": 190,
+   "cards": 191,
    "not_in_search": []
   },
   "th": {
-   "cards": 190,
+   "cards": 191,
    "not_in_search": []
   },
   "my": {
-   "cards": 190,
+   "cards": 191,
    "not_in_search": []
   },
   "zh": {
-   "cards": 190,
+   "cards": 191,
    "not_in_search": []
   },
   "de": {
-   "cards": 190,
+   "cards": 191,
    "not_in_search": []
   }
  },

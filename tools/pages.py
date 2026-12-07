@@ -204,7 +204,7 @@ def reframe(pid):
     return out
 
 
-HAND = ("own", "redteam", "bots", "github", "404", "stats")
+HAND = ("own", "redteam", "bots", "github", "404", "stats", "wholesale-studio")
 REFRAME = ("portfolio",)
 
 

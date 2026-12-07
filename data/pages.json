@@ -385,6 +385,28 @@
     "small": "สัญญา",
     "sub": "Hongdam · Chiang Rai, Thailand"
    }
+  },
+  "wholesale-studio": {
+   "path": "software/wholesale-studio/",
+   "lang": "en",
+   "cat": "data",
+   "mark": "page",
+   "stops": [
+    "page",
+    "copy",
+    "coin",
+    "save"
+   ],
+   "title": "Wholesale Studio: product list app, PDF to Excel · Hongdam",
+   "h1": "Wholesale Studio",
+   "h1_th": "แอปรายการสินค้า แปลง PDF เป็น Excel",
+   "desc": "An app for your product list, customers and suppliers, on your own computer. Turns supplier PDF price lists into Excel, changes many prices at once, pastes from Excel. Paid once, downloaded at once. แอปรายการสินค้า แปลงใบราคา PDF เป็น Excel",
+   "card": {
+    "og": "og/wholesale-studio.jpg",
+    "big": "wholesale studio",
+    "small": "แอปรายการสินค้า",
+    "sub": "PDF price lists into Excel. Paid once."
+   }
   }
  },
  "task_groups_about": "The link card of each group and kind of work on /tasks/c/ (tools/build_task_cards.py): the shop category whose line colour it takes, its mark and its stops.",

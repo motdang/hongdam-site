@@ -13,6 +13,8 @@
  *   POST /api/buy/ln {ref}                                      a bitcoin Lightning bill for the amount due: {pr, sats, exp, check}
  *   POST /api/buy/ln/check {ref}                                the bill paid? asks the wallet (check: true only) → paid
  *   GET  /api/buy/HD-xxxxxx                                     the order tracker: card, option and state, nothing else
+ *                                                               (file: the download's address, for a card in FILES)
+ *   GET  /api/buy/HD-xxxxxx/file                                the download, once the order is paid (FILES in _shop.js)
  *   POST /api/buy/state {ref, state: paid|started|done, force?} the team moves an order on   Authorization: Bearer TASKS_ADMIN
  *                                                               (force: true moves one held while PayPal captures)
  *
@@ -35,7 +37,7 @@
  * it runs out (CodeRabbit on #91: a bill replaced early could still be paid, unseen).
  */
 import { CARDS } from '../../_shop_data.js'
-import { quote, walkedPrices, payLinks } from '../../_shop.js'
+import { quote, walkedPrices, payLinks, FILES } from '../../_shop.js'
 import { record, whoHash } from '../../_services.js'
 import { checkSlip, slipOn } from '../pay/_verify.js'
 import { tell } from '../../_tasks.js'
@@ -386,7 +388,21 @@ async function tracked(ctx, ref, now) {
     const s = await settled(p.ln).catch(() => ({}))
     if (s.paid) { await lnPaid(ctx, o, p, now); o = (await env.TASKS.prepare('SELECT * FROM svc_buy WHERE ref = ?').bind(ref).first()) || o }
   }
-  return json({ ok: true, ref: o.ref, card: o.card, opt: o.opt, state: o.state === 'capturing' ? 'claimed' : o.state })
+  return json({ ok: true, ref: o.ref, card: o.card, opt: o.opt, state: o.state === 'capturing' ? 'claimed' : o.state, ...(FILES[o.card] ? { file: `/api/buy/${o.ref}/file` } : {}) })
+}
+
+// The download for a card sold as a file, once its order is paid.
+async function download(ctx, ref) {
+  const { env } = ctx
+  if (!REF.test(ref)) return json({ ok: false, why: 'ref' }, 404)
+  if (!env.TASKS) return json({ ok: false, why: 'off' }, 503)
+  const o = await env.TASKS.prepare('SELECT ref, card, state FROM svc_buy WHERE ref = ?').bind(ref).first()
+  const f = o && FILES[o.card]
+  if (!f || o.state === 'void') return json({ ok: false, why: 'ref' }, 404)
+  if (!['paid', 'started', 'done'].includes(o.state)) return json({ ok: false, why: 'unpaid', state: o.state === 'capturing' ? 'claimed' : o.state }, 402)
+  const body = env.RT_LIMIT && await env.RT_LIMIT.get(f.key, { type: 'arrayBuffer' })
+  if (!body) return json({ ok: false, why: 'file' }, 503)
+  return new Response(body, { headers: { 'content-type': f.type, 'content-disposition': `attachment; filename="${f.name}"`, 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' } })
 }
 
 // The team (or the Desk bot) moves an order forward: paid for a PayPal or Wise payment it found, started, done.
@@ -417,6 +433,7 @@ async function handle(ctx, now) {
   const path = [].concat(params.path || [])
   if (request.method === 'GET' && !path.length) return json({ slip: slipOn(env), card: cardOn(env), ln: lnOn(), cards: Object.keys(CARDS).filter((k) => CARDS[k].act === 'buy').length })
   if (request.method === 'GET' && path.length === 1) return tracked(ctx, clean(path[0], 12), now)
+  if (request.method === 'GET' && path.length === 2 && path[1] === 'file') return download(ctx, clean(path[0], 12))
   if (request.method !== 'POST') return json({ ok: false, why: 'route' }, 404)
   if (!path.length) {
     let b
