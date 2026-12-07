@@ -37,7 +37,7 @@
  * it runs out (CodeRabbit on #91: a bill replaced early could still be paid, unseen).
  */
 import { CARDS } from '../../_shop_data.js'
-import { quote, walkedPrices, payLinks, FILES } from '../../_shop.js'
+import { quote, walkedPrices, payLinks, fileOf } from '../../_shop.js'
 import { record, whoHash } from '../../_services.js'
 import { checkSlip, slipOn } from '../pay/_verify.js'
 import { tell } from '../../_tasks.js'
@@ -388,7 +388,7 @@ async function tracked(ctx, ref, now) {
     const s = await settled(p.ln).catch(() => ({}))
     if (s.paid) { await lnPaid(ctx, o, p, now); o = (await env.TASKS.prepare('SELECT * FROM svc_buy WHERE ref = ?').bind(ref).first()) || o }
   }
-  return json({ ok: true, ref: o.ref, card: o.card, opt: o.opt, state: o.state === 'capturing' ? 'claimed' : o.state, ...(FILES[o.card] ? { file: `/api/buy/${o.ref}/file` } : {}) })
+  return json({ ok: true, ref: o.ref, card: o.card, opt: o.opt, state: o.state === 'capturing' ? 'claimed' : o.state, ...(fileOf(o.card, o.opt) ? { file: `/api/buy/${o.ref}/file` } : {}) })
 }
 
 // The download for a card sold as a file, once its order is paid.
@@ -396,8 +396,8 @@ async function download(ctx, ref) {
   const { env } = ctx
   if (!REF.test(ref)) return json({ ok: false, why: 'ref' }, 404)
   if (!env.TASKS) return json({ ok: false, why: 'off' }, 503)
-  const o = await env.TASKS.prepare('SELECT ref, card, state FROM svc_buy WHERE ref = ?').bind(ref).first()
-  const f = o && FILES[o.card]
+  const o = await env.TASKS.prepare('SELECT ref, card, opt, state FROM svc_buy WHERE ref = ?').bind(ref).first()
+  const f = o && fileOf(o.card, o.opt)
   if (!f || o.state === 'void') return json({ ok: false, why: 'ref' }, 404)
   if (!['paid', 'started', 'done'].includes(o.state)) return json({ ok: false, why: 'unpaid', state: o.state === 'capturing' ? 'claimed' : o.state }, 402)
   const body = env.RT_LIMIT && await env.RT_LIMIT.get(f.key, { type: 'arrayBuffer' })

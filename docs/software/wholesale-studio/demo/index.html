@@ -13,28 +13,31 @@
 <meta property="og:image" content="https://hongdam.net/og/wholesale-studio.jpg">
 <meta property="og:url" content="https://hongdam.net/software/wholesale-studio/demo/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=31228e1f">
+<link rel="stylesheet" href="style.css?v=4a03deec">
 </head>
-<body translate="no">
-<aside>
+<body translate="no" class="opening">
+<a class="skip" href="#view">Skip to content</a>
+<aside aria-label="Menu">
   <div class="brand"><span class="mark" id="mark">W</span><div><strong id="brandName">Wholesale Studio</strong><small id="brandSubtitle">Your business, organized</small></div></div>
-  <nav id="nav"></nav>
+  <nav id="nav" aria-label="Lists and pages"></nav>
 </aside>
 <main>
   <div id="demo" class="demo" hidden></div>
-  <header><div id="crumb">Overview</div><div class="hbtns"><span id="status" role="status"></span><button id="undo" class="secondary" disabled>Undo</button><button id="redo" class="secondary" disabled>Redo</button><button id="backup" class="secondary">Backup ↓</button></div></header>
-  <section id="view"></section>
+  <header><div id="crumb">Overview</div><input id="globalSearch" type="search" autocomplete="off" aria-label="Search everything"><div class="hbtns"><span id="status" role="status"></span><button id="undo" class="secondary" disabled>Undo</button><button id="redo" class="secondary" disabled>Redo</button><button id="backup" class="secondary">Backup ↓</button></div></header>
+  <section id="view" tabindex="-1"><p class="opening-note">Opening…</p></section>
 </main>
 <dialog id="dialog"><div id="dialogBody"></div></dialog>
 <input id="file" type="file" hidden>
 <div id="toast" role="status"></div>
 <div id="dropShade" aria-hidden="true"><div>CSV · Excel · PDF</div></div>
 <script src="edition.js?v=b40b2f53"></script>
-<script src="i18n.js?v=d57a9b5b"></script>
-<script src="model.js?v=8268ea18"></script>
+<script src="i18n.js?v=82d23376"></script><script src="i18n-my.js?v=2f23a2f9"></script>
+<script src="model.js?v=92bb6d4e"></script>
 <script src="journal.js?v=a0f6142c"></script>
+<script src="store.js?v=1f58fb6e"></script>
+<script src="crypt.js?v=93eceffe"></script>
 <script src="xlsx.js?v=8433c960"></script>
 <script src="pdftable.js?v=a2913f24"></script>
-<script src="app.js?v=392d9d86"></script>
+<script src="app.js?v=e840e5ce"></script>
 </body>
 </html>

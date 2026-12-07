@@ -26,7 +26,10 @@ export const PAY = {
 // in this public repo). GET /api/buy/HD-xxxxxx/file hands it over once the order is paid.
 export const FILES = {
   'wholesale-studio': { key: 'file:wholesale-studio', name: 'wholesale-studio.zip', type: 'application/zip' },
+  'wholesale-studio/wholesale-studio-partner': { key: 'file:wholesale-studio-partner', name: 'wholesale-studio-partner.zip', type: 'application/zip' },
 }
+/** The file an order of this card and option downloads: the option's own, else the card's. */
+export const fileOf = (card, opt) => FILES[card + '/' + opt] || FILES[card] || null
 
 export const optionOf = (card, opt) => {
   const c = CARDS[card]

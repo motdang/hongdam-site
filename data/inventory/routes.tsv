@@ -541,7 +541,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /shop/stall-page/	en	docs/shop/stall-page/index.html	p-m	tools/build_minisites.py	stall-page	card	buy	Buy	/buy/?c=stall-page	yes	/shop/stall-page/	de,en,my,th,zh	
 /shop/trade-photos/	en	docs/shop/trade-photos/index.html	p-m	tools/build_minisites.py	trade-photos	card	buy	Buy	/buy/?c=trade-photos	yes	/shop/trade-photos/	de,en,my,th,zh	
 /software/	en	docs/software/index.html	p-soft	tools/build_arrange.py software				Try the demo (opens hongdam.net, its own site)	/software/wholesale-studio/demo/	yes	/software/	de,en,my,th,zh	
-/software/wholesale-studio/	en	docs/software/wholesale-studio/index.html	-	tools/pages.py				Buy · ซื้อ	/buy/?c=wholesale-studio	yes	/software/wholesale-studio/		
+/software/wholesale-studio/	en	docs/software/wholesale-studio/index.html	-	tools/pages.py				Buy · ซื้อ · US$19	/buy/?c=wholesale-studio&o=wholesale-studio	yes	/software/wholesale-studio/		
 /software/wholesale-studio/demo/	en	docs/software/wholesale-studio/demo/index.html	-	../wholesale-studio tools/package.py --demo-into (the app's demo)						no			
 /stats/	en	docs/stats/index.html	-	docs/stats/ (by hand; reads /api/hit)						noindex			
 /stay/	en	docs/stay/index.html	p-cat	tools/build_shop.py category()	stay	category		Buy	/buy/?c=stay-check	yes	/stay/	de,en,my,th,zh	
