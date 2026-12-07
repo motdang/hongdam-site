@@ -41,7 +41,8 @@
 
   /** "1,200.50", "$12", "฿ 300", "12,5" (comma as decimal mark) → "1200.5" · "" stays "" · anything else throws. */
   function parseNumber(v, field = 'price', { neg = false } = {}) {
-    let s = clean(v).replace(/[\s\u00a0]/g, '').replace(/^(?:US\$|S\$|A\$|RM|[A-Z]{3}|[$€£¥฿₫₭៛₹])(?=\d)/i, '').replace(/(?<=\d)(?:[A-Z]{3}|[$€£¥฿₫₭៛₹]|บาท)$/i, '')
+    let s = clean(v).replace(/[\s\u00a0]/g, '').replace(/[.,]-$/, '')
+      .replace(/^(?:US\$|S\$|A\$|RM|Rp|[A-Z]{3}|[$€£¥฿₫₭៛₹])(?=\d)/i, '').replace(/(?<=\d)(?:[A-Z]{3}|[$€£¥฿₫₭៛₹]|บาท|baht|kyats?|ကျပ်|đ|dong|euros?)$/i, '')
     if (s === '') return ''
     const minus = /^-/.test(s)
     if (minus && !neg) throw Error(label(field) + ' cannot be negative')
@@ -252,11 +253,52 @@
     return { state: next, updated, added }
   }
 
-  /** Tab, semicolon or comma: whichever splits the first line into the most columns. */
+  /** Tab, semicolon or comma: whichever splits the first lines into the same number of columns most often
+      (a title line above the table has none). */
   function detectDelimiter(text) {
-    const first = String(text).replace(/^﻿/, '').split(/\r?\n/).find((l) => l.trim()) || ''
-    const count = (d) => first.split(d).length
-    return ['\t', ';', ','].reduce((best, d) => (count(d) > count(best) ? d : best), ',')
+    const lines = String(text).replace(/^﻿/, '').split(/\r?\n/).filter((l) => l.trim()).slice(0, 30)
+    const score = (d) => {
+      const n = lines.map((l) => l.replace(/"[^"]*"/g, '').split(d).length - 1).filter((x) => x > 0)
+      if (!n.length) return 0
+      const most = n.sort((a, b) => n.filter((x) => x === b).length - n.filter((x) => x === a).length)[0]
+      return n.filter((x) => x === most).length * 100 + most
+    }
+    return ['\t', ';', ','].reduce((best, d) => (score(d) > score(best) ? d : best), ',')
+  }
+
+  /** A file's bytes → text: UTF-8, UTF-16 (Excel's "Unicode text"), or Thai Windows (code page 874), else Western Windows. */
+  function decodeText(bytes) {
+    const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
+    if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b.subarray(2))
+    if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b.subarray(2))
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(b).replace(/^﻿/, '') } catch { /* not UTF-8 */ }
+    let thai = 0
+    for (const x of b) if (x >= 0xa1 && x <= 0xfb) thai++
+    return new TextDecoder(thai > b.length / 20 ? 'windows-874' : 'windows-1252').decode(b)
+  }
+
+  /** Text of a CSV, TSV or pasted cells → rows of cells, as they are: no heading row needed, quotes forgiven. */
+  function readGrid(input, delimiter) {
+    const s = String(input).replace(/^﻿/, '')
+    if (s.length > 20e6) throw Error('File is over 20 MB')
+    delimiter = delimiter || detectDelimiter(s)
+    const rows = []
+    let row = [], cell = '', quoted = false, closed = false
+    const push = () => { row.push(cell); cell = ''; closed = false }
+    const end = () => { push(); rows.push(row); row = [] }
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i]
+      if (quoted) {
+        if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++ } else { quoted = false; closed = true } } else cell += c
+        continue
+      }
+      if (c === '"' && !cell.trim() && !closed) { cell = ''; quoted = true; continue }
+      if (c === delimiter) { push(); continue }
+      if (c === '\r' || c === '\n') { if (c === '\r' && s[i + 1] === '\n') i++; end(); continue }
+      cell += c
+    }
+    if (cell || row.length || closed || quoted) end()
+    return rows
   }
 
   function parseCSV(input, delimiter) {
@@ -313,23 +355,32 @@
   }
 
   const ALIASES = {
-    sku: ['sku', 'itemcode', 'productcode', 'code', 'barcode', 'ref', 'reference', 'partnumber', 'partno', 'รหัส', 'รหัสสินค้า'],
-    name: ['name', 'product', 'productname', 'รายการ', 'รายละเอียด', 'customer', 'customername', 'supplier', 'suppliername', 'description', 'item', 'itemname', 'title', 'company', 'ชื่อ', 'ชื่อสินค้า', 'สินค้า', 'ลูกค้า'],
-    price: ['price', 'unitprice', 'sellingprice', 'saleprice', 'retail', 'retailprice', 'wholesale', 'wholesaleprice', 'ราคา', 'ราคาขาย'],
-    cost: ['cost', 'unitcost', 'costprice', 'buyprice', 'purchaseprice', 'ทุน', 'ต้นทุน', 'ราคาทุน'],
-    stock: ['stock', 'qty', 'quantity', 'onhand', 'instock', 'inventory', 'จำนวน', 'คงเหลือ', 'สต็อก'],
-    category: ['category', 'type', 'group', 'department', 'หมวด', 'หมวดหมู่', 'ประเภท'],
-    unit: ['unit', 'uom', 'units', 'หน่วย'],
+    sku: ['sku', 'itemcode', 'productcode', 'code', 'barcode', 'ref', 'reference', 'partnumber', 'partno', 'itemno', 'itemnumber', 'stockcode', 'articleno', 'artikelnummer', 'artikelnr', 'artnr', 'รหัส', 'รหัสสินค้า',
+      '货号', '编号', '编码', '商品编码', '产品编号', '品番', 'コード', '商品コード', 'mahang', 'masp', 'masanpham', 'ລະຫັດ', 'លេខកូដ', 'ကုဒ်'],
+    name: ['name', 'product', 'productname', 'รายการ', 'รายละเอียด', 'customer', 'customername', 'supplier', 'suppliername', 'description', 'item', 'itemname', 'title', 'company', 'companyname',
+      'shop', 'shopname', 'store', 'storename', 'business', 'businessname', 'vendor', 'ชื่อ', 'ชื่อสินค้า', 'สินค้า', 'ลูกค้า', 'ชื่อบริษัท', 'ชื่อร้าน', 'บริษัท', 'ร้าน', 'ผู้ขาย',
+      '品名', '名称', '产品', '产品名称', '商品', '商品名', '商品名称', '公司', '客户', '供应商', 'tenhang', 'tensanpham', 'sanpham', 'khachhang', 'nhacungcap', 'congty',
+      'bezeichnung', 'artikel', 'produkt', 'ຊື່', 'ຊື່ສິນຄ້າ', 'ឈ្មោះ', 'ផលិតផល', 'အမည်', 'ပစ္စည်း', 'ကုန်ပစ္စည်း'],
+    price: ['price', 'unitprice', 'sellingprice', 'sellprice', 'saleprice', 'salesprice', 'retail', 'retailprice', 'wholesale', 'wholesaleprice', 'rate', 'mrp', 'ราคา', 'ราคาขาย', 'ราคาส่ง', 'ราคาปลีก', 'ราคาต่อหน่วย',
+      '单价', '价格', '售价', '批发价', '零售价', '価格', '単価', 'giaban', 'dongia', 'giabanle', 'giabansi', 'preis', 'verkaufspreis', 'prix', 'precio', 'ລາຄາ', 'តម្លៃ', 'ဈေး', 'ဈေးနှုန်း'],
+    cost: ['cost', 'unitcost', 'costprice', 'buyprice', 'purchaseprice', 'ทุน', 'ต้นทุน', 'ราคาทุน', '成本', '进价', '采购价', '原価', 'giavon', 'gianhap', 'einkaufspreis'],
+    stock: ['stock', 'qty', 'quantity', 'onhand', 'instock', 'inventory', 'available', 'จำนวน', 'คงเหลือ', 'สต็อก', 'สต๊อก', '库存', '数量', '在庫', 'tonkho', 'soluong',
+      'lagerbestand', 'bestand', 'lager', 'menge', 'ຈຳນວນ', 'ចំនួន', 'အရေအတွက်', 'လက်ကျန်'],
+    category: ['category', 'type', 'group', 'department', 'section', 'หมวด', 'หมวดหมู่', 'ประเภท', '类别', '分类', '类型', 'カテゴリ', '分類', 'loai', 'nhom', 'danhmuc', 'kategorie', 'warengruppe',
+      'ໝວດ', 'ប្រភេទ', 'အမျိုးအစား'],
+    unit: ['unit', 'uom', 'units', 'หน่วย', '单位', '単位', 'donvi', 'donvitinh', 'dvt', 'einheit', 'ຫົວໜ່ວຍ', 'ឯកតា', 'ယူနစ်'],
     currency: ['currency', 'currencycode', 'สกุลเงิน'],
-    contact: ['contact', 'contactperson', 'contactname', 'person', 'ผู้ติดต่อ'],
-    phone: ['phone', 'telephone', 'mobile', 'tel', 'phonenumber', 'โทร', 'เบอร์', 'เบอร์โทร', 'โทรศัพท์'],
-    email: ['email', 'emailaddress', 'mail', 'e-mail', 'อีเมล'],
-    address: ['address', 'street', 'location', 'ที่อยู่'],
-    notes: ['notes', 'note', 'remarks', 'comment', 'comments', 'หมายเหตุ'],
+    contact: ['contact', 'contactperson', 'contactname', 'person', 'attn', 'ผู้ติดต่อ', 'ชื่อผู้ติดต่อ', '联系人', '担当者', 'nguoilienhe', 'ansprechpartner'],
+    phone: ['phone', 'telephone', 'mobile', 'tel', 'phonenumber', 'mob', 'cell', 'whatsapp', 'โทร', 'เบอร์', 'เบอร์โทร', 'โทรศัพท์', 'มือถือ', 'เบอร์มือถือ', '电话', '手机', '電話',
+      'sdt', 'sodienthoai', 'dienthoai', 'telefon', 'ໂທ', 'ទូរស័ព្ទ', 'ဖုန်း'],
+    email: ['email', 'emailaddress', 'mail', 'e-mail', 'อีเมล', 'อีเมล์', '邮箱', '电子邮件', 'メール'],
+    address: ['address', 'street', 'location', 'ที่อยู่', '地址', '住所', 'diachi', 'adresse', 'ທີ່ຢູ່', 'អាសយដ្ឋាន', 'လိပ်စာ'],
+    notes: ['notes', 'note', 'remarks', 'remark', 'comment', 'comments', 'หมายเหตุ', '备注', '说明', '備考', 'ghichu', 'bemerkung', 'notiz', 'ໝາຍເຫດ', 'កំណត់ចំណាំ', 'မှတ်ချက်'],
   }
-  const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9฀-๿]/g, '')
+  // letters and numbers of any script; Vietnamese and other Latin accents dropped ("Giá bán" → "giaban")
+  const norm = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, '')
   /** The header that best matches each field, or '' — {field: header}. state: for the owner's own fields and names. */
-  function guessMapping(kind, headers, state) {
+  function guessMapping(kind, headers, state, rows) {
     const out = {}, used = new Set(), own = Object.fromEntries(customOf(state, kind).map((c) => [c.key, [c.label]]))
     const renamed = (f) => (state && state.terms && state.terms['f_' + f] ? [state.terms['f_' + f]] : [])
     const pass = (test) => {
@@ -342,6 +393,7 @@
     }
     pass((h, names) => names.includes(h))                                                  // "Price"
     pass((h, names) => names.some((n) => n.length >= 3 && (h.startsWith(n) || h.endsWith(n))))   // "Price (฿)", "รายการ / Description"
+    if (rows && rows.length) byValues(kind, headers, rows, out, used)                    // "Column 1", or names in a language not above
     if (kind === 'products' && !out.currency) {                                             // "THB / บาท", "Price (฿)"
       const h = headers.find((x) => currencyIn(x))
       if (h) {
@@ -351,6 +403,154 @@
     }
     for (const f of fieldsOf(state, kind)) out[f] = out[f] || ''
     return out
+  }
+
+  // ---- reading a table the way a person would ----
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const digits = (x) => x.replace(/\D/g, '').length
+  const isPhone = (x) => /^[+(]?\d[\d\s().\/-]{6,}$/.test(x) && digits(x) >= 8 && digits(x) <= 15 && (/^[+(0]/.test(x) || /[\s().-]/.test(x))
+  const isNumCell = (x) => { try { return parseNumber(x) !== '' } catch { return false } }
+  const isCode = (x) => x.length <= 20 && /^[A-Za-z0-9][A-Za-z0-9._\/-]*$/.test(x) && /\d/.test(x) && /[A-Za-z-]/.test(x)
+  const ROW_NO = ['no', '#', 'nr', 'ลำดับ', 'ที่', '序号', 'stt', 'item no'].map((x) => x.replace(/[^\p{L}\p{N}]/gu, ''))
+  const TOTALS = ['total', 'totals', 'grandtotal', 'subtotal', 'sum', 'summe', 'gesamt', 'gesamtsumme', 'รวม', 'รวมทั้งสิ้น', 'รวมเงิน', 'รวมทั้งหมด', 'ยอดรวม', 'ยอดรวมทั้งสิ้น',
+    '合计', '总计', '小计', '合計', 'tongcong', 'tong', 'စုစုပေါင်း', 'សរុប', 'ລວມ']
+  function columnFacts(rows, i) {
+    const v = rows.map((r) => clean(r[i])).filter(Boolean)
+    const share = (test) => (v.length ? v.filter(test).length / v.length : 0)
+    const ints = v.map((x) => (/^\d+$/.test(x) ? Number(x) : NaN))
+    return { v, email: share((x) => EMAIL.test(x)), phone: share(isPhone), num: share(isNumCell), code: share(isCode), uniq: v.length ? new Set(v).size / v.length : 0,
+      avg: v.length ? v.reduce((a, x) => a + x.length, 0) / v.length : 0, whole: share((x) => /^\d+$/.test(x)),
+      seq: v.length >= 2 && ints[0] <= 1 && ints.every((n, j) => n === ints[0] + j) }   // 1, 2, 3 …: row numbers
+  }
+  /** Columns no name matched, read by what is in them: e-mails, phone numbers, codes, prices, the longest text. */
+  function byValues(kind, headers, rows, out, used) {
+    const facts = headers.map((h, i) => columnFacts(rows, i))
+    const free = (test) => headers.findIndex((h, i) => !used.has(h) && facts[i].v.length && test(facts[i]))
+    const take = (f, i) => { if (i >= 0 && !out[f]) { out[f] = headers[i]; used.add(headers[i]); return true } return false }
+    if (fields[kind].includes('email') && !out.email) take('email', free((c) => c.email >= 0.6))
+    if (fields[kind].includes('phone') && !out.phone) take('phone', free((c) => c.phone >= 0.6))
+    if (kind === 'products') {
+      if (!out.sku) take('sku', free((c) => c.code >= 0.8 && c.uniq >= 0.9))
+      if (!out.price && take('price', free((c) => c.num >= 0.8 && !c.seq)) && !out.stock) take('stock', free((c) => c.num >= 0.8 && c.whole >= 0.9 && !c.seq))
+    }
+    if (!out.name) {
+      let best = -1
+      headers.forEach((h, i) => { const c = facts[i]; if (!used.has(h) && c.v.length && c.num < 0.5 && c.email < 0.5 && c.phone < 0.5 && (best < 0 || c.avg > facts[best].avg)) best = i })
+      take('name', best)
+    }
+  }
+
+  /** Rows of cells as found in a file → {headers, rows, notes}: finds the heading row under any title lines, names blank
+      and repeated headings, leaves out headings repeated at page breaks and total lines, and turns section lines
+      ("BEVERAGES" alone on a line) into a Section column. heads: 'auto', true (there is a heading row) or false (none). */
+  function shapeTable(raw, { heads = 'auto' } = {}) {
+    let rows = Array.from(raw || [], (r) => Array.from(r || [], (x) => String(x ?? '').replace(/\s+/g, ' ').trim())).filter((r) => r.some(Boolean))
+    if (!rows.length) throw Error('Nothing to bring in')
+    if (rows.length > 10000) throw Error('Limit: 10,000 rows at a time')
+    const width = Math.max(...rows.map((r) => r.length))
+    const cols = [...Array(width).keys()].filter((i) => rows.some((r) => r[i]))
+    rows = rows.map((r) => cols.map((i) => r[i] || ''))
+    const W = cols.length, notes = { title: [], repeats: 0, totals: 0, sections: 0, currency: '' }
+    const allNames = Object.values(ALIASES).flat().map(norm)
+    const hits = (r) => r.filter((x) => { const n = norm(x); return n && (allNames.includes(n) || allNames.some((a) => a.length >= 3 && (n.startsWith(a) || n.endsWith(a)))) }).length
+    const looksHead = (r) => { const f = r.filter(Boolean); return f.length >= Math.min(2, W) && f.length >= W * 0.5 && f.every((x) => x.length <= 60 && !isNumCell(x) && !EMAIL.test(x) && !isPhone(x)) }
+    let h = -1
+    if (heads !== false) {
+      const top = rows.slice(0, 15).map((r, i) => ({ i, ok: looksHead(r) && i < rows.length - 1, hits: hits(r) })).filter((x) => x.ok)
+      const named = top.filter((x) => x.hits).sort((a, b) => b.hits - a.hits || a.i - b.i)[0]
+      const plain = top.find((x) => !looksHead(rows[x.i + 1]) || rows.slice(x.i + 1).every(looksHead))
+      h = named ? named.i : plain ? plain.i : heads === true ? 0 : -1
+    }
+    notes.title = rows.slice(0, Math.max(h, 0)).map((r) => r.filter(Boolean).join(' · '))
+    notes.currency = currencyIn(notes.title.join(' '))
+    const seen = new Map()
+    const headers = (h >= 0 ? rows[h] : rows[0]).map((x, i) => {
+      const base = (h >= 0 && x) || 'Column ' + (i + 1), c = (seen.get(base.toLowerCase()) || 0) + 1
+      seen.set(base.toLowerCase(), c)
+      return c > 1 ? base + ' ' + c : base
+    })
+    const body = rows.slice(h + 1), headKey = h >= 0 ? rows[h].join('\u0001').toLowerCase() : null
+    const wide = body.filter((r) => r.filter(Boolean).length >= 2)
+    const avg = wide.length ? wide.reduce((a, r) => a + r.filter(Boolean).length, 0) / wide.length : 0
+    const out = []
+    let section = ''
+    for (const r of body) {
+      const f = r.filter(Boolean)
+      if (headKey && r.join('\u0001').toLowerCase() === headKey) { notes.repeats++; continue }
+      if (TOTALS.includes(norm(f[0]).replace(/:$/, '')) && f.slice(1).every(isNumCell)) { notes.totals++; continue }
+      if (f.length === 1 && W >= 3 && avg >= 2.5 && !isNumCell(f[0])) { section = f[0].replace(/:$/, ''); notes.sections++; continue }
+      out.push({ r, section })
+    }
+    if (!out.length) throw Error('Nothing to bring in')
+    const secHead = notes.sections ? (headers.some((x) => x.toLowerCase() === 'section') ? 'Section 2' : 'Section') : null
+    return { headers: secHead ? [...headers, secHead] : headers, rows: out.map((x) => (secHead ? [...x.r, x.section] : x.r)), notes }
+  }
+
+  /** A table and a list → what bringing it in will do: the column for each field (remembered, or guessed), prices with
+      their unit split ("45 บาท/ขวด"), "120.000" read as 120000 where dots mark thousands, the currency from signs next to
+      the prices or the title, and a field of the owner's own for each column left over (keep: the columns to keep).
+      → {state (with the new fields), mapping, table, added (the columns that became fields)} */
+  function planImport(state, kind, table, { mapping = null, keep = null } = {}) {
+    const t = { headers: [...table.headers], rows: table.rows.map((r) => [...r]), notes: table.notes }
+    const m = { ...(mapping || savedImport(state, kind, t.headers) || guessMapping(kind, t.headers, state, t.rows)) }
+    const col = (f) => t.headers.indexOf(m[f])
+    if (kind === 'products') {
+      for (const f of ['price', 'cost']) {
+        const i = col(f), per = /^(.*\d.*?)\s*\/\s*([^\d\/]{1,20})$/
+        if (i < 0) continue
+        const v = t.rows.map((r) => r[i]).filter(Boolean)
+        if (!v.length || v.filter((x) => per.test(x)).length < v.length / 2) continue
+        const name = 'Unit (' + m[f] + ')'
+        t.headers.push(name)
+        t.rows = t.rows.map((r) => { const x = per.exec(r[i] || ''), n = [...r]; if (x) n[i] = x[1]; n.push(x ? x[2].trim() : ''); return n })
+        if (!m.unit) m.unit = name
+      }
+      for (const f of ['price', 'cost', 'stock']) {
+        const i = col(f)
+        if (i < 0) continue
+        const v = t.rows.map((r) => String(r[i] || '').replace(/[^\d.,]/g, '')).filter(Boolean)
+        if (v.some((x) => /^\d{1,3}(\.\d{3})+$/.test(x)) && v.every((x) => /^\d{1,3}(\.\d{3})*(,\d+)?$/.test(x) || /^\d{1,3}$/.test(x)))
+          t.rows = t.rows.map((r) => { const n = [...r]; n[i] = String(n[i] || '').replace(/(?<=\d)\.(?=\d{3}(?!\d))/g, ''); return n })
+      }
+      if (!m.currency) {
+        const cells = ['price', 'cost'].map(col).filter((i) => i >= 0).flatMap((i) => t.rows.map((r) => r[i]).filter(Boolean))
+        const codes = cells.map(currencyIn).filter(Boolean)
+        if (codes.length && codes.length >= cells.length / 2 && new Set(codes).size === 1) m.currency = '=' + codes[0]
+        else if (t.notes && t.notes.currency) m.currency = '=' + t.notes.currency
+        else {                                                                              // a price list in Thai, Burmese, Lao or Vietnamese
+          const text = [...t.headers, ...t.rows.slice(0, 50).flat()].join(' ')
+          const script = /[\u0e00-\u0e7f]/.test(text) ? 'THB' : /[\u1000-\u109f]/.test(text) ? 'MMK' : /[\u0e80-\u0eff]/.test(text) ? 'LAK' : /[ăơưđĐ\u1ea0-\u1ef9]/.test(text) ? 'VND' : ''
+          if (script && script !== (state.brand && state.brand.currency)) m.currency = '=' + script
+        }
+      }
+    }
+    const used = new Set(Object.values(m).filter(Boolean)), ownNow = customOf(state, kind), add = []
+    t.headers.forEach((h, i) => {
+      if (used.has(h)) return
+      const c = columnFacts(t.rows, i)
+      if (!c.v.length || c.seq || ROW_NO.includes(norm(h))) return
+      if (keep && !keep.includes(h)) return
+      const label = h.slice(0, 40), same = ownNow.find((x) => x.label.toLowerCase() === label.toLowerCase())
+      if (same) { m[same.key] = h; return }
+      if (fields[kind].includes(label.toLowerCase()) || ownNow.length + add.length >= CUSTOM_MAX || add.some((a) => a.label.toLowerCase() === label.toLowerCase())) return
+      add.push({ label, header: h })
+    })
+    let next = state
+    if (add.length) {
+      next = setCustom(state, kind, [...ownNow, ...add.map((a) => ({ label: a.label, type: 'text' }))])
+      customOf(next, kind).slice(ownNow.length).forEach((c, j) => { m[c.key] = add[j].header })
+    }
+    for (const f of fieldsOf(next, kind)) m[f] = m[f] || ''
+    return { state: next, mapping: m, table: t, added: add.map((a) => a.header) }
+  }
+
+  /** The currency a new workspace starts with, from the browser's language and region ("th-TH" → THB). */
+  function localCurrency(tag) {
+    const t = String(tag || '').toLowerCase(), region = (t.split(/[-_]/)[1] || '').toUpperCase(), lang = t.split(/[-_]/)[0]
+    const byRegion = { TH: 'THB', MM: 'MMK', KH: 'KHR', LA: 'LAK', VN: 'VND', MY: 'MYR', SG: 'SGD', GB: 'GBP', AU: 'AUD', NZ: 'NZD', CA: 'CAD', JP: 'JPY', CN: 'CNY', IN: 'INR', US: 'USD',
+      DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', IE: 'EUR', PT: 'EUR', FI: 'EUR', GR: 'EUR' }
+    const byLang = { th: 'THB', my: 'MMK', km: 'KHR', lo: 'LAK', vi: 'VND', ms: 'MYR', ja: 'JPY', zh: 'CNY', hi: 'INR', de: 'EUR', fr: 'EUR', it: 'EUR', es: 'EUR', nl: 'EUR', pt: 'EUR', fi: 'EUR', el: 'EUR' }
+    return byRegion[region] || byLang[lang] || 'USD'
   }
 
   /** "=THB": the same currency for every row, in place of a column. */
@@ -584,7 +784,7 @@
   }
 
   return { fields, required, numeric, currencies, TERM_KEYS, blank, parseNumber, normalize, saveRecord, removeRecord, removeMany, restoreFromBin, emptyBin,
-    duplicate, setField, adjustNumbers, replaceText, pasteBlock, detectDelimiter, parseCSV, parseCells, guessMapping, currencyIn, savedImport, rememberImport,
+    duplicate, setField, adjustNumbers, replaceText, pasteBlock, detectDelimiter, parseCSV, parseCells, readGrid, decodeText, shapeTable, planImport, localCurrency, guessMapping, currencyIn, savedImport, rememberImport,
     previewImport, appendImport, csv, tsv, view, searchAll, categories, brand, customOf, fieldsOf, isNum, setCustom, setTerms, setHidden,
     validateBackup, sample }
 })
