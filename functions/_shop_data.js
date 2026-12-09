@@ -330,6 +330,35 @@ export const CARDS = {
   "act": "open",
   "en": "Test your chatbot yourself"
  },
+ "wind-tunnel": {
+  "act": "buy",
+  "en": "AI research check: Scientific Integrity Wind Tunnel",
+  "opts": [
+   {
+    "id": "siwt-evidence-check",
+    "price": {
+     "usd": 99,
+     "w": "siwt-evidence-check"
+    },
+    "unit": false,
+    "max": 99,
+    "full": true
+   },
+   {
+    "id": "siwt-stress-test",
+    "price": {
+     "usd": 1499,
+     "w": "siwt-stress-test"
+    },
+    "unit": false,
+    "max": 99
+   }
+  ]
+ },
+ "wind-tunnel-kit": {
+  "act": "link",
+  "en": "Wind Tunnel research kit, free"
+ },
  "merchant": {
   "act": "buy",
   "en": "Unfuck my merchant services",

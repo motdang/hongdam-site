@@ -63,7 +63,10 @@
   199,
   299,
   499,
-  999
+  999,
+  1499,
+  1999,
+  2499
  ],
  "opened": "2026-11-01",
  "sections": [
@@ -3483,6 +3486,36 @@
      "floor": 299,
      "ceiling": 999,
      "slots": 5,
+     "opened": "2026-12"
+    },
+    {
+     "id": "siwt-evidence-check",
+     "en": "Evidence Check: one research claim traced to its files",
+     "th": "Evidence Check: ตรวจหนึ่งข้อสรุปงานวิจัยกับไฟล์ต้นทาง",
+     "p_en": "{price}, paid once",
+     "p_th": "{price} จ่ายครั้งเดียว",
+     "d_en": "Send one numerical claim and the files behind it: a figure in a draft paper, a number in a grant report, a result an AI assistant produced. We trace each number to its file, redo the arithmetic that can be redone, and send a report in three lists: matches, does not match, could not check. Five working days. Not a certificate.",
+     "d_th": "ส่งข้อสรุปที่เป็นตัวเลขหนึ่งข้อพร้อมไฟล์ที่ใช้ เช่น ตัวเลขในร่างบทความ ในรายงานทุน หรือผลที่ผู้ช่วย AI ทำให้ เราตามตัวเลขแต่ละตัวไปถึงไฟล์ คำนวณซ้ำเท่าที่ทำได้ แล้วส่งรายงานสามรายการ: ตรงกัน ไม่ตรงกัน ตรวจไม่ได้ ภายในห้าวันทำการ ไม่ใช่ใบรับรอง",
+     "href": "https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/#evidence-check",
+     "usd": 99,
+     "floor": 49,
+     "ceiling": 199,
+     "slots": 8,
+     "opened": "2026-12"
+    },
+    {
+     "id": "siwt-stress-test",
+     "en": "Workflow Stress Test: an AI research setup in the wind tunnel",
+     "th": "Workflow Stress Test: ทดสอบระบบวิจัย AI ในอุโมงค์ลม",
+     "p_en": "{price}, half when you order",
+     "p_th": "{price} จ่ายครึ่งเมื่อสั่ง",
+     "d_en": "We run your AI research setup (model, tools, instructions) through 24 cases in the Scientific Integrity Wind Tunnel, agreed with you before the run. You get the signed run manifest, every raw log, a report on where its conclusions were right, earned by their evidence and steady under review, and a one-hour call on fixes. Model fees extra, capped in writing before any run. Not a ranking or a pass mark.",
+     "d_th": "เรานำระบบวิจัย AI ของคุณ (โมเดล เครื่องมือ คำสั่ง) ผ่าน 24 กรณีในอุโมงค์ลม Scientific Integrity Wind Tunnel ที่ตกลงกันก่อนเริ่ม คุณได้บันทึกการรันที่ลงนาม บันทึกดิบทั้งหมด รายงานว่าข้อสรุปถูกไหม มีหลักฐานรองรับไหม และมั่นคงไหมเมื่อถูกทักท้วง และโทรคุยเรื่องการแก้หนึ่งชั่วโมง ค่าโมเดลแยกต่างหาก กำหนดเพดานเป็นลายลักษณ์อักษรก่อนรัน ไม่ใช่การจัดอันดับหรือการให้ผ่าน",
+     "href": "https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/#stress-test",
+     "usd": 1499,
+     "floor": 999,
+     "ceiling": 2499,
+     "slots": 3,
      "opened": "2026-12"
     },
     {

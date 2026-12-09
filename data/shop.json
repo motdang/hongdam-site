@@ -3584,6 +3584,76 @@
    ]
   },
   {
+   "id": "wind-tunnel",
+   "cat": "ai",
+   "n": {
+    "en": "AI research check: Scientific Integrity Wind Tunnel",
+    "th": "ตรวจงานวิจัยของ AI: อุโมงค์ลม",
+    "my": "AI သုတေသန စစ်ဆေးခြင်း: Wind Tunnel",
+    "zh": "AI 研究核查：科学诚信风洞",
+    "de": "KI-Forschung prüfen: Scientific Integrity Wind Tunnel"
+   },
+   "l": {
+    "en": "Is your AI's research right, and is it backed by its evidence? We check one claim against its files, or run your whole AI research setup through 24 test cases.",
+    "th": "งานวิจัยที่ AI ทำถูกไหม และมีหลักฐานรองรับไหม เราตรวจหนึ่งข้อสรุปกับไฟล์ หรือทดสอบระบบวิจัย AI ทั้งระบบ 24 กรณี",
+    "my": "သင့် AI ၏ သုတေသန မှန်ပါသလား၊ အထောက်အထား ခိုင်လုံပါသလား။ ကောက်ချက်တစ်ခုကို ဖိုင်များနှင့် စစ်ဆေးသည်၊ သို့မဟုတ် AI သုတေသနစနစ်တစ်ခုလုံးကို စမ်းသပ်မှု ၂၄ ခုဖြင့် စမ်းသည်။",
+    "zh": "AI 的研究结论对吗？有证据支撑吗？我们对照文件核查一个结论，或用 24 个测试案例检验整套 AI 研究流程。",
+    "de": "Stimmt das Forschungsergebnis Ihrer KI, und ist es durch die Daten gedeckt? Wir prüfen eine Aussage an ihren Dateien oder schicken Ihr ganzes KI-Forschungssetup durch 24 Testfälle."
+   },
+   "kw": "ai research evaluation evidence check reproducibility audit benchmark scientific integrity wind tunnel llm agent stress test fact check numbers ตรวจงานวิจัย ตรวจตัวเลข AI 科研 核查 可复现 评测",
+   "act": "buy",
+   "opts": [
+    {
+     "i": "siwt-evidence-check",
+     "n": {
+      "en": "Evidence Check: one claim",
+      "th": "Evidence Check: หนึ่งข้อสรุป",
+      "my": "Evidence Check: ကောက်ချက်တစ်ခု",
+      "zh": "证据核查：一个结论",
+      "de": "Evidence Check: eine Aussage"
+     },
+     "price": {
+      "usd": 99
+     },
+     "full": true
+    },
+    {
+     "i": "siwt-stress-test",
+     "n": {
+      "en": "Workflow Stress Test: 24 cases",
+      "th": "Workflow Stress Test: 24 กรณี",
+      "my": "Workflow Stress Test: ၂၄ ခု",
+      "zh": "流程压力测试：24 个案例",
+      "de": "Workflow Stress Test: 24 Fälle"
+     },
+     "price": {
+      "usd": 1499
+     }
+    }
+   ]
+  },
+  {
+   "id": "wind-tunnel-kit",
+   "cat": "ai",
+   "n": {
+    "en": "Wind Tunnel research kit, free",
+    "th": "ชุดวิจัยอุโมงค์ลม ฟรี",
+    "my": "Wind Tunnel သုတေသန ကိရိယာ၊ အခမဲ့",
+    "zh": "风洞研究工具包（免费）",
+    "de": "Wind-Tunnel-Forschungskit, kostenlos"
+   },
+   "l": {
+    "en": "The paper, its interactive figures and the research kit, free for non-commercial use.",
+    "th": "บทความ ภาพโต้ตอบ และชุดเครื่องมือวิจัย ใช้ฟรีเพื่อการไม่แสวงหากำไร",
+    "my": "စာတမ်း၊ အပြန်အလှန် ပုံများနှင့် သုတေသနကိရိယာ၊ စီးပွားမဟုတ်သော အသုံးအတွက် အခမဲ့။",
+    "zh": "论文、互动图表和研究工具包，非商业用途免费。",
+    "de": "Der Aufsatz, seine interaktiven Abbildungen und das Forschungskit, kostenlos für nicht-kommerzielle Nutzung."
+   },
+   "kw": "free research kit open source paper scientific integrity wind tunnel noncommercial",
+   "act": "link",
+   "href": "https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/"
+  },
+  {
    "id": "merchant",
    "cat": "money",
    "n": {
