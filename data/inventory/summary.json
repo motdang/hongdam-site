@@ -1,17 +1,18 @@
 {
- "pages": 1026,
+ "pages": 1059,
  "by_language": {
-  "en": 282,
-  "de": 185,
-  "my": 185,
-  "th": 189,
-  "zh": 185
+  "en": 291,
+  "de": 191,
+  "my": 191,
+  "th": 195,
+  "zh": 191
  },
  "by_template": {
   "tools/build_minisites.py": 755,
   "tools/build_shop.py category()": 100,
-  "tools/build_studio.py": 69,
+  "tools/build_studio.py": 72,
   "tools/build_arrange.py": 25,
+  "tools/build_arrange.py offer_page()": 25,
   "tools/build_asknan.py": 19,
   "docs/for/ (client pages, by hand)": 11,
   "tools/pages.py": 6,
@@ -20,6 +21,7 @@
   "tools/build_shop.py buy_page() + assets/shop.js": 5,
   "tools/build_questions.py": 5,
   "tools/build_arrange.py software": 5,
+  "tools/build_arrange.py work_page()": 5,
   "tools/build_translation.py": 4,
   "tools/build_invoice.py": 3,
   "tools/build_retreat.py": 2,
@@ -36,7 +38,7 @@
   "book": 5,
   "quote": 5
  },
- "sitemap_addresses": 990,
+ "sitemap_addresses": 1023,
  "redirects": [
   "/services / 301",
   "/services/ / 301"
@@ -44,23 +46,23 @@
  "function_routes": 21,
  "search": {
   "en": {
-   "cards": 191,
+   "cards": 198,
    "not_in_search": []
   },
   "th": {
-   "cards": 191,
+   "cards": 198,
    "not_in_search": []
   },
   "my": {
-   "cards": 191,
+   "cards": 198,
    "not_in_search": []
   },
   "zh": {
-   "cards": 191,
+   "cards": 198,
    "not_in_search": []
   },
   "de": {
-   "cards": 191,
+   "cards": 198,
    "not_in_search": []
   }
  },

@@ -26,6 +26,11 @@ HERE, DOCS, SITE = B.HERE, B.DOCS, B.SITE
 A = json.load(open(os.path.join(HERE, "data", "arrange.json"), encoding="utf-8"))
 JOBS = A["jobs"]
 SOFT = A["software"]
+# Six ways to work with us (ChatGPT handoff 2026-12-10): five offers with a page each, local services = the five jobs,
+# and selected work; each offer is priced by asking and takes the job request form
+OFFERS = A.get("offers", [])
+LOCAL = A.get("local")
+SEL = A.get("selected")
 LANGS = B.LANGS
 CARDS = {c["id"]: c for c in B.SHOP["cards"]}
 
@@ -107,16 +112,52 @@ def search_cards(lang):
         to = path(lang, j)
         out.append({"id": "job-" + j["id"], "act": "open", "n": tr(j["n"], lang), "l": tr(j["l"], lang), "ph": job_price(j, lang),
                     "go": to, "btn": ui(lang, "details"), "kw": " ".join(words).lower(), "page": to, "cat": j["line"], "pic": j["pic"]})
+    for o in OFFERS:
+        words = [o["id"].replace("-", " ")] + [tr(o["n"], l) for l in LANGS] + [tr(o["l"], l) for l in LANGS]
+        to = offer_path(lang, o)
+        out.append({"id": "offer-" + o["id"], "act": "open", "n": tr(o["n"], lang), "l": tr(o["l"], lang), "ph": E(ui(lang, "quoted")),
+                    "go": to, "btn": ui(lang, "details"), "kw": " ".join(words).lower(), "page": to, "cat": o["line"], "pic": o["pic"]})
     return out
 
 
 # ---------------------------------------------------------------- the front page's parts (tools/build_shop.py front())
 
 def hero(lang):
-    """The question, the two opening actions (side by side on a phone, arrange.css), and where we work."""
+    """The headline, the two opening actions (side by side on a phone, arrange.css): the five jobs, and the six ways to
+    work with us when there are offers (else the software); then what we do and where we work."""
     su = B.SHOP["ui"][lang]
-    return ('<h1 class="ask-h1">%s</h1>\n<p class="acts"><a class="btn" href="#jobs">%s</a> <a class="btn alt" href="#software">%s</a></p>\n'
-            '<p class="lede">%s</p>\n' % (E(ui(lang, "h1")), E(ui(lang, "act1")), E(ui(lang, "act2")), E(su["place"])))
+    to = "#house" if OFFERS else "#software"
+    lede = ui(lang, "heroL") if OFFERS else su["place"]
+    return ('<h1 class="ask-h1">%s</h1>\n<p class="acts"><a class="btn" href="#jobs">%s</a> <a class="btn alt" href="%s">%s</a></p>\n'
+            '<p class="lede">%s</p>\n' % (E(ui(lang, "h1")), E(ui(lang, "act1")), to, E(ui(lang, "act2")), E(lede)))
+
+
+def offer_path(lang, o):
+    return B.url(lang, "%s/" % o["id"])
+
+
+def offer_card(o, lang, here=None):
+    """An offer on the house band and under an offer page: its line, name, one sentence, Details. Local services goes
+    to the five jobs on the front page."""
+    if o is LOCAL:
+        to, oid = B.url(lang) + "#jobs", "local"
+    else:
+        to, oid = offer_path(lang, o), o["id"]
+    return ('<li class="card job-card" id="offer-%s" style="--line:var(--c-%s)">%s<h3><a href="%s">%s</a></h3>'
+            '<p class="l">%s</p><a class="btn" href="%s">%s</a></li>' % (
+                oid, o["line"], B.job(o["pic"], lang, name=None if here else "job-o-" + oid), to, E(tr(o["n"], lang)),
+                E(tr(o["l"], lang)), to, E(ui(lang, "details"))))
+
+
+def house_band(lang):
+    """Six ways to work with us: the five offers and local services, then the lab and selected work."""
+    if not OFFERS:
+        return ""
+    cards = "".join(offer_card(o, lang) for o in OFFERS) + (offer_card(LOCAL, lang) if LOCAL else "")
+    go = '<p class="thumbs-go"><a href="%s">%s →</a> · <a href="https://motdang.net/" rel="noopener">motdang.net ↗</a></p>\n' % (
+        B.url(lang, "work/"), E(ui(lang, "workTitle"))) if SEL else ""
+    return ('<h2 id="house">%s</h2>\n<p class="lede">%s</p>\n<ul class="cards jobs">%s</ul>\n<p class="lede">%s</p>\n%s' % (
+        E(ui(lang, "houseH")), E(ui(lang, "houseL")), cards, E(ui(lang, "labL")), go))
 
 
 def jobs_band(lang):
@@ -300,13 +341,94 @@ def soft_page(lang):
     return out
 
 
+def see_link(ref, lang):
+    """A page on this site an offer points to: a shop category by its id, or a path (in this language when that page
+    exists, else the English one), named in the page's language."""
+    if "/" not in ref:
+        cat = next(c for c in B.SHOP["cats"] if c["id"] == ref)
+        return B.url(lang, ref + "/"), tr(cat["n"], lang)
+    names = {"work/": lambda: ui(lang, "workTitle"), "software/": lambda: ui(lang, "softTitle"), "studio/": lambda: "Hongdam Studio",
+             "portfolio/": lambda: B.SHOP["ui"][lang]["portfolio"], "retreat/": lambda: retreat_name(lang)}
+    here = os.path.exists(os.path.join(DOCS, B.pre(lang) + ref, "index.html")) or ref == "work/"
+    return (B.url(lang, ref) if here else "/" + ref), names[ref]()
+
+
+def retreat_name(lang):
+    f = os.path.join(HERE, "data", "retreat.json")
+    r = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    t = r.get("title") or r.get("ui", {}).get("title") or {}
+    if isinstance(t, dict) and (t.get(lang) or t.get("en")):
+        return tr(t, lang if t.get(lang) else "en")
+    m = re.search(r"<title>([^<·|]+)", open(os.path.join(DOCS, B.pre(lang) + "retreat/index.html"), encoding="utf-8").read()) \
+        if os.path.exists(os.path.join(DOCS, B.pre(lang) + "retreat/index.html")) else \
+        re.search(r"<title>([^<·|]+)", open(os.path.join(DOCS, "retreat/index.html"), encoding="utf-8").read())
+    return m.group(1).strip() if m else "Retreat"
+
+
+def offer_job(o):
+    """An offer as the request form needs it: its id as the job, its name, and the three questions."""
+    return {"id": o["id"], "main": "", "n": o["n"],
+            "form": [dict(f, n={l: ui(l, f["n"]) for l in LANGS}) for f in A["oform"]]}
+
+
+def offer_page(o, lang):
+    su = B.SHOP["ui"][lang]
+    p = "%s/" % o["id"]
+    og = "og/arrange/%s.jpg" % o["id"]
+    if not os.path.exists(os.path.join(DOCS, og)):
+        og = "og/shop/front.jpg"
+    out = head(lang, "%s · Hongdam" % tr(o["n"], lang), tr(o["l"], lang), p, og)
+    out += '<body class="p-offer p-job" style="--line:var(--c-%s)">\n' % o["line"] + B.top(lang, p)
+    out += '<main>\n<p class="back"><a href="%s#house">← %s</a>%s</p>\n' % (B.url(lang), E(ui(lang, "houseH")), B.share_btn(lang))
+    out += B.job(o["pic"], lang, cls="master", name="job-o-" + o["id"]) + "\n"
+    out += '<p class="kick">%s</p>\n<h1>%s</h1>\n<p class="lede">%s</p>\n' % (E(tr(o["n"], lang)), E(tr(o["h"], lang)), E(tr(o["l"], lang)))
+    out += '<h2>%s</h2>\n<ul class="do">%s</ul>\n' % (E(ui(lang, "doH")), "".join("<li>%s</li>" % E(tr(d, lang)) for d in o["do"]))
+    rows = [("forH", E(tr(o["for"], lang))), ("howH", E(tr(o["how"], lang))), ("fee", E(ui(lang, "quoted")))]
+    out += '<dl class="facts decide">%s</dl>\n' % "".join("<dt>%s</dt><dd>%s</dd>" % (E(ui(lang, k)), v) for k, v in rows)
+    out += '<h2>%s</h2>\n<ul class="ex">%s</ul>\n' % (E(ui(lang, "exH")), "".join("<li>“%s”</li>" % E(tr(x, lang)) for x in o["ex"]))
+    out += '<h2 id="details">%s</h2>\n<p class="lede">%s</p>\n%s\n' % (E(ui(lang, "askH")), E(ui(lang, "askL")), form(offer_job(o), lang))
+    lis = "".join('<li><a href="%s">%s</a></li>' % (E(h), E(n)) for h, n in (see_link(r, lang) for r in o.get("see", [])))
+    out += '<section class="bg"><h2>%s</h2><ul>%s</ul></section>\n' % (E(ui(lang, "seeH")), lis)
+    others = [x for x in OFFERS if x is not o] + ([LOCAL] if LOCAL else [])
+    out += '<h2>%s</h2>\n<ul class="cards jobs">%s</ul>\n' % (E(ui(lang, "otherOffers")), "".join(offer_card(x, lang, here=o) for x in others))
+    out += "</main>\n" + JS + B.foot(lang, group="p-arrange")
+    return out
+
+
+def work_page(lang):
+    """Selected work: public projects and experiments, each opening its own site, then the whole portfolio and the
+    commissions form."""
+    su = B.SHOP["ui"][lang]
+    p = "work/"
+    og = "og/arrange/work.jpg" if os.path.exists(os.path.join(DOCS, "og/arrange/work.jpg")) else "og/shop/front.jpg"
+    out = head(lang, "%s · Hongdam" % ui(lang, "workTitle"), ui(lang, "workL"), p, og)
+    out += '<body class="p-work p-soft" style="--line:var(--c-%s)">\n' % SEL["line"] + B.top(lang, p)
+    out += '<main>\n<p class="back"><a href="%s#house">← %s</a>%s</p>\n' % (B.url(lang), E(ui(lang, "houseH")), B.share_btn(lang))
+    out += B.job(SEL["pic"], lang, cls="master", name="job-o-work") + "\n"
+    out += '<h1>%s</h1>\n<p class="lede">%s</p>\n' % (E(ui(lang, "workTitle")), E(ui(lang, "workL")))
+    lis = []
+    for w in SEL["items"]:
+        host = re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", w["href"])
+        lis.append('<li class="card" id="w-%s" style="--line:var(--c-%s)"><h3><a href="%s" rel="noopener">%s</a></h3><p class="l">%s</p>'
+                   '<a class="btn" href="%s" rel="noopener">%s<span class="vh"> (%s)</span></a></li>' % (
+                       w["id"], SEL["line"], E(w["href"]), E(tr(w["n"], lang)), E(tr(w["l"], lang)), E(w["href"]), E(ui(lang, "workOpen")), E(host)))
+    out += '<ul class="cards opts">%s</ul>\n' % "".join(lis)
+    com = next((o for o in OFFERS if o["id"] == "commissions"), None)
+    btns = ['<a class="btn alt" href="/portfolio/">%s</a>' % E(ui(lang, "workAll"))]
+    if com:
+        btns.append('<a class="btn" href="%s#details">%s</a>' % (offer_path(lang, com), E(ui(lang, "workAsk"))))
+    out += '<p class="btns">%s</p>\n' % " ".join(btns)
+    out += "</main>\n" + B.foot(lang, group="p-arrange")
+    return out
+
+
 def sitemap_and_llms():
     from datetime import date
     sm = os.path.join(DOCS, "sitemap.xml")
     xml = open(sm, encoding="utf-8").read()
     was = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", xml))
     today = date.today().isoformat()
-    paths = ["arrange/%s/" % j["id"] for j in JOBS] + ["software/"]
+    paths = ["arrange/%s/" % j["id"] for j in JOBS] + ["software/"] + ["%s/" % o["id"] for o in OFFERS] + (["work/"] if SEL else [])
     rows = []
     for pth in paths:
         alts = "".join('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>\n' % (l, SITE, B.url(l, pth)) for l in LANGS)
@@ -324,7 +446,17 @@ def sitemap_and_llms():
     open(sm, "w", encoding="utf-8").write(xml)
     lt = os.path.join(DOCS, "llms.txt")
     txt = open(lt, encoding="utf-8").read()
-    lines = ["## Five jobs we arrange", ""]
+    lines = []
+    if OFFERS:
+        lines += ["## %s" % ui("en", "houseH"), ""]
+        for o in OFFERS:
+            lines.append("- [%s](%s%s): %s %s" % (tr(o["n"], "en"), SITE, B.url("en", "%s/" % o["id"]), tr(o["l"], "en"), ui("en", "quoted") + "."))
+        if LOCAL:
+            lines.append("- %s: %s The five jobs below." % (tr(LOCAL["n"], "en"), tr(LOCAL["l"], "en")))
+        if SEL:
+            lines.append("- [%s](%s/work/): %s" % (ui("en", "workTitle"), SITE, ui("en", "workL")))
+        lines.append("")
+    lines += ["## Five jobs we arrange", ""]
     for j in JOBS:
         lines.append("- [%s](%s%s): %s %s" % (tr(j["n"], "en"), SITE, B.url("en", "arrange/%s/" % j["id"]), tr(j["l"], "en"), plain(j["fee"], "en")))
     lines += ["", "## Software", ""]
@@ -346,8 +478,12 @@ def main():
         for j in JOBS:
             B.write(B.pre(lang) + "arrange/%s/index.html" % j["id"], job_page(j, lang)); n += 1
         B.write(B.pre(lang) + "software/index.html", soft_page(lang)); n += 1
+        for o in OFFERS:
+            B.write(B.pre(lang) + "%s/index.html" % o["id"], offer_page(o, lang)); n += 1
+        if SEL:
+            B.write(B.pre(lang) + "work/index.html", work_page(lang)); n += 1
     sitemap_and_llms()
-    print("%d job and software pages · %d jobs · %d products · %d languages" % (n, len(JOBS), len(SOFT), len(LANGS)))
+    print("%d job, offer and software pages · %d jobs · %d offers · %d products · %d languages" % (n, len(JOBS), len(OFFERS), len(SOFT), len(LANGS)))
     for lang, w in sorted(B.MISSING):
         print("  · no %s for: %s" % (lang, w))
     return 0
