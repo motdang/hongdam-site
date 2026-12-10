@@ -29,6 +29,8 @@ TEMPLATES = {
     "p-buy": "tools/build_shop.py buy_page() + assets/shop.js",
     "p-ask": "tools/build_shop.py ask_page() + assets/shop.js",
     "p-m": "tools/build_minisites.py",
+    "p-offer": "tools/build_arrange.py offer_page()",
+    "p-work": "tools/build_arrange.py work_page()",
     "p-job": "tools/build_arrange.py",
     "p-soft": "tools/build_arrange.py software",
     "studio": "tools/build_studio.py",

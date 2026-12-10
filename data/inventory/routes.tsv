@@ -2,7 +2,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /	en	docs/index.html	p-front	tools/build_shop.py front()				Get something handled	#jobs	yes	/	de,en,my,th,zh	
 /404.html	en	docs/404.html	-	docs/404.html (the swan game, by hand)				Home page · หน้าแรก	/	noindex			
 /agreement/ferc-myriad-acd5424e/	en	docs/agreement/ferc-myriad-acd5424e/index.html	-	tools/build_agreement.py						noindex			
-/ai/	en	docs/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		Buy	/buy/?c=ai-assistant	yes	/ai/	de,en,my,th,zh	
+/ai/	en	docs/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		Buy	/buy/?c=wind-tunnel	yes	/ai/	de,en,my,th,zh	
 /ai/ai-assistant/	en	docs/ai/ai-assistant/index.html	p-m	tools/build_minisites.py	ai-assistant	card	buy	Buy	/buy/?c=ai-assistant	yes	/ai/ai-assistant/	de,en,my,th,zh	
 /ai/ai-automation/	en	docs/ai/ai-automation/index.html	p-m	tools/build_minisites.py	ai-automation	card	buy	Buy	/buy/?c=ai-automation	yes	/ai/ai-automation/	de,en,my,th,zh	
 /ai/ai-batch/	en	docs/ai/ai-batch/index.html	p-m	tools/build_minisites.py	ai-batch	card	buy	Buy	/buy/?c=ai-batch	yes	/ai/ai-batch/	de,en,my,th,zh	
@@ -56,6 +56,8 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /charity/line-memory/	en	docs/charity/line-memory/index.html	p-m	tools/build_minisites.py	line-memory	card	buy	Buy	/buy/?c=line-memory	yes	/charity/line-memory/	de,en,my,th,zh	
 /charity/map-archive/	en	docs/charity/map-archive/index.html	p-m	tools/build_minisites.py	map-archive	card	buy	Buy	/buy/?c=map-archive	yes	/charity/map-archive/	de,en,my,th,zh	
 /charity/photo-proof/	en	docs/charity/photo-proof/index.html	p-m	tools/build_minisites.py	photo-proof	card	buy	Buy	/buy/?c=photo-proof	yes	/charity/photo-proof/	de,en,my,th,zh	
+/commissions/	en	docs/commissions/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/private-office/	yes	/commissions/	de,en,my,th,zh	
+/convenings/	en	docs/convenings/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/private-office/	yes	/convenings/	de,en,my,th,zh	
 /data/	en	docs/data/index.html	p-cat	tools/build_shop.py category()	data	category		Buy	/buy/?c=data-crawl	yes	/data/	de,en,my,th,zh	
 /data/data-crawl/	en	docs/data/data-crawl/index.html	p-m	tools/build_minisites.py	data-crawl	card	buy	Buy	/buy/?c=data-crawl	yes	/data/data-crawl/	de,en,my,th,zh	
 /data/leads/	en	docs/data/leads/index.html	p-m	tools/build_minisites.py	leads	card	buy	Buy	/buy/?c=leads	yes	/data/leads/	de,en,my,th,zh	
@@ -64,7 +66,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /data/street-survey/	en	docs/data/street-survey/index.html	p-m	tools/build_minisites.py	street-survey	card	buy	Buy	/buy/?c=street-survey	yes	/data/street-survey/	de,en,my,th,zh	
 /data/traffic/	en	docs/data/traffic/index.html	p-m	tools/build_minisites.py	traffic	card	buy	Buy	/buy/?c=traffic	yes	/data/traffic/	de,en,my,th,zh	
 /de/	de	docs/de/index.html	p-front	tools/build_shop.py front()				Etwas erledigen lassen	#jobs	yes	/de/	de,en,my,th,zh	
-/de/ai/	de	docs/de/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		Kaufen	/de/buy/?c=ai-assistant	yes	/de/ai/	de,en,my,th,zh	
+/de/ai/	de	docs/de/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		Kaufen	/de/buy/?c=wind-tunnel	yes	/de/ai/	de,en,my,th,zh	
 /de/ai/ai-assistant/	de	docs/de/ai/ai-assistant/index.html	p-m	tools/build_minisites.py	ai-assistant	card	buy	Kaufen	/de/buy/?c=ai-assistant	yes	/de/ai/ai-assistant/	de,en,my,th,zh	
 /de/ai/ai-automation/	de	docs/de/ai/ai-automation/index.html	p-m	tools/build_minisites.py	ai-automation	card	buy	Kaufen	/de/buy/?c=ai-automation	yes	/de/ai/ai-automation/	de,en,my,th,zh	
 /de/ai/ai-batch/	de	docs/de/ai/ai-batch/index.html	p-m	tools/build_minisites.py	ai-batch	card	buy	Kaufen	/de/buy/?c=ai-batch	yes	/de/ai/ai-batch/	de,en,my,th,zh	
@@ -99,6 +101,8 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /de/charity/line-memory/	de	docs/de/charity/line-memory/index.html	p-m	tools/build_minisites.py	line-memory	card	buy	Kaufen	/de/buy/?c=line-memory	yes	/de/charity/line-memory/	de,en,my,th,zh	
 /de/charity/map-archive/	de	docs/de/charity/map-archive/index.html	p-m	tools/build_minisites.py	map-archive	card	buy	Kaufen	/de/buy/?c=map-archive	yes	/de/charity/map-archive/	de,en,my,th,zh	
 /de/charity/photo-proof/	de	docs/de/charity/photo-proof/index.html	p-m	tools/build_minisites.py	photo-proof	card	buy	Kaufen	/de/buy/?c=photo-proof	yes	/de/charity/photo-proof/	de,en,my,th,zh	
+/de/commissions/	de	docs/de/commissions/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/de/private-office/	yes	/de/commissions/	de,en,my,th,zh	
+/de/convenings/	de	docs/de/convenings/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/de/private-office/	yes	/de/convenings/	de,en,my,th,zh	
 /de/data/	de	docs/de/data/index.html	p-cat	tools/build_shop.py category()	data	category		Kaufen	/de/buy/?c=data-crawl	yes	/de/data/	de,en,my,th,zh	
 /de/data/data-crawl/	de	docs/de/data/data-crawl/index.html	p-m	tools/build_minisites.py	data-crawl	card	buy	Kaufen	/de/buy/?c=data-crawl	yes	/de/data/data-crawl/	de,en,my,th,zh	
 /de/data/leads/	de	docs/de/data/leads/index.html	p-m	tools/build_minisites.py	leads	card	buy	Kaufen	/de/buy/?c=leads	yes	/de/data/leads/	de,en,my,th,zh	
@@ -121,6 +125,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /de/design/proposal/	de	docs/de/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	Kaufen	/de/buy/?c=proposal	yes	/de/design/proposal/	de,en,my,th,zh	
 /de/design/social/	de	docs/de/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	Kaufen	/de/buy/?c=social	yes	/de/design/social/	de,en,my,th,zh	
 /de/design/video/	de	docs/de/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	Kaufen	/de/buy/?c=video	yes	/de/design/video/	de,en,my,th,zh	
+/de/experiences/	de	docs/de/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/de/private-office/	yes	/de/experiences/	de,en,my,th,zh	
 /de/fix/	de	docs/de/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		Buchen	/php/	yes	/de/fix/	de,en,my,th,zh	
 /de/fix/app-test/	de	docs/de/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	Kaufen	/de/buy/?c=app-test	yes	/de/fix/app-test/	de,en,my,th,zh	
 /de/fix/mirror/	de	docs/de/fix/mirror/index.html	p-m	tools/build_minisites.py	mirror	card	buy	Kaufen	/de/buy/?c=mirror	yes	/de/fix/mirror/	de,en,my,th,zh	
@@ -176,7 +181,9 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /de/outsource/subtitles/	de	docs/de/outsource/subtitles/index.html	p-m	tools/build_minisites.py	subtitles	card	buy	Kaufen	/de/buy/?c=subtitles	yes	/de/outsource/subtitles/	de,en,my,th,zh	
 /de/outsource/typing/	de	docs/de/outsource/typing/index.html	p-m	tools/build_minisites.py	typing	card	buy	Kaufen	/de/buy/?c=typing	yes	/de/outsource/typing/	de,en,my,th,zh	
 /de/outsource/voice/	de	docs/de/outsource/voice/index.html	p-m	tools/build_minisites.py	voice	card	buy	Kaufen	/de/buy/?c=voice	yes	/de/outsource/voice/	de,en,my,th,zh	
+/de/private-office/	de	docs/de/private-office/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/de/commissions/	yes	/de/private-office/	de,en,my,th,zh	
 /de/questions/	de	docs/de/questions/index.html	-	tools/build_questions.py				Schreiben Sie uns auf LINE	https://line.me/R/ti/p/@964yxgnk	yes	/de/questions/	de,en,my,th,zh	
+/de/representation/	de	docs/de/representation/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/de/private-office/	yes	/de/representation/	de,en,my,th,zh	
 /de/ship/	de	docs/de/ship/index.html	p-cat	tools/build_shop.py category()	ship	category		Kaufen	/de/buy/?c=partner	yes	/de/ship/	de,en,my,th,zh	
 /de/ship/partner/	de	docs/de/ship/partner/index.html	p-m	tools/build_minisites.py	partner	card	buy	Kaufen	/de/buy/?c=partner	yes	/de/ship/partner/	de,en,my,th,zh	
 /de/shop/	de	docs/de/shop/index.html	p-cat	tools/build_shop.py category()	shop	category		Kaufen	/de/buy/?c=online-shop	yes	/de/shop/	de,en,my,th,zh	
@@ -248,6 +255,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /de/weddings/event-plan/	de	docs/de/weddings/event-plan/index.html	p-m	tools/build_minisites.py	event-plan	card	buy	Kaufen	/de/buy/?c=event-plan	yes	/de/weddings/event-plan/	de,en,my,th,zh	
 /de/weddings/tribute/	de	docs/de/weddings/tribute/index.html	p-m	tools/build_minisites.py	tribute	card	buy	Kaufen	/de/buy/?c=tribute	yes	/de/weddings/tribute/	de,en,my,th,zh	
 /de/weddings/wedding/	de	docs/de/weddings/wedding/index.html	p-m	tools/build_minisites.py	wedding	card	buy	Kaufen	/de/buy/?c=wedding	yes	/de/weddings/wedding/	de,en,my,th,zh	
+/de/work/	de	docs/de/work/index.html	p-work	tools/build_arrange.py work_page()				Öffnen (motdang.net)	https://motdang.net/	yes	/de/work/	de,en,my,th,zh	
 /design/	en	docs/design/index.html	p-cat	tools/build_shop.py category()	design	category		Buy	/buy/?c=awards	yes	/design/	de,en,my,th,zh	
 /design/article/	en	docs/design/article/index.html	p-m	tools/build_minisites.py	article	card	buy	Buy	/buy/?c=article	yes	/design/article/	de,en,my,th,zh	
 /design/awards/	en	docs/design/awards/index.html	p-m	tools/build_minisites.py	awards	card	buy	Buy	/buy/?c=awards	yes	/design/awards/	de,en,my,th,zh	
@@ -263,6 +271,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /design/proposal/	en	docs/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	Buy	/buy/?c=proposal	yes	/design/proposal/	de,en,my,th,zh	
 /design/social/	en	docs/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	Buy	/buy/?c=social	yes	/design/social/	de,en,my,th,zh	
 /design/video/	en	docs/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	Buy	/buy/?c=video	yes	/design/video/	de,en,my,th,zh	
+/experiences/	en	docs/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/private-office/	yes	/experiences/	de,en,my,th,zh	
 /fix/	en	docs/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		Book	/php/	yes	/fix/	de,en,my,th,zh	
 /fix/app-test/	en	docs/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	Buy	/buy/?c=app-test	yes	/fix/app-test/	de,en,my,th,zh	
 /fix/mirror/	en	docs/fix/mirror/index.html	p-m	tools/build_minisites.py	mirror	card	buy	Buy	/buy/?c=mirror	yes	/fix/mirror/	de,en,my,th,zh	
@@ -328,7 +337,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /moving/luggage/	en	docs/moving/luggage/index.html	p-m	tools/build_minisites.py	luggage	card	buy	Buy	/buy/?c=luggage	yes	/moving/luggage/	de,en,my,th,zh	
 /moving/move/	en	docs/moving/move/index.html	p-m	tools/build_minisites.py	move	card	buy	Buy	/buy/?c=move	yes	/moving/move/	de,en,my,th,zh	
 /my/	my	docs/my/index.html	p-front	tools/build_shop.py front()				အလုပ်တစ်ခု အပ်ရန်	#jobs	yes	/my/	de,en,my,th,zh	
-/my/ai/	my	docs/my/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		ဝယ်ရန်	/my/buy/?c=ai-assistant	yes	/my/ai/	de,en,my,th,zh	
+/my/ai/	my	docs/my/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		ဝယ်ရန်	/my/buy/?c=wind-tunnel	yes	/my/ai/	de,en,my,th,zh	
 /my/ai/ai-assistant/	my	docs/my/ai/ai-assistant/index.html	p-m	tools/build_minisites.py	ai-assistant	card	buy	ဝယ်ရန်	/my/buy/?c=ai-assistant	yes	/my/ai/ai-assistant/	de,en,my,th,zh	
 /my/ai/ai-automation/	my	docs/my/ai/ai-automation/index.html	p-m	tools/build_minisites.py	ai-automation	card	buy	ဝယ်ရန်	/my/buy/?c=ai-automation	yes	/my/ai/ai-automation/	de,en,my,th,zh	
 /my/ai/ai-batch/	my	docs/my/ai/ai-batch/index.html	p-m	tools/build_minisites.py	ai-batch	card	buy	ဝယ်ရန်	/my/buy/?c=ai-batch	yes	/my/ai/ai-batch/	de,en,my,th,zh	
@@ -363,6 +372,8 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /my/charity/line-memory/	my	docs/my/charity/line-memory/index.html	p-m	tools/build_minisites.py	line-memory	card	buy	ဝယ်ရန်	/my/buy/?c=line-memory	yes	/my/charity/line-memory/	de,en,my,th,zh	
 /my/charity/map-archive/	my	docs/my/charity/map-archive/index.html	p-m	tools/build_minisites.py	map-archive	card	buy	ဝယ်ရန်	/my/buy/?c=map-archive	yes	/my/charity/map-archive/	de,en,my,th,zh	
 /my/charity/photo-proof/	my	docs/my/charity/photo-proof/index.html	p-m	tools/build_minisites.py	photo-proof	card	buy	ဝယ်ရန်	/my/buy/?c=photo-proof	yes	/my/charity/photo-proof/	de,en,my,th,zh	
+/my/commissions/	my	docs/my/commissions/index.html	p-offer	tools/build_arrange.py offer_page()				အသေးစိတ်	/my/private-office/	yes	/my/commissions/	de,en,my,th,zh	
+/my/convenings/	my	docs/my/convenings/index.html	p-offer	tools/build_arrange.py offer_page()				အသေးစိတ်	/my/private-office/	yes	/my/convenings/	de,en,my,th,zh	
 /my/data/	my	docs/my/data/index.html	p-cat	tools/build_shop.py category()	data	category		ဝယ်ရန်	/my/buy/?c=data-crawl	yes	/my/data/	de,en,my,th,zh	
 /my/data/data-crawl/	my	docs/my/data/data-crawl/index.html	p-m	tools/build_minisites.py	data-crawl	card	buy	ဝယ်ရန်	/my/buy/?c=data-crawl	yes	/my/data/data-crawl/	de,en,my,th,zh	
 /my/data/leads/	my	docs/my/data/leads/index.html	p-m	tools/build_minisites.py	leads	card	buy	ဝယ်ရန်	/my/buy/?c=leads	yes	/my/data/leads/	de,en,my,th,zh	
@@ -385,6 +396,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /my/design/proposal/	my	docs/my/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	ဝယ်ရန်	/my/buy/?c=proposal	yes	/my/design/proposal/	de,en,my,th,zh	
 /my/design/social/	my	docs/my/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	ဝယ်ရန်	/my/buy/?c=social	yes	/my/design/social/	de,en,my,th,zh	
 /my/design/video/	my	docs/my/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	ဝယ်ရန်	/my/buy/?c=video	yes	/my/design/video/	de,en,my,th,zh	
+/my/experiences/	my	docs/my/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				အသေးစိတ်	/my/private-office/	yes	/my/experiences/	de,en,my,th,zh	
 /my/fix/	my	docs/my/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		ကြိုတင်မှာရန်	/php/	yes	/my/fix/	de,en,my,th,zh	
 /my/fix/app-test/	my	docs/my/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	ဝယ်ရန်	/my/buy/?c=app-test	yes	/my/fix/app-test/	de,en,my,th,zh	
 /my/fix/mirror/	my	docs/my/fix/mirror/index.html	p-m	tools/build_minisites.py	mirror	card	buy	ဝယ်ရန်	/my/buy/?c=mirror	yes	/my/fix/mirror/	de,en,my,th,zh	
@@ -440,7 +452,9 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /my/outsource/subtitles/	my	docs/my/outsource/subtitles/index.html	p-m	tools/build_minisites.py	subtitles	card	buy	ဝယ်ရန်	/my/buy/?c=subtitles	yes	/my/outsource/subtitles/	de,en,my,th,zh	
 /my/outsource/typing/	my	docs/my/outsource/typing/index.html	p-m	tools/build_minisites.py	typing	card	buy	ဝယ်ရန်	/my/buy/?c=typing	yes	/my/outsource/typing/	de,en,my,th,zh	
 /my/outsource/voice/	my	docs/my/outsource/voice/index.html	p-m	tools/build_minisites.py	voice	card	buy	ဝယ်ရန်	/my/buy/?c=voice	yes	/my/outsource/voice/	de,en,my,th,zh	
+/my/private-office/	my	docs/my/private-office/index.html	p-offer	tools/build_arrange.py offer_page()				အသေးစိတ်	/my/commissions/	yes	/my/private-office/	de,en,my,th,zh	
 /my/questions/	my	docs/my/questions/index.html	-	tools/build_questions.py				LINE ဖြင့် ဆက်သွယ်ရန်	https://line.me/R/ti/p/@964yxgnk	yes	/my/questions/	de,en,my,th,zh	
+/my/representation/	my	docs/my/representation/index.html	p-offer	tools/build_arrange.py offer_page()				အသေးစိတ်	/my/private-office/	yes	/my/representation/	de,en,my,th,zh	
 /my/ship/	my	docs/my/ship/index.html	p-cat	tools/build_shop.py category()	ship	category		ဝယ်ရန်	/my/buy/?c=partner	yes	/my/ship/	de,en,my,th,zh	
 /my/ship/partner/	my	docs/my/ship/partner/index.html	p-m	tools/build_minisites.py	partner	card	buy	ဝယ်ရန်	/my/buy/?c=partner	yes	/my/ship/partner/	de,en,my,th,zh	
 /my/shop/	my	docs/my/shop/index.html	p-cat	tools/build_shop.py category()	shop	category		ဝယ်ရန်	/my/buy/?c=online-shop	yes	/my/shop/	de,en,my,th,zh	
@@ -512,6 +526,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /my/weddings/event-plan/	my	docs/my/weddings/event-plan/index.html	p-m	tools/build_minisites.py	event-plan	card	buy	ဝယ်ရန်	/my/buy/?c=event-plan	yes	/my/weddings/event-plan/	de,en,my,th,zh	
 /my/weddings/tribute/	my	docs/my/weddings/tribute/index.html	p-m	tools/build_minisites.py	tribute	card	buy	ဝယ်ရန်	/my/buy/?c=tribute	yes	/my/weddings/tribute/	de,en,my,th,zh	
 /my/weddings/wedding/	my	docs/my/weddings/wedding/index.html	p-m	tools/build_minisites.py	wedding	card	buy	ဝယ်ရန်	/my/buy/?c=wedding	yes	/my/weddings/wedding/	de,en,my,th,zh	
+/my/work/	my	docs/my/work/index.html	p-work	tools/build_arrange.py work_page()				ဖွင့်ရန် (motdang.net)	https://motdang.net/	yes	/my/work/	de,en,my,th,zh	
 /outsource/	en	docs/outsource/index.html	p-cat	tools/build_shop.py category()	outsource	category		Buy	/buy/?c=voice	yes	/outsource/	de,en,my,th,zh	
 /outsource/assistant/	en	docs/outsource/assistant/index.html	p-m	tools/build_minisites.py	assistant	card	buy	Buy	/buy/?c=assistant	yes	/outsource/assistant/	de,en,my,th,zh	
 /outsource/calls-out/	en	docs/outsource/calls-out/index.html	p-m	tools/build_minisites.py	calls-out	card	buy	Buy	/buy/?c=calls-out	yes	/outsource/calls-out/	de,en,my,th,zh	
@@ -522,8 +537,10 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /own/	en	docs/own/index.html	-	tools/pages.py				Buy · ซื้อ	/buy/?c=ai-own	yes	/own/		
 /php/	en	docs/php/index.html	-	tools/pages.py				Book · จอง	#book	yes	/php/		
 /portfolio/	en	docs/portfolio/index.html	-	tools/build_work.py (data/work.json)				Hongdam Studio	/studio/	yes	/portfolio/		
+/private-office/	en	docs/private-office/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/commissions/	yes	/private-office/	de,en,my,th,zh	
 /questions/	en	docs/questions/index.html	-	tools/build_questions.py				Message us on LINE	https://line.me/R/ti/p/@964yxgnk	yes	/questions/	de,en,my,th,zh	
 /redteam/	en	docs/redteam/index.html	-	tools/pages.py				Buy · ซื้อ	/buy/?c=redteam	yes	/redteam/		
+/representation/	en	docs/representation/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/private-office/	yes	/representation/	de,en,my,th,zh	
 /retreat/	en	docs/retreat/index.html	-	tools/build_retreat.py						yes	/retreat/	en,th	
 /ship/	en	docs/ship/index.html	p-cat	tools/build_shop.py category()	ship	category		Buy	/buy/?c=partner	yes	/ship/	de,en,my,th,zh	
 /ship/partner/	en	docs/ship/partner/index.html	p-m	tools/build_minisites.py	partner	card	buy	Buy	/buy/?c=partner	yes	/ship/partner/	de,en,my,th,zh	
@@ -577,8 +594,11 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /studio/notes/magento-polyshell-on-cisa-kev/	en	docs/studio/notes/magento-polyshell-on-cisa-kev/index.html	studio	tools/build_studio.py						yes	/studio/notes/magento-polyshell-on-cisa-kev/		
 /studio/notes/n8n-3-npm-ends-timeouts-no-way-back/	en	docs/studio/notes/n8n-3-npm-ends-timeouts-no-way-back/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-3-npm-ends-timeouts-no-way-back/		
 /studio/notes/n8n-global-credential-runs-stop-blanking/	en	docs/studio/notes/n8n-global-credential-runs-stop-blanking/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-global-credential-runs-stop-blanking/		
+/studio/notes/n8n-latest-pulls-3-5-5-one-way-pin-n8n-2/	en	docs/studio/notes/n8n-latest-pulls-3-5-5-one-way-pin-n8n-2/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-latest-pulls-3-5-5-one-way-pin-n8n-2/		
 /studio/notes/n8n-trigger-retries-25-in-72-hours-crash-shutoff-off/	en	docs/studio/notes/n8n-trigger-retries-25-in-72-hours-crash-shutoff-off/index.html	studio	tools/build_studio.py						yes	/studio/notes/n8n-trigger-retries-25-in-72-hours-crash-shutoff-off/		
 /studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/	en	docs/studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/index.html	studio	tools/build_studio.py						yes	/studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/		
+/studio/notes/next-js-15-december-patch-16-5-only-3-percent-on-it/	en	docs/studio/notes/next-js-15-december-patch-16-5-only-3-percent-on-it/index.html	studio	tools/build_studio.py						yes	/studio/notes/next-js-15-december-patch-16-5-only-3-percent-on-it/		
+/studio/notes/node-tar-23-advisories-fixed-in-8-only-npm-still-on-7/	en	docs/studio/notes/node-tar-23-advisories-fixed-in-8-only-npm-still-on-7/index.html	studio	tools/build_studio.py						yes	/studio/notes/node-tar-23-advisories-fixed-in-8-only-npm-still-on-7/		
 /studio/notes/npm-install-scripts-before-vercel/	en	docs/studio/notes/npm-install-scripts-before-vercel/index.html	studio	tools/build_studio.py						yes	/studio/notes/npm-install-scripts-before-vercel/		
 /studio/notes/openssh-10-6p2-alpine-musl-password-bypass-fixed/	en	docs/studio/notes/openssh-10-6p2-alpine-musl-password-bypass-fixed/index.html	studio	tools/build_studio.py						yes	/studio/notes/openssh-10-6p2-alpine-musl-password-bypass-fixed/		
 /studio/notes/order-tickets-symbol-codes-186-of-660-wrong-json-46/	en	docs/studio/notes/order-tickets-symbol-codes-186-of-660-wrong-json-46/index.html	studio	tools/build_studio.py						yes	/studio/notes/order-tickets-symbol-codes-186-of-660-wrong-json-46/		
@@ -604,7 +624,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/	en	docs/studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/index.html	studio	tools/build_studio.py						yes	/studio/notes/ws-ping-flood-1-3-gb-in-8-seconds-ethers-socket-io-pinned/		
 /tasks/graph/	en	docs/tasks/graph/index.html	-	tools/build_tasks.py				Post a task · ลงงาน	/tasks#post	yes	/tasks/graph/		
 /th/	th	docs/th/index.html	p-front	tools/build_shop.py front()				ให้เราจัดการให้	#jobs	yes	/th/	de,en,my,th,zh	
-/th/ai/	th	docs/th/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		ซื้อ	/th/buy/?c=ai-assistant	yes	/th/ai/	de,en,my,th,zh	
+/th/ai/	th	docs/th/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		ซื้อ	/th/buy/?c=wind-tunnel	yes	/th/ai/	de,en,my,th,zh	
 /th/ai/ai-assistant/	th	docs/th/ai/ai-assistant/index.html	p-m	tools/build_minisites.py	ai-assistant	card	buy	ซื้อ	/th/buy/?c=ai-assistant	yes	/th/ai/ai-assistant/	de,en,my,th,zh	
 /th/ai/ai-automation/	th	docs/th/ai/ai-automation/index.html	p-m	tools/build_minisites.py	ai-automation	card	buy	ซื้อ	/th/buy/?c=ai-automation	yes	/th/ai/ai-automation/	de,en,my,th,zh	
 /th/ai/ai-batch/	th	docs/th/ai/ai-batch/index.html	p-m	tools/build_minisites.py	ai-batch	card	buy	ซื้อ	/th/buy/?c=ai-batch	yes	/th/ai/ai-batch/	de,en,my,th,zh	
@@ -640,6 +660,8 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /th/charity/line-memory/	th	docs/th/charity/line-memory/index.html	p-m	tools/build_minisites.py	line-memory	card	buy	ซื้อ	/th/buy/?c=line-memory	yes	/th/charity/line-memory/	de,en,my,th,zh	
 /th/charity/map-archive/	th	docs/th/charity/map-archive/index.html	p-m	tools/build_minisites.py	map-archive	card	buy	ซื้อ	/th/buy/?c=map-archive	yes	/th/charity/map-archive/	de,en,my,th,zh	
 /th/charity/photo-proof/	th	docs/th/charity/photo-proof/index.html	p-m	tools/build_minisites.py	photo-proof	card	buy	ซื้อ	/th/buy/?c=photo-proof	yes	/th/charity/photo-proof/	de,en,my,th,zh	
+/th/commissions/	th	docs/th/commissions/index.html	p-offer	tools/build_arrange.py offer_page()				ดูรายละเอียด	/th/private-office/	yes	/th/commissions/	de,en,my,th,zh	
+/th/convenings/	th	docs/th/convenings/index.html	p-offer	tools/build_arrange.py offer_page()				ดูรายละเอียด	/th/private-office/	yes	/th/convenings/	de,en,my,th,zh	
 /th/data/	th	docs/th/data/index.html	p-cat	tools/build_shop.py category()	data	category		ซื้อ	/th/buy/?c=data-crawl	yes	/th/data/	de,en,my,th,zh	
 /th/data/data-crawl/	th	docs/th/data/data-crawl/index.html	p-m	tools/build_minisites.py	data-crawl	card	buy	ซื้อ	/th/buy/?c=data-crawl	yes	/th/data/data-crawl/	de,en,my,th,zh	
 /th/data/leads/	th	docs/th/data/leads/index.html	p-m	tools/build_minisites.py	leads	card	buy	ซื้อ	/th/buy/?c=leads	yes	/th/data/leads/	de,en,my,th,zh	
@@ -662,6 +684,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /th/design/proposal/	th	docs/th/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	ซื้อ	/th/buy/?c=proposal	yes	/th/design/proposal/	de,en,my,th,zh	
 /th/design/social/	th	docs/th/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	ซื้อ	/th/buy/?c=social	yes	/th/design/social/	de,en,my,th,zh	
 /th/design/video/	th	docs/th/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	ซื้อ	/th/buy/?c=video	yes	/th/design/video/	de,en,my,th,zh	
+/th/experiences/	th	docs/th/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				ดูรายละเอียด	/th/private-office/	yes	/th/experiences/	de,en,my,th,zh	
 /th/fix/	th	docs/th/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		จอง	/php/	yes	/th/fix/	de,en,my,th,zh	
 /th/fix/app-test/	th	docs/th/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	ซื้อ	/th/buy/?c=app-test	yes	/th/fix/app-test/	de,en,my,th,zh	
 /th/fix/mirror/	th	docs/th/fix/mirror/index.html	p-m	tools/build_minisites.py	mirror	card	buy	ซื้อ	/th/buy/?c=mirror	yes	/th/fix/mirror/	de,en,my,th,zh	
@@ -717,7 +740,9 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /th/outsource/subtitles/	th	docs/th/outsource/subtitles/index.html	p-m	tools/build_minisites.py	subtitles	card	buy	ซื้อ	/th/buy/?c=subtitles	yes	/th/outsource/subtitles/	de,en,my,th,zh	
 /th/outsource/typing/	th	docs/th/outsource/typing/index.html	p-m	tools/build_minisites.py	typing	card	buy	ซื้อ	/th/buy/?c=typing	yes	/th/outsource/typing/	de,en,my,th,zh	
 /th/outsource/voice/	th	docs/th/outsource/voice/index.html	p-m	tools/build_minisites.py	voice	card	buy	ซื้อ	/th/buy/?c=voice	yes	/th/outsource/voice/	de,en,my,th,zh	
+/th/private-office/	th	docs/th/private-office/index.html	p-offer	tools/build_arrange.py offer_page()				ดูรายละเอียด	/th/commissions/	yes	/th/private-office/	de,en,my,th,zh	
 /th/questions/	th	docs/th/questions/index.html	-	tools/build_questions.py				ทักไลน์	https://line.me/R/ti/p/@964yxgnk	yes	/th/questions/	de,en,my,th,zh	
+/th/representation/	th	docs/th/representation/index.html	p-offer	tools/build_arrange.py offer_page()				ดูรายละเอียด	/th/private-office/	yes	/th/representation/	de,en,my,th,zh	
 /th/retreat/	th	docs/th/retreat/index.html	-	tools/build_retreat.py						yes	/th/retreat/	en,th	
 /th/ship/	th	docs/th/ship/index.html	p-cat	tools/build_shop.py category()	ship	category		ซื้อ	/th/buy/?c=partner	yes	/th/ship/	de,en,my,th,zh	
 /th/ship/partner/	th	docs/th/ship/partner/index.html	p-m	tools/build_minisites.py	partner	card	buy	ซื้อ	/th/buy/?c=partner	yes	/th/ship/partner/	de,en,my,th,zh	
@@ -792,6 +817,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /th/weddings/event-plan/	th	docs/th/weddings/event-plan/index.html	p-m	tools/build_minisites.py	event-plan	card	buy	ซื้อ	/th/buy/?c=event-plan	yes	/th/weddings/event-plan/	de,en,my,th,zh	
 /th/weddings/tribute/	th	docs/th/weddings/tribute/index.html	p-m	tools/build_minisites.py	tribute	card	buy	ซื้อ	/th/buy/?c=tribute	yes	/th/weddings/tribute/	de,en,my,th,zh	
 /th/weddings/wedding/	th	docs/th/weddings/wedding/index.html	p-m	tools/build_minisites.py	wedding	card	buy	ซื้อ	/th/buy/?c=wedding	yes	/th/weddings/wedding/	de,en,my,th,zh	
+/th/work/	th	docs/th/work/index.html	p-work	tools/build_arrange.py work_page()				เปิด (motdang.net)	https://motdang.net/	yes	/th/work/	de,en,my,th,zh	
 /tours/	en	docs/tours/index.html	p-cat	tools/build_shop.py category()	tours	category		Buy	/buy/?c=lantern	yes	/tours/	de,en,my,th,zh	
 /tours/balloon/	en	docs/tours/balloon/index.html	p-m	tools/build_minisites.py	balloon	card	buy	Buy	/buy/?c=balloon	yes	/tours/balloon/	de,en,my,th,zh	
 /tours/car-guide/	en	docs/tours/car-guide/index.html	p-m	tools/build_minisites.py	car-guide	card	buy	Buy	/buy/?c=car-guide	yes	/tours/car-guide/	de,en,my,th,zh	
@@ -840,8 +866,9 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /weddings/event-plan/	en	docs/weddings/event-plan/index.html	p-m	tools/build_minisites.py	event-plan	card	buy	Buy	/buy/?c=event-plan	yes	/weddings/event-plan/	de,en,my,th,zh	
 /weddings/tribute/	en	docs/weddings/tribute/index.html	p-m	tools/build_minisites.py	tribute	card	buy	Buy	/buy/?c=tribute	yes	/weddings/tribute/	de,en,my,th,zh	
 /weddings/wedding/	en	docs/weddings/wedding/index.html	p-m	tools/build_minisites.py	wedding	card	buy	Buy	/buy/?c=wedding	yes	/weddings/wedding/	de,en,my,th,zh	
+/work/	en	docs/work/index.html	p-work	tools/build_arrange.py work_page()				Open (motdang.net)	https://motdang.net/	yes	/work/	de,en,my,th,zh	
 /zh/	zh	docs/zh/index.html	p-front	tools/build_shop.py front()				请我们办事	#jobs	yes	/zh/	de,en,my,th,zh	
-/zh/ai/	zh	docs/zh/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		购买	/zh/buy/?c=ai-assistant	yes	/zh/ai/	de,en,my,th,zh	
+/zh/ai/	zh	docs/zh/ai/index.html	p-cat	tools/build_shop.py category()	ai	category		购买	/zh/buy/?c=wind-tunnel	yes	/zh/ai/	de,en,my,th,zh	
 /zh/ai/ai-assistant/	zh	docs/zh/ai/ai-assistant/index.html	p-m	tools/build_minisites.py	ai-assistant	card	buy	购买	/zh/buy/?c=ai-assistant	yes	/zh/ai/ai-assistant/	de,en,my,th,zh	
 /zh/ai/ai-automation/	zh	docs/zh/ai/ai-automation/index.html	p-m	tools/build_minisites.py	ai-automation	card	buy	购买	/zh/buy/?c=ai-automation	yes	/zh/ai/ai-automation/	de,en,my,th,zh	
 /zh/ai/ai-batch/	zh	docs/zh/ai/ai-batch/index.html	p-m	tools/build_minisites.py	ai-batch	card	buy	购买	/zh/buy/?c=ai-batch	yes	/zh/ai/ai-batch/	de,en,my,th,zh	
@@ -876,6 +903,8 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /zh/charity/line-memory/	zh	docs/zh/charity/line-memory/index.html	p-m	tools/build_minisites.py	line-memory	card	buy	购买	/zh/buy/?c=line-memory	yes	/zh/charity/line-memory/	de,en,my,th,zh	
 /zh/charity/map-archive/	zh	docs/zh/charity/map-archive/index.html	p-m	tools/build_minisites.py	map-archive	card	buy	购买	/zh/buy/?c=map-archive	yes	/zh/charity/map-archive/	de,en,my,th,zh	
 /zh/charity/photo-proof/	zh	docs/zh/charity/photo-proof/index.html	p-m	tools/build_minisites.py	photo-proof	card	buy	购买	/zh/buy/?c=photo-proof	yes	/zh/charity/photo-proof/	de,en,my,th,zh	
+/zh/commissions/	zh	docs/zh/commissions/index.html	p-offer	tools/build_arrange.py offer_page()				详情	/zh/private-office/	yes	/zh/commissions/	de,en,my,th,zh	
+/zh/convenings/	zh	docs/zh/convenings/index.html	p-offer	tools/build_arrange.py offer_page()				详情	/zh/private-office/	yes	/zh/convenings/	de,en,my,th,zh	
 /zh/data/	zh	docs/zh/data/index.html	p-cat	tools/build_shop.py category()	data	category		购买	/zh/buy/?c=data-crawl	yes	/zh/data/	de,en,my,th,zh	
 /zh/data/data-crawl/	zh	docs/zh/data/data-crawl/index.html	p-m	tools/build_minisites.py	data-crawl	card	buy	购买	/zh/buy/?c=data-crawl	yes	/zh/data/data-crawl/	de,en,my,th,zh	
 /zh/data/leads/	zh	docs/zh/data/leads/index.html	p-m	tools/build_minisites.py	leads	card	buy	购买	/zh/buy/?c=leads	yes	/zh/data/leads/	de,en,my,th,zh	
@@ -898,6 +927,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /zh/design/proposal/	zh	docs/zh/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	购买	/zh/buy/?c=proposal	yes	/zh/design/proposal/	de,en,my,th,zh	
 /zh/design/social/	zh	docs/zh/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	购买	/zh/buy/?c=social	yes	/zh/design/social/	de,en,my,th,zh	
 /zh/design/video/	zh	docs/zh/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	购买	/zh/buy/?c=video	yes	/zh/design/video/	de,en,my,th,zh	
+/zh/experiences/	zh	docs/zh/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				详情	/zh/private-office/	yes	/zh/experiences/	de,en,my,th,zh	
 /zh/fix/	zh	docs/zh/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		预订	/php/	yes	/zh/fix/	de,en,my,th,zh	
 /zh/fix/app-test/	zh	docs/zh/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	购买	/zh/buy/?c=app-test	yes	/zh/fix/app-test/	de,en,my,th,zh	
 /zh/fix/mirror/	zh	docs/zh/fix/mirror/index.html	p-m	tools/build_minisites.py	mirror	card	buy	购买	/zh/buy/?c=mirror	yes	/zh/fix/mirror/	de,en,my,th,zh	
@@ -953,7 +983,9 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /zh/outsource/subtitles/	zh	docs/zh/outsource/subtitles/index.html	p-m	tools/build_minisites.py	subtitles	card	buy	购买	/zh/buy/?c=subtitles	yes	/zh/outsource/subtitles/	de,en,my,th,zh	
 /zh/outsource/typing/	zh	docs/zh/outsource/typing/index.html	p-m	tools/build_minisites.py	typing	card	buy	购买	/zh/buy/?c=typing	yes	/zh/outsource/typing/	de,en,my,th,zh	
 /zh/outsource/voice/	zh	docs/zh/outsource/voice/index.html	p-m	tools/build_minisites.py	voice	card	buy	购买	/zh/buy/?c=voice	yes	/zh/outsource/voice/	de,en,my,th,zh	
+/zh/private-office/	zh	docs/zh/private-office/index.html	p-offer	tools/build_arrange.py offer_page()				详情	/zh/commissions/	yes	/zh/private-office/	de,en,my,th,zh	
 /zh/questions/	zh	docs/zh/questions/index.html	-	tools/build_questions.py				LINE 联系我们	https://line.me/R/ti/p/@964yxgnk	yes	/zh/questions/	de,en,my,th,zh	
+/zh/representation/	zh	docs/zh/representation/index.html	p-offer	tools/build_arrange.py offer_page()				详情	/zh/private-office/	yes	/zh/representation/	de,en,my,th,zh	
 /zh/ship/	zh	docs/zh/ship/index.html	p-cat	tools/build_shop.py category()	ship	category		购买	/zh/buy/?c=partner	yes	/zh/ship/	de,en,my,th,zh	
 /zh/ship/partner/	zh	docs/zh/ship/partner/index.html	p-m	tools/build_minisites.py	partner	card	buy	购买	/zh/buy/?c=partner	yes	/zh/ship/partner/	de,en,my,th,zh	
 /zh/shop/	zh	docs/zh/shop/index.html	p-cat	tools/build_shop.py category()	shop	category		购买	/zh/buy/?c=online-shop	yes	/zh/shop/	de,en,my,th,zh	
@@ -1025,3 +1057,4 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /zh/weddings/event-plan/	zh	docs/zh/weddings/event-plan/index.html	p-m	tools/build_minisites.py	event-plan	card	buy	购买	/zh/buy/?c=event-plan	yes	/zh/weddings/event-plan/	de,en,my,th,zh	
 /zh/weddings/tribute/	zh	docs/zh/weddings/tribute/index.html	p-m	tools/build_minisites.py	tribute	card	buy	购买	/zh/buy/?c=tribute	yes	/zh/weddings/tribute/	de,en,my,th,zh	
 /zh/weddings/wedding/	zh	docs/zh/weddings/wedding/index.html	p-m	tools/build_minisites.py	wedding	card	buy	购买	/zh/buy/?c=wedding	yes	/zh/weddings/wedding/	de,en,my,th,zh	
+/zh/work/	zh	docs/zh/work/index.html	p-work	tools/build_arrange.py work_page()				打开 (motdang.net)	https://motdang.net/	yes	/zh/work/	de,en,my,th,zh	

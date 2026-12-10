@@ -534,6 +534,7 @@ def front(lang):
         out += '<ol class="steps3">%s</ol>\n' % "".join("<li>%s</li>" % E(s) for s in ui["how"])
     pop = sorted((c for c in SHOP["cards"] if c.get("pop")), key=lambda c: c["pop"])
     if ARR:
+        out += ARR.house_band(lang)
         out += ARR.jobs_band(lang)
         out += ARR.who_band(lang)
         out += work_band(lang)
