@@ -53,10 +53,17 @@ JS = '<script type="module" src="/assets/arrange.js?v=%s"></script>\n' % _v("arr
 TOKEN = re.compile(r"\{p:([\w-]+)\}")
 
 
+def price_of(item):
+    """(number, currency): an item priced in dollars alone shows dollars."""
+    it = B.ITEMS[item]
+    cur = "USD" if "usd" in it and "baht" not in it else "THB"
+    return B.walk_num(item, "price", cur, it.get("usd" if cur == "USD" else "baht")), cur
+
+
 def price_span(item):
     it = B.ITEMS[item]
-    n = B.walk_num(item, "price", "THB", it.get("baht"))
-    return B.live_span(item, "price", "THB", n) if "floor" in it else B.money_h(n)
+    n, cur = price_of(item)
+    return B.live_span(item, "price", cur, n) if "floor" in it else B.money_h(n, cur)
 
 
 def words(d, lang):
@@ -69,7 +76,7 @@ def words(d, lang):
 
 def plain(d, lang):
     """The same line as text, for a link preview or a page description."""
-    return TOKEN.sub(lambda m: B.money(B.walk_num(m.group(1), "price", "THB", B.ITEMS[m.group(1)].get("baht"))), tr(d, lang))
+    return TOKEN.sub(lambda m: B.money(*price_of(m.group(1))), tr(d, lang))
 
 
 def path(lang, job=None):
@@ -187,7 +194,7 @@ def first_band(lang):
 
 def soft_card(s, lang, full=False):
     to = path(lang) + "#" + s["id"]
-    rows = [("sFor", E(tr(s["for"], lang))), ("sPrice", E(tr(s["price"], lang))), ("sAccess", E(tr(s["access"], lang)))]
+    rows = [("sFor", E(tr(s["for"], lang))), ("sPrice", words(s["price"], lang)), ("sAccess", E(tr(s["access"], lang)))]
     if full:
         rows += [("sFirst", E(tr(s["first"], lang))), ("sHelp", E(tr(s["help"], lang))), ("sSetup", E(tr(s["setup"], lang)))]
     head = '<h3><a href="%s">%s</a></h3>' % (to, E(tr(s["n"], lang))) if not full else '<h2 class="soft-h">%s</h2>' % E(tr(s["n"], lang))
@@ -461,7 +468,7 @@ def sitemap_and_llms():
         lines.append("- [%s](%s%s): %s %s" % (tr(j["n"], "en"), SITE, B.url("en", "arrange/%s/" % j["id"]), tr(j["l"], "en"), plain(j["fee"], "en")))
     lines += ["", "## Software", ""]
     for s in SOFT:
-        lines.append("- [%s](%s/software/#%s): %s %s" % (tr(s["n"], "en"), SITE, s["id"], tr(s["l"], "en"), tr(s["price"], "en")))
+        lines.append("- [%s](%s/software/#%s): %s %s" % (tr(s["n"], "en"), SITE, s["id"], tr(s["l"], "en"), plain(s["price"], "en")))
     block = "<!-- ARRANGE:START -->\n" + "\n".join(lines) + "\n<!-- ARRANGE:END -->"
     if "<!-- ARRANGE:START -->" in txt:
         a, b = txt.index("<!-- ARRANGE:START -->"), txt.index("<!-- ARRANGE:END -->") + len("<!-- ARRANGE:END -->")
