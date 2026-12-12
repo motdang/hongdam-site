@@ -13,6 +13,10 @@
  *   RESEND_API_KEY   full-access Resend key
  *   CONTACT_TO       destination mailbox
  * CONTACT_FROM is optional and defaults to a verified send.motdang.net sender.
+ *
+ * motdang.net/labs/ sends here too (NaN, 2026-12-12: "integrate with our existing sales operations"): a buyer, a
+ * licence, a commission or a reseller asked for on an invention's page becomes the same ticket and the same mail.
+ * `via` is the word of the link that brought them (?via=word).
  */
 
 import { record, whoHash } from '../_services.js'
@@ -21,6 +25,10 @@ import { toWheel, askDraft } from '../_wheel.js'
 
 const LIMITS = { name: 120, email: 200, line: 80, phone: 40, service: 200, page: 200, message: 4000 };
 const REPLY = { line: "LINE", email: "email", phone: "phone" };
+
+// motdang.net's Labs pages post here from their own address.
+const LABS = "https://motdang.net";
+const cors = { "access-control-allow-origin": LABS, "access-control-allow-headers": "content-type", "access-control-allow-methods": "POST", "access-control-max-age": "86400", vary: "origin" };
 
 const reply = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -42,7 +50,16 @@ const cleanBody = (v, max) =>
 // Deliberately permissive: one @, a dot in the domain, no spaces.
 const looksLikeEmail = (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v);
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const r = await post(context);
+  if (context.request.headers.get("origin") === LABS) for (const k in cors) r.headers.set(k, cors[k]);
+  return r;
+}
+
+export const onRequestOptions = ({ request }) =>
+  new Response(null, { status: 204, headers: request.headers.get("origin") === LABS ? cors : {} });
+
+async function post({ request, env }) {
   let form;
   try {
     const ct = request.headers.get("content-type") || "";
@@ -67,6 +84,8 @@ export async function onRequestPost({ request, env }) {
   const svc = clean(form.svc, 40);
   const page = clean(form.page, LIMITS.page).replace(/[^\w\/.#-]/g, "");
   const message = cleanBody(form.message, LIMITS.message);
+  const site = request.headers.get("origin") === LABS ? LABS : new URL(request.url).origin;
+  const via = clean(form.via, 60).replace(/[^\w.-]/g, "");
 
   if (email && !looksLikeEmail(email))
     return reply(400, { ok: false, error: "That email address does not look right." });
@@ -86,9 +105,10 @@ export async function onRequestPost({ request, env }) {
   const ref = "Q-" + crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(6, "0").slice(-6);
   const lang = ["en", "th", "my", "zh", "de"].includes(form.lang) ? form.lang : (page.match(/^\/(th|my|zh|de)\//) || [])[1] || "en";
   const contact = replyBy === "phone" && phone ? phone : replyBy === "email" && email ? email : line ? "LINE " + line : email || phone;
-  const ask = askDraft({ ref, service, message, contact, lang, page: page ? new URL(request.url).origin + page : "" });
+  const ask = askDraft({ ref, service, message, contact, lang, page: page ? site + page : "" });
   const ways = [email && `✉️ ${email}`, line && `💬 LINE ${line}`, phone && `📞 ${phone}`].filter(Boolean);
   if (ways.length > 1 || name || replyBy) ask.notes = `👤 ${ways.join(" · ")}${name ? ` · ${name}` : ""}${replyBy ? `\n↩️ Reply by ${REPLY[replyBy]}` : ""}`;
+  if (via) ask.notes += `\n🔗 Came by: ${via}`;
   const took = await toWheel(env, ask);
 
   const res = env.RESEND_API_KEY && env.CONTACT_TO && await fetch("https://api.resend.com/emails", {
@@ -108,7 +128,8 @@ export async function onRequestPost({ request, env }) {
         ...(phone ? [`Phone: ${phone}`] : []),
         ...(replyBy ? [`Reply by: ${REPLY[replyBy]}`] : []),
         ...(service ? [`Service: ${service}${job ? ` (${job})` : ""}`] : []),
-        `Page: ${new URL(request.url).origin}${page || "/"}`,
+        `Page: ${site}${page || "/"}`,
+        ...(via ? [`Came by: ${via}`] : []),
         "",
         message,
       ].join("\n"),
