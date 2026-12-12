@@ -141,6 +141,7 @@ async function order(ctx, b, now) {
   const { request, env } = ctx
   const card = clean(b.card, 40), opt = clean(b.opt, 40)
   const contact = clean(b.contact, 120), note = clean(b.note, 600), lang = LANGS.includes(b.lang) ? b.lang : 'en'
+  const via = clean(b.via, 60).replace(/[^\w.-]/g, '')   // utm_source of the link that brought the buyer (motdang.net/labs/ sends labs.<word>)
   if (!CARDS[card] || CARDS[card].act !== 'buy') return json({ ok: false, why: 'card' }, 400)
   if (contact.length < 3) return json({ ok: false, why: 'contact' }, 400)
   const db = env.TASKS
@@ -171,7 +172,7 @@ async function order(ctx, b, now) {
   if (!spam) ctx.waitUntil(Promise.all([
     record(db, q.opt, await whoHash(contact), 'buy', now),
     q.addon && record(db, CARDS[card].add.id, await whoHash(contact), 'buy', now),
-    notify(env, card, `Order ${ref} · ${CARDS[card].en}`, ['New order, not paid yet', ...lineOf(o)], `Order ${ref} — ${CARDS[card].en} — ${money(p.due, p.cur)} due`, contact, wheelOf(o)),
+    notify(env, card, `Order ${ref} · ${CARDS[card].en}`, ['New order, not paid yet', ...lineOf(o), ...(via ? [`Came by: ${via}`] : [])], `Order ${ref} — ${CARDS[card].en} — ${money(p.due, p.cur)} due`, contact, via ? { ...wheelOf(o), notes: `${wheelOf(o).notes}\n🔗 Came by: ${via}` } : wheelOf(o)),
   ]))
   // a slip is checked against the baht kept in pay: no PromptPay for a US$ price until 0011 is applied
   const thb = q.cur === 'THB' ? q.due : cols ? p.thb : 0
