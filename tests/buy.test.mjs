@@ -1,5 +1,5 @@
 import assert from 'node:assert'
-import { quote, payLinks, HALF_FROM } from '../functions/_shop.js'
+import { quote, payLinks, walkedPrices, HALF_FROM } from '../functions/_shop.js'
 import { CARDS } from '../functions/_shop_data.js'
 import { onRequest } from '../functions/api/buy/[[path]].js'
 
@@ -47,12 +47,14 @@ const db = { batch: async (list) => list.map((st) => { const k = st.a.join('|'),
   prepare: (sql) => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO svc_buy')) rows.push(a); return { meta: { changes: 1 } } },
   first: async () => (rows[0] ? { ref: rows[0][0], card: rows[0][1], opt: rows[0][2], qty: rows[0][3], addon: 0, total: rows[0][5], due: rows[0][6], cur: rows[0][7], contact: rows[0][8], state: 'booked' } : null),
   all: async () => ({ results: [] }) }), all: async () => ({ results: [] }) }) }
+const CALL = quote('call', 'call', 1, false, await walkedPrices(db, Date.now())).total   // the walk moves it on the 1st
+assert.ok(CALL > 0)
 const told = []
 const env = { TASKS: db }
 const ctx = (method, path, body) => ({ env, params: { path }, waitUntil: (p) => told.push(p),
   request: new Request('https://hongdam.net/api/buy' + (path ? '/' + path.join('/') : ''), { method, headers: { 'content-type': 'application/json', origin: 'https://hongdam.net' }, body: body && JSON.stringify(body) }) })
 let r = await (await onRequest(ctx('POST', undefined, { card: 'call', opt: 'call', qty: 2, contact: 'line:abc', lang: 'th' }))).json()
-assert.equal(r.ok, true); assert.match(r.ref, /^HD-[0-9A-Z]{6}$/); assert.equal(r.total, 600); assert.equal(r.pay.promptpay, '0988239210')
+assert.equal(r.ok, true); assert.match(r.ref, /^HD-[0-9A-Z]{6}$/); assert.equal(r.total, 2 * CALL); assert.equal(r.pay.promptpay, '0988239210')
 assert.equal(rows.length, 1)
 r = await (await onRequest(ctx('POST', undefined, { card: 'call', contact: 'x' }))).json()
 assert.equal(r.why, 'contact')
@@ -94,6 +96,17 @@ assert.equal(pr.ok, true)
 assert.equal(calls.filter(([u]) => u.includes('discord')).length, 0)
 const sent = calls.filter(([u]) => u.includes('resend'))
 assert.equal(sent.length, 1); assert.deepEqual(JSON.parse(sent[0][1]).to, ['nan@motdang.net'])
+// no mail key on the project, or Resend refuses it: #help-desk hears the order's number, never the buyer
+for (const [key, status] of [[undefined, 200], ['x', 403]]) {
+  calls.length = 0
+  globalThis.fetch = async (u, o) => { calls.push([String(u), o && o.body]); return new Response('{}', { status: String(u).includes('resend') ? status : 200 }) }
+  const quiet = await (await onRequest({ env: { ...penv, RESEND_API_KEY: key }, params: {}, waitUntil: (p) => pend.push(p),
+    request: new Request('https://hongdam.net/api/buy', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://hongdam.net' }, body: JSON.stringify({ card: 'thai-plan', opt: 'thai-plan', contact: 'a@b.co', note: 'my secret' }) }) })).json()
+  await Promise.all(pend)
+  const heard = calls.filter(([u]) => u.includes('discord')).map(([, b]) => b)
+  assert.equal(heard.length, 1); assert.ok(heard[0].includes(quiet.ref)); assert.ok(!/a@b\.co|my secret/.test(heard[0]))
+}
+globalThis.fetch = async (u, o) => { calls.push([String(u), o && o.body]); return new Response('{}') }
 // another card still posts in #help-desk and mails the desk
 calls.length = 0
 await (await onRequest({ env: penv, params: {}, waitUntil: (p) => pend.push(p),

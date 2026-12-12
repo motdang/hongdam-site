@@ -91,19 +91,25 @@ async function paidDemand(db, o, now) {
 
 async function mail(env, subject, text, replyTo, only) {
   const to = (only || env.ORDER_TO || env.CONTACT_TO || '').split(',').map((s) => s.trim()).filter(Boolean)
-  if (!env.RESEND_API_KEY || !to.length) return
-  await fetch('https://api.resend.com/emails', {
+  if (!env.RESEND_API_KEY || !to.length) return false
+  return fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({ from: env.CONTACT_FROM || 'Hongdam <hongdam@send.motdang.net>', to, subject, text,
       ...(/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(replyTo) ? { reply_to: replyTo } : {}) }),
-  }).catch(() => {})
+  }).then((r) => r.ok).catch(() => false)
 }
 
 export const HERS = new Set(['thai-plan'])
+/** An order of hers: the mail to her alone. When no mail goes out (no key on the project, Resend down), #help-desk
+ * hears its number and nothing about the buyer, so a paid order is not left unseen. */
+async function toHer(env, ref, subject, text, replyTo) {
+  if (await mail(env, subject, text, replyTo, env.PLAN_TO || 'nan@motdang.net')) return
+  await tell(env, `For NaN: order ${ref}`, ['The mail about it did not go out. The order and its contact are in svc_buy.'])
+}
 /** An order's notice. Her cards: a mail to her alone. The rest: its ticket on the Team Wheel (w), or #help-desk when the
  * wheel does not take it, and ORDER_TO. An alert (a capture or bill that does not match) goes to #help-desk as well. */
 async function notify(env, card, title, lines, subject, replyTo, w, alert = false) {
-  if (HERS.has(card)) return mail(env, subject, lines.join('\n'), replyTo, env.PLAN_TO || 'nan@motdang.net')
+  if (HERS.has(card)) return toHer(env, (subject.match(/HD-[0-9A-Z]{6}/) || [''])[0], subject, lines.join('\n'), replyTo)
   const took = w ? await toWheel(env, w) : false
   await Promise.all([took && !alert ? null : tell(env, title, lines), mail(env, subject, lines.join('\n'), replyTo)])
 }
@@ -424,7 +430,7 @@ async function moved(ctx, b, now) {
   // the Team Wheel moved it (its ticket's 🔨, ✅ or 💰): the ticket says so already
   if (b.from === 'wheel') return json({ ok: true, ref, state })
   const said = [`Marked ${state} ${new Date(now).toISOString().slice(0, 16)}Z`, ...lineOf(o)]
-  ctx.waitUntil(HERS.has(o.card) ? mail(env, `Order ${ref} ${state}`, said.join('\n'), '', env.PLAN_TO || 'nan@motdang.net')
+  ctx.waitUntil(HERS.has(o.card) ? toHer(env, ref, `Order ${ref} ${state}`, said.join('\n'), '')
     : toWheel(env, wheelOf(o, { ...(state === 'paid' ? { pay: 'paid', how: 'team' } : {}), line: `🧾 Marked ${state} on hongdam.net` })).then((took) => took || tell(env, `Order ${ref} ${state}`, said)))
   return json({ ok: true, ref, state })
 }
