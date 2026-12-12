@@ -66,15 +66,17 @@ const { onRequest } = await import('../functions/api/buy/[[path]].js')
 const post = async (body, env = { TASKS: db, RT_LIMIT }) => (await onRequest({ env, params: {}, waitUntil: () => {},
   request: new Request('https://hongdam.net/api/buy', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://hongdam.net' }, body: JSON.stringify(body) }) })).json()
 const rt = (await rates({ RT_LIMIT })).rates
+const { quote, walkedPrices } = await import('../functions/_shop.js')
+const CALL2 = quote('call', 'call', 2, false, await walkedPrices(db, Date.now())).total   // the walk moves it on the 1st
 let o = await post({ card: 'call', opt: 'call', qty: 2, contact: 'line:abc', pay: 'EUR' })
-assert.equal(o.ok, true); assert.equal(o.cur, 'THB'); assert.equal(o.total, 600)
-assert.deepEqual(o.show, { cur: 'EUR', total: conv(600, 'THB', 'EUR', rt), due: conv(600, 'THB', 'EUR', rt) })
+assert.equal(o.ok, true); assert.equal(o.cur, 'THB'); assert.equal(o.total, CALL2)
+assert.deepEqual(o.show, { cur: 'EUR', total: conv(CALL2, 'THB', 'EUR', rt), due: conv(CALL2, 'THB', 'EUR', rt) })
 assert.equal(o.pay.paypal, `https://www.paypal.me/pfauhaus/${o.show.due}EUR`)
-assert.equal(o.pay.thb, 600); assert.equal(o.pay.promptpay, '0988239210')
+assert.equal(o.pay.thb, CALL2); assert.equal(o.pay.promptpay, '0988239210')
 assert.match(rows.at(-1).sql, /, pay\)/); assert.equal(JSON.parse(rows.at(-1).a.at(-1)).cur, 'EUR')
 // in baht: as before, no pay column
 o = await post({ card: 'call', opt: 'call', qty: 2, contact: 'line:abc', pay: 'THB' })
-assert.deepEqual(o.show, { cur: 'THB', total: 600, due: 600 }); assert.doesNotMatch(rows.at(-1).sql, /pay\)/)
+assert.deepEqual(o.show, { cur: 'THB', total: CALL2, due: CALL2 }); assert.doesNotMatch(rows.at(-1).sql, /pay\)/)
 // a US$ price paid in US$ still offers PromptPay, in baht
 o = await post({ card: 'ai-own', opt: 'ai-own-usd', contact: 'line:abc', pay: 'USD' })
 assert.equal(o.show.cur, 'USD'); assert.equal(o.pay.thb, conv(o.due, 'USD', 'THB', rt)); assert.ok(o.pay.promptpay)
