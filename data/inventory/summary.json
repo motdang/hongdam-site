@@ -1,11 +1,11 @@
 {
- "pages": 1063,
+ "pages": 1068,
  "by_language": {
-  "en": 295,
-  "de": 191,
-  "my": 191,
-  "th": 195,
-  "zh": 191
+  "en": 296,
+  "de": 192,
+  "my": 192,
+  "th": 196,
+  "zh": 192
  },
  "by_template": {
   "tools/build_minisites.py": 755,
@@ -19,6 +19,7 @@
   "tools/build_shop.py front()": 5,
   "tools/build_shop.py ask_page() + assets/shop.js": 5,
   "tools/build_shop.py buy_page() + assets/shop.js": 5,
+  "tools/build_esim.py": 5,
   "tools/build_questions.py": 5,
   "tools/build_arrange.py software": 5,
   "tools/build_arrange.py work_page()": 5,
@@ -38,7 +39,7 @@
   "book": 5,
   "quote": 5
  },
- "sitemap_addresses": 1027,
+ "sitemap_addresses": 1032,
  "redirects": [
   "/services / 301",
   "/services/ / 301",
@@ -47,26 +48,26 @@
   "/zh/software/wholesale-studio/ /software/wholesale-studio/ 302",
   "/de/software/wholesale-studio/ /software/wholesale-studio/ 302"
  ],
- "function_routes": 21,
+ "function_routes": 22,
  "search": {
   "en": {
-   "cards": 199,
+   "cards": 200,
    "not_in_search": []
   },
   "th": {
-   "cards": 199,
+   "cards": 200,
    "not_in_search": []
   },
   "my": {
-   "cards": 199,
+   "cards": 200,
    "not_in_search": []
   },
   "zh": {
-   "cards": 199,
+   "cards": 200,
    "not_in_search": []
   },
   "de": {
-   "cards": 199,
+   "cards": 200,
    "not_in_search": []
   }
  },

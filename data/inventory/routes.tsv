@@ -126,6 +126,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /de/design/proposal/	de	docs/de/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	Kaufen	/de/buy/?c=proposal	yes	/de/design/proposal/	de,en,my,th,zh	
 /de/design/social/	de	docs/de/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	Kaufen	/de/buy/?c=social	yes	/de/design/social/	de,en,my,th,zh	
 /de/design/video/	de	docs/de/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	Kaufen	/de/buy/?c=video	yes	/de/design/video/	de,en,my,th,zh	
+/de/esim/	de	docs/de/esim/index.html	-	tools/build_esim.py				LINE	https://line.me/R/ti/p/@964yxgnk	yes	/de/esim/	de,en,my,th,zh	
 /de/experiences/	de	docs/de/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/de/private-office/	yes	/de/experiences/	de,en,my,th,zh	
 /de/fix/	de	docs/de/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		Buchen	/php/	yes	/de/fix/	de,en,my,th,zh	
 /de/fix/app-test/	de	docs/de/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	Kaufen	/de/buy/?c=app-test	yes	/de/fix/app-test/	de,en,my,th,zh	
@@ -272,6 +273,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /design/proposal/	en	docs/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	Buy	/buy/?c=proposal	yes	/design/proposal/	de,en,my,th,zh	
 /design/social/	en	docs/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	Buy	/buy/?c=social	yes	/design/social/	de,en,my,th,zh	
 /design/video/	en	docs/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	Buy	/buy/?c=video	yes	/design/video/	de,en,my,th,zh	
+/esim/	en	docs/esim/index.html	-	tools/build_esim.py				LINE	https://line.me/R/ti/p/@964yxgnk	yes	/esim/	de,en,my,th,zh	
 /experiences/	en	docs/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				Details	/private-office/	yes	/experiences/	de,en,my,th,zh	
 /fix/	en	docs/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		Book	/php/	yes	/fix/	de,en,my,th,zh	
 /fix/app-test/	en	docs/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	Buy	/buy/?c=app-test	yes	/fix/app-test/	de,en,my,th,zh	
@@ -397,6 +399,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /my/design/proposal/	my	docs/my/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	ဝယ်ရန်	/my/buy/?c=proposal	yes	/my/design/proposal/	de,en,my,th,zh	
 /my/design/social/	my	docs/my/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	ဝယ်ရန်	/my/buy/?c=social	yes	/my/design/social/	de,en,my,th,zh	
 /my/design/video/	my	docs/my/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	ဝယ်ရန်	/my/buy/?c=video	yes	/my/design/video/	de,en,my,th,zh	
+/my/esim/	my	docs/my/esim/index.html	-	tools/build_esim.py				LINE	https://line.me/R/ti/p/@964yxgnk	yes	/my/esim/	de,en,my,th,zh	
 /my/experiences/	my	docs/my/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				အသေးစိတ်	/my/private-office/	yes	/my/experiences/	de,en,my,th,zh	
 /my/fix/	my	docs/my/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		ကြိုတင်မှာရန်	/php/	yes	/my/fix/	de,en,my,th,zh	
 /my/fix/app-test/	my	docs/my/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	ဝယ်ရန်	/my/buy/?c=app-test	yes	/my/fix/app-test/	de,en,my,th,zh	
@@ -688,6 +691,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /th/design/proposal/	th	docs/th/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	ซื้อ	/th/buy/?c=proposal	yes	/th/design/proposal/	de,en,my,th,zh	
 /th/design/social/	th	docs/th/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	ซื้อ	/th/buy/?c=social	yes	/th/design/social/	de,en,my,th,zh	
 /th/design/video/	th	docs/th/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	ซื้อ	/th/buy/?c=video	yes	/th/design/video/	de,en,my,th,zh	
+/th/esim/	th	docs/th/esim/index.html	-	tools/build_esim.py				LINE	https://line.me/R/ti/p/@964yxgnk	yes	/th/esim/	de,en,my,th,zh	
 /th/experiences/	th	docs/th/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				ดูรายละเอียด	/th/private-office/	yes	/th/experiences/	de,en,my,th,zh	
 /th/fix/	th	docs/th/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		จอง	/php/	yes	/th/fix/	de,en,my,th,zh	
 /th/fix/app-test/	th	docs/th/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	ซื้อ	/th/buy/?c=app-test	yes	/th/fix/app-test/	de,en,my,th,zh	
@@ -931,6 +935,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /zh/design/proposal/	zh	docs/zh/design/proposal/index.html	p-m	tools/build_minisites.py	proposal	card	buy	购买	/zh/buy/?c=proposal	yes	/zh/design/proposal/	de,en,my,th,zh	
 /zh/design/social/	zh	docs/zh/design/social/index.html	p-m	tools/build_minisites.py	social	card	buy	购买	/zh/buy/?c=social	yes	/zh/design/social/	de,en,my,th,zh	
 /zh/design/video/	zh	docs/zh/design/video/index.html	p-m	tools/build_minisites.py	video	card	buy	购买	/zh/buy/?c=video	yes	/zh/design/video/	de,en,my,th,zh	
+/zh/esim/	zh	docs/zh/esim/index.html	-	tools/build_esim.py				LINE	https://line.me/R/ti/p/@964yxgnk	yes	/zh/esim/	de,en,my,th,zh	
 /zh/experiences/	zh	docs/zh/experiences/index.html	p-offer	tools/build_arrange.py offer_page()				详情	/zh/private-office/	yes	/zh/experiences/	de,en,my,th,zh	
 /zh/fix/	zh	docs/zh/fix/index.html	p-cat	tools/build_shop.py category()	fix	category		预订	/php/	yes	/zh/fix/	de,en,my,th,zh	
 /zh/fix/app-test/	zh	docs/zh/fix/app-test/index.html	p-m	tools/build_minisites.py	app-test	card	buy	购买	/zh/buy/?c=app-test	yes	/zh/fix/app-test/	de,en,my,th,zh	

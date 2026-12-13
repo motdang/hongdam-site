@@ -3,6 +3,7 @@ route	file	what
 /api/bots/*	functions/api/bots/[[path]].js	/api/bots — purchases and Shoup prices for hongdam.net/bots (and its copies on GitHub Pages).  GET  /api/bots                       prices n
 /api/buy/*	functions/api/buy/[[path]].js	/api/buy — orders from the Buy button on hongdam.net's service cards.  GET  /api/buy                                               {slip: tr
 /api/contact	functions/api/contact.js	POST /api/contact — relays the order form on hongdam.net/ (and /th/, /translation/), the Ask page and the request form on each job page (/ar
+/api/esim/*	functions/api/esim/[[path]].js	/api/esim — eSIMs sold on the spot on hongdam.net/esim (her ask 2026-10-24: "a way for a user to download a digital sim directly, right on t
 /api/fx	functions/api/fx.js	GET /api/fx — baht per US dollar and per euro, for the ฿ / $ / € switch (docs/assets/cur.js). {base: "THB", rates: {USD, EUR}, at, src, stal
 /api/github/*	functions/api/github/[[path]].js	/api/github — bookings and Shoup prices for hongdam.net/github.  GET  /api/github                      prices now, slots this week, the walk
 /api/hit/*	functions/api/hit/[[path]].js	/api/hit — what people do on hongdam.net's pages, for Nan's /stats/ page.  POST /api/hit {s, ev: [{k, p, l, d, n, r, w}]}   from /assets/hd.

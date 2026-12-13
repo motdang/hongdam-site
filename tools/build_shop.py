@@ -304,8 +304,8 @@ def go_of(c, lang):
     a = c["act"]
     if a == "buy":
         return url(lang, "buy/?c=" + c["id"]), ui["buy"]
-    if a == "book":
-        return c["href"], ui["book"]
+    if a == "book":   # a dict gives each language its own page (/esim/, /th/esim/…); btn names the button
+        return (tr(c["href"], lang) if isinstance(c["href"], dict) else c["href"]), ui[c.get("btn", "book")]
     if a == "open":
         return c["href"], ui["open"]
     if a == "link":   # a dict gives each language its own address, English where one is missing
