@@ -1196,6 +1196,19 @@
       "zh": "往返接送，按实付价格",
       "de": "Hin- und Rückfahrt, zu dem Preis, den wir zahlen"
      }
+    },
+    {
+     "id": "esim-fee",
+     "en": "eSIM for your trip: Hongdam's fee",
+     "th": "eSIM สำหรับเดินทาง: ค่าบริการ Hongdam",
+     "p_en": "{price} on top of the network's price",
+     "p_th": "{price} บวกจากราคาเครือข่าย",
+     "d_en": "A data eSIM for 20 countries and 2 regions, paid by PromptPay and installed from hongdam.net/esim.",
+     "d_th": "eSIM เน็ตสำหรับ 20 ประเทศและ 2 ภูมิภาค จ่ายพร้อมเพย์และติดตั้งจาก hongdam.net/esim",
+     "baht": 100,
+     "floor": 50,
+     "ceiling": 300,
+     "slots": 60
     }
    ]
   },

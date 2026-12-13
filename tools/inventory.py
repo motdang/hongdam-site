@@ -61,6 +61,7 @@ BY_PATH = [
     (r"^(?:(?:th|my|zh|de)/)?studio/", "tools/build_studio.py"),
     (r"^(?:(?:th|my|zh|de)/)?ask-nan/", "tools/build_asknan.py"),
     (r"^(?:(?:th|my|zh|de)/)?retreat/", "tools/build_retreat.py"),
+    (r"^(?:(?:th|my|zh|de)/)?esim/", "tools/build_esim.py"),
     (r"^(?:(?:th|my|zh|de)/)?questions/", "tools/build_questions.py"),
     (r"^(?:(?:th|my|zh|de)/)?translation/", "tools/build_translation.py"),
     (r"^agreement/", "tools/build_agreement.py"),

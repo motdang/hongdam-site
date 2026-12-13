@@ -2734,6 +2734,10 @@ export const CARDS = {
   "act": "link",
   "en": "Board retreat, five nights"
  },
+ "esim": {
+  "act": "book",
+  "en": "eSIM for your trip"
+ },
  "voice": {
   "act": "buy",
   "en": "Thai voice recording",

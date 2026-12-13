@@ -1,0 +1,7 @@
+/* hongdam.net/esim — on top of shop.css: the country picker, the plan list, the eSIM to install. */
+.p-esim h1 small { display: block; margin-top: .2rem; font-size: .5em; font-weight: 600; color: var(--mut) }
+.p-esim .field select { display: block; width: 100%; min-height: 3.1rem; margin-top: .35rem; padding: .6rem .8rem; border: 1.5px solid var(--fg); border-radius: 10px; background: var(--bg2); color: var(--fg); font: inherit; font-size: 1.1rem }
+.p-esim #esim-plans, .p-esim #esim-mine { margin: 1.4rem 0 }
+.p-esim .way .btn.big { margin-top: .2rem }
+.p-esim .note { overflow-wrap: anywhere }
+.p-esim [data-copy] { min-width: 10rem }

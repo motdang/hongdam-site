@@ -1,0 +1,565 @@
+{
+ "about": "hongdam.net/esim: the countries, the Airalo paid links (Travelpayouts 749581, project Motdang 581229, sub_id hongdam_esim, made 2026-10-24 with the links API) and the page words. tools/build_esim.py writes the pages. code: the country's or region's code at eSIM Access (AS-12 Asia with China, Singapore and Taiwan; EU-33 Europe with France, Switzerland, Germany and the UK; none for Taiwan and Myanmar, which it does not sell alone, so card only). onspot: true once the wholesale account's key is set on the Pages project; the page also asks /api/esim.",
+ "onspot": false,
+ "stops": [
+  "compass",
+  "scan",
+  "send",
+  "done"
+ ],
+ "countries": [
+  {
+   "id": "TH",
+   "n": {
+    "en": "Thailand",
+    "th": "ไทย",
+    "my": "ထိုင်း",
+    "zh": "泰国",
+    "de": "Thailand"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/gAjW9niH",
+    "th": "https://airalo.tpx.li/rOVmJzUG",
+    "zh": "https://airalo.tpx.li/ESLII8nu",
+    "de": "https://airalo.tpx.li/ED8u7T6o"
+   }
+  },
+  {
+   "id": "JP",
+   "n": {
+    "en": "Japan",
+    "th": "ญี่ปุ่น",
+    "my": "ဂျပန်",
+    "zh": "日本",
+    "de": "Japan"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/emnjEyC4",
+    "th": "https://airalo.tpx.li/oyuQdAIR",
+    "zh": "https://airalo.tpx.li/bheqkAqW",
+    "de": "https://airalo.tpx.li/5vNdhFfF"
+   }
+  },
+  {
+   "id": "KR",
+   "n": {
+    "en": "South Korea",
+    "th": "เกาหลีใต้",
+    "my": "တောင်ကိုရီးယား",
+    "zh": "韩国",
+    "de": "Südkorea"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/tAsAFSL3",
+    "th": "https://airalo.tpx.li/axsUYMCY",
+    "zh": "https://airalo.tpx.li/pqJxNo4H",
+    "de": "https://airalo.tpx.li/oYeVeVwg"
+   }
+  },
+  {
+   "id": "CN",
+   "n": {
+    "en": "China",
+    "th": "จีน",
+    "my": "တရုတ်",
+    "zh": "中国",
+    "de": "China"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/IfDyvbhg",
+    "th": "https://airalo.tpx.li/shXTTiUC",
+    "zh": "https://airalo.tpx.li/CdrblW42",
+    "de": "https://airalo.tpx.li/qQDAyvcL"
+   }
+  },
+  {
+   "id": "HK",
+   "n": {
+    "en": "Hong Kong",
+    "th": "ฮ่องกง",
+    "my": "ဟောင်ကောင်",
+    "zh": "香港",
+    "de": "Hongkong"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/Z4vzGHtr",
+    "th": "https://airalo.tpx.li/ix0g2uEL",
+    "zh": "https://airalo.tpx.li/tm9mzLyL",
+    "de": "https://airalo.tpx.li/91sHMxO8"
+   }
+  },
+  {
+   "id": "TW",
+   "n": {
+    "en": "Taiwan",
+    "th": "ไต้หวัน",
+    "my": "ထိုင်ဝမ်",
+    "zh": "台湾",
+    "de": "Taiwan"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/hv5j2ytZ",
+    "th": "https://airalo.tpx.li/sUBFe3Dn",
+    "zh": "https://airalo.tpx.li/Z8CeVFfA",
+    "de": "https://airalo.tpx.li/3FHpM4rw"
+   },
+   "code": null
+  },
+  {
+   "id": "VN",
+   "n": {
+    "en": "Vietnam",
+    "th": "เวียดนาม",
+    "my": "ဗီယက်နမ်",
+    "zh": "越南",
+    "de": "Vietnam"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/0tEoDkLj",
+    "th": "https://airalo.tpx.li/zpZlCKBE",
+    "zh": "https://airalo.tpx.li/3X2lEcgW",
+    "de": "https://airalo.tpx.li/slNNSQXw"
+   }
+  },
+  {
+   "id": "LA",
+   "n": {
+    "en": "Laos",
+    "th": "ลาว",
+    "my": "လာအို",
+    "zh": "老挝",
+    "de": "Laos"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/enOL28BR",
+    "th": "https://airalo.tpx.li/b0RrkKh8",
+    "zh": "https://airalo.tpx.li/lV1L5pgW",
+    "de": "https://airalo.tpx.li/iWBb42rs"
+   }
+  },
+  {
+   "id": "KH",
+   "n": {
+    "en": "Cambodia",
+    "th": "กัมพูชา",
+    "my": "ကမ္ဘောဒီးယား",
+    "zh": "柬埔寨",
+    "de": "Kambodscha"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/CnGNA1PI",
+    "th": "https://airalo.tpx.li/6snnQfYw",
+    "zh": "https://airalo.tpx.li/slFlfb2E",
+    "de": "https://airalo.tpx.li/AXkbPyFF"
+   }
+  },
+  {
+   "id": "MM",
+   "n": {
+    "en": "Myanmar",
+    "th": "เมียนมา",
+    "my": "မြန်မာ",
+    "zh": "缅甸",
+    "de": "Myanmar"
+   },
+   "airalo": null,
+   "code": null
+  },
+  {
+   "id": "MY",
+   "n": {
+    "en": "Malaysia",
+    "th": "มาเลเซีย",
+    "my": "မလေးရှား",
+    "zh": "马来西亚",
+    "de": "Malaysia"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/ZXkpGGrH",
+    "th": "https://airalo.tpx.li/0xAe5V8b",
+    "zh": "https://airalo.tpx.li/6we56dwB",
+    "de": "https://airalo.tpx.li/6kG2p1DE"
+   }
+  },
+  {
+   "id": "SG",
+   "n": {
+    "en": "Singapore",
+    "th": "สิงคโปร์",
+    "my": "စင်ကာပူ",
+    "zh": "新加坡",
+    "de": "Singapur"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/8jTPhOC6",
+    "th": "https://airalo.tpx.li/5iJI6q73",
+    "zh": "https://airalo.tpx.li/CrHsTyr8",
+    "de": "https://airalo.tpx.li/lJiXSV0b"
+   }
+  },
+  {
+   "id": "ID",
+   "n": {
+    "en": "Indonesia",
+    "th": "อินโดนีเซีย",
+    "my": "အင်ဒိုနီးရှား",
+    "zh": "印度尼西亚",
+    "de": "Indonesien"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/XX59JUjg",
+    "th": "https://airalo.tpx.li/4q18atX3",
+    "zh": "https://airalo.tpx.li/X4YBCMLu",
+    "de": "https://airalo.tpx.li/U30HBf8a"
+   }
+  },
+  {
+   "id": "PH",
+   "n": {
+    "en": "Philippines",
+    "th": "ฟิลิปปินส์",
+    "my": "ဖိလစ်ပိုင်",
+    "zh": "菲律宾",
+    "de": "Philippinen"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/LDkAEa1u",
+    "th": "https://airalo.tpx.li/NAWolxAU",
+    "zh": "https://airalo.tpx.li/FLvv4ZKW",
+    "de": "https://airalo.tpx.li/neIRxfeb"
+   }
+  },
+  {
+   "id": "IN",
+   "n": {
+    "en": "India",
+    "th": "อินเดีย",
+    "my": "အိန္ဒိယ",
+    "zh": "印度",
+    "de": "Indien"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/9vULhVyV",
+    "th": "https://airalo.tpx.li/x3kidjKA",
+    "zh": "https://airalo.tpx.li/RXGxNAmT",
+    "de": "https://airalo.tpx.li/gGKwiNmA"
+   }
+  },
+  {
+   "id": "AU",
+   "n": {
+    "en": "Australia",
+    "th": "ออสเตรเลีย",
+    "my": "ဩစတြေးလျ",
+    "zh": "澳大利亚",
+    "de": "Australien"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/OMlj1hUK",
+    "th": "https://airalo.tpx.li/ZVn30iTN",
+    "zh": "https://airalo.tpx.li/Nwb9Qk8w",
+    "de": "https://airalo.tpx.li/uFNUOe1x"
+   }
+  },
+  {
+   "id": "US",
+   "n": {
+    "en": "United States",
+    "th": "สหรัฐอเมริกา",
+    "my": "အမေရိကန်",
+    "zh": "美国",
+    "de": "USA"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/IupMBR6S",
+    "th": "https://airalo.tpx.li/ukmLySxA",
+    "zh": "https://airalo.tpx.li/nTPvIHon",
+    "de": "https://airalo.tpx.li/qSmkLD7G"
+   }
+  },
+  {
+   "id": "GB",
+   "n": {
+    "en": "United Kingdom",
+    "th": "สหราชอาณาจักร",
+    "my": "ယူနိုက်တက်ကင်းဒမ်း",
+    "zh": "英国",
+    "de": "Grossbritannien"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/ti7ecrye",
+    "th": "https://airalo.tpx.li/jYeaFQwZ",
+    "zh": "https://airalo.tpx.li/8bgSBjdy",
+    "de": "https://airalo.tpx.li/38qnH1jn"
+   }
+  },
+  {
+   "id": "CH",
+   "n": {
+    "en": "Switzerland",
+    "th": "สวิตเซอร์แลนด์",
+    "my": "ဆွစ်ဇာလန်",
+    "zh": "瑞士",
+    "de": "Schweiz"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/cQN585gH",
+    "th": "https://airalo.tpx.li/q84eczGA",
+    "zh": "https://airalo.tpx.li/M5JnSA73",
+    "de": "https://airalo.tpx.li/5RvNXt0H"
+   }
+  },
+  {
+   "id": "DE",
+   "n": {
+    "en": "Germany",
+    "th": "เยอรมนี",
+    "my": "ဂျာမနီ",
+    "zh": "德国",
+    "de": "Deutschland"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/9mzkHu4a",
+    "th": "https://airalo.tpx.li/LCS4NOcT",
+    "zh": "https://airalo.tpx.li/MiGxot4n",
+    "de": "https://airalo.tpx.li/vAKgrKqS"
+   }
+  },
+  {
+   "id": "asia",
+   "n": {
+    "en": "Asia (many countries)",
+    "th": "เอเชีย (หลายประเทศ)",
+    "my": "အာရှ (နိုင်ငံများစွာ)",
+    "zh": "亚洲（多国）",
+    "de": "Asien (mehrere Länder)"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/H55EbjDe",
+    "th": "https://airalo.tpx.li/t54AiB3g",
+    "zh": "https://airalo.tpx.li/wHNvszcj",
+    "de": "https://airalo.tpx.li/LJhkPwJJ"
+   },
+   "code": "AS-12"
+  },
+  {
+   "id": "europe",
+   "n": {
+    "en": "Europe (many countries)",
+    "th": "ยุโรป (หลายประเทศ)",
+    "my": "ဥရောပ (နိုင်ငံများစွာ)",
+    "zh": "欧洲（多国）",
+    "de": "Europa (mehrere Länder)"
+   },
+   "airalo": {
+    "en": "https://airalo.tpx.li/TDeWssOR",
+    "th": "https://airalo.tpx.li/D3hxIXvg",
+    "zh": "https://airalo.tpx.li/lydHeesK",
+    "de": "https://airalo.tpx.li/n2ABSPAi"
+   },
+   "code": "EU-33"
+  }
+ ],
+ "ui": {
+  "en": {
+   "title": "eSIM for your trip · Hongdam",
+   "desc_off": "Phone data abroad on an eSIM: Japan, Korea, China, Laos, Europe and 17 more, by card on Airalo.",
+   "desc_on": "Phone data abroad on an eSIM: Japan, Korea, China, Laos, Europe and 17 more. Pay by PromptPay and install it from this page, or by card on Airalo.",
+   "h1": "eSIM",
+   "sub": "ซิมดิจิทัล",
+   "lede": "Phone data abroad, no SIM card to swap.",
+   "whereH": "Country",
+   "pick": "Pick a country",
+   "phoneH": "Your phone",
+   "phone": "iPhone XS and newer take an eSIM, and so do many Android phones. To check, dial *#06#: a number marked EID means yes.",
+   "plansH": "Pay by PromptPay, install here",
+   "plansNote": "Data only, no phone number. Prices move with demand on the 1st of each month.",
+   "plan": "{gb} GB · {days} days",
+   "loading": "Loading plans…",
+   "noPlans": "No plan for this country today. Try By card below, or message us on LINE.",
+   "mineH": "Your eSIM",
+   "pending": "Paid. Your eSIM is being made and shows here in a few minutes. Order {ref}",
+   "ios": "Install on this iPhone",
+   "iosNote": "Needs iOS 17.4 or newer. On an older iPhone, scan the QR code from another screen.",
+   "android": "Needs Android 10 or newer. If nothing happens: Settings → SIM → Add eSIM → enter the code by hand.",
+   "copy": "Copy the code",
+   "copied": "Copied",
+   "qrH": "From another screen",
+   "manual": "Or type in: SM-DP+ address {smdp} · activation code {code}",
+   "land": "On arrival, turn on the eSIM line and Data roaming for it.",
+   "left": "Data left: {gb} GB · until {until}",
+   "keep": "This page's link shows your eSIM again:",
+   "cardH": "By card",
+   "card": "Airalo sells eSIMs for {country} and takes cards.",
+   "cardBtn": "{country} on Airalo",
+   "paidLink": "Paid link: Hongdam earns a fee if you buy.",
+   "none": "No card plan for {country} here yet. Message us on LINE.",
+   "err": {
+    "plan": "That plan is gone. Pick another.",
+    "gone": "This eSIM link is not ours.",
+    "stock": "Plans are paused right now. Try By card below."
+   },
+   "androidBtn": "Install on this Android phone"
+  },
+  "th": {
+   "title": "eSIM สำหรับเดินทาง · Hongdam",
+   "desc_off": "เน็ตมือถือในต่างประเทศด้วย eSIM: ญี่ปุ่น เกาหลี จีน ลาว ยุโรป และอีก 17 ที่ จ่ายด้วยบัตรที่ Airalo",
+   "desc_on": "เน็ตมือถือในต่างประเทศด้วย eSIM: ญี่ปุ่น เกาหลี จีน ลาว ยุโรป และอีก 17 ที่ จ่ายพร้อมเพย์แล้วติดตั้งจากหน้านี้ หรือจ่ายด้วยบัตรที่ Airalo",
+   "h1": "ซิมดิจิทัล eSIM",
+   "sub": "",
+   "lede": "เน็ตมือถือในต่างประเทศ ไม่ต้องเปลี่ยนซิม",
+   "whereH": "ประเทศ",
+   "pick": "เลือกประเทศ",
+   "phoneH": "โทรศัพท์ของคุณ",
+   "phone": "iPhone XS ขึ้นไปใช้ eSIM ได้ Android หลายรุ่นก็ได้ วิธีเช็ก: กด *#06# ถ้ามีหมายเลข EID แปลว่าใช้ได้",
+   "plansH": "จ่ายพร้อมเพย์ ติดตั้งที่นี่",
+   "plansNote": "เน็ตอย่างเดียว ไม่มีเบอร์โทร ราคาขยับตามความต้องการทุกวันที่ 1 ของเดือน",
+   "plan": "{gb} GB · {days} วัน",
+   "loading": "กำลังโหลดแพ็กเกจ…",
+   "noPlans": "วันนี้ยังไม่มีแพ็กเกจสำหรับประเทศนี้ ลองจ่ายด้วยบัตรด้านล่าง หรือทักเราทาง LINE",
+   "mineH": "eSIM ของคุณ",
+   "pending": "จ่ายแล้ว กำลังสร้าง eSIM จะขึ้นที่นี่ภายในไม่กี่นาที ออเดอร์ {ref}",
+   "ios": "ติดตั้งบน iPhone เครื่องนี้",
+   "iosNote": "ต้องเป็น iOS 17.4 ขึ้นไป iPhone รุ่นเก่ากว่าให้สแกน QR จากอีกหน้าจอหนึ่ง",
+   "android": "ต้องเป็น Android 10 ขึ้นไป ถ้ากดแล้วไม่มีอะไรเกิดขึ้น: ตั้งค่า → ซิม → เพิ่ม eSIM → ใส่รหัสเอง",
+   "copy": "คัดลอกรหัส",
+   "copied": "คัดลอกแล้ว",
+   "qrH": "จากอีกหน้าจอหนึ่ง",
+   "manual": "หรือพิมพ์เอง: ที่อยู่ SM-DP+ {smdp} · รหัสเปิดใช้งาน {code}",
+   "land": "ถึงปลายทางแล้ว เปิดสาย eSIM และเปิดโรมมิ่งข้อมูลของสายนั้น",
+   "left": "เน็ตคงเหลือ {gb} GB · ถึง {until}",
+   "keep": "ลิงก์ของหน้านี้เปิดดู eSIM ของคุณได้อีก:",
+   "cardH": "จ่ายด้วยบัตร",
+   "card": "Airalo ขาย eSIM สำหรับ{country} และรับบัตร",
+   "cardBtn": "{country} ที่ Airalo",
+   "paidLink": "ลิงก์มีค่าตอบแทน: Hongdam ได้ค่าแนะนำเมื่อคุณซื้อผ่านลิงก์นี้",
+   "none": "ยังไม่มีแพ็กเกจจ่ายด้วยบัตรสำหรับ{country} ทักเราทาง LINE",
+   "err": {
+    "plan": "แพ็กเกจนี้ไม่มีแล้ว เลือกแพ็กเกจอื่น",
+    "gone": "ลิงก์ eSIM นี้ไม่ใช่ของเรา",
+    "stock": "ตอนนี้หยุดขายแพ็กเกจชั่วคราว ลองจ่ายด้วยบัตรด้านล่าง"
+   },
+   "androidBtn": "ติดตั้งบน Android เครื่องนี้"
+  },
+  "my": {
+   "title": "ခရီးသွား eSIM · Hongdam",
+   "desc_off": "နိုင်ငံခြားတွင် ဖုန်းအင်တာနက်အတွက် eSIM: ဂျပန်၊ ကိုရီးယား၊ တရုတ်၊ လာအို၊ ဥရောပ နှင့် နောက်ထပ် ၁၇ ခု။ Airalo တွင် ကတ်ဖြင့် ပေးချေပါ။",
+   "desc_on": "နိုင်ငံခြားတွင် ဖုန်းအင်တာနက်အတွက် eSIM: ဂျပန်၊ ကိုရီးယား၊ တရုတ်၊ လာအို၊ ဥရောပ နှင့် နောက်ထပ် ၁၇ ခု။ PromptPay ဖြင့် ပေးချေပြီး ဤစာမျက်နှာမှ ထည့်သွင်းပါ၊ သို့မဟုတ် Airalo တွင် ကတ်ဖြင့် ပေးချေပါ။",
+   "h1": "eSIM",
+   "sub": "ซิมดิจิทัล",
+   "lede": "နိုင်ငံခြားတွင် ဖုန်းအင်တာနက်၊ ဆင်းကတ် လဲစရာမလို။",
+   "whereH": "နိုင်ငံ",
+   "pick": "နိုင်ငံ ရွေးပါ",
+   "phoneH": "သင့်ဖုန်း",
+   "phone": "iPhone XS နှင့်အထက်နှင့် Android ဖုန်းအများအပြားတွင် eSIM သုံးနိုင်သည်။ စစ်ရန် *#06# ကို နှိပ်ပါ။ EID နံပါတ် ပေါ်လျှင် သုံးနိုင်သည်။",
+   "plansH": "PromptPay ဖြင့် ပေးချေ၊ ဤနေရာတွင် ထည့်သွင်း",
+   "plansNote": "အင်တာနက်သာ၊ ဖုန်းနံပါတ် မပါ။ စျေးနှုန်းများသည် လစဉ် ၁ ရက်နေ့တွင် ဝယ်လိုအားအလိုက် ပြောင်းသည်။",
+   "plan": "{gb} GB · {days} ရက်",
+   "loading": "အစီအစဉ်များ ဖွင့်နေသည်…",
+   "noPlans": "ယနေ့ ဤနိုင်ငံအတွက် အစီအစဉ် မရှိပါ။ အောက်ပါ ကတ်ဖြင့် ကို စမ်းပါ၊ သို့မဟုတ် LINE တွင် ဆက်သွယ်ပါ။",
+   "mineH": "သင့် eSIM",
+   "pending": "ပေးချေပြီးပါပြီ။ သင့် eSIM ကို ပြုလုပ်နေပြီး မိနစ်အနည်းငယ်အတွင်း ဤနေရာတွင် ပေါ်လာမည်။ အော်ဒါ {ref}",
+   "ios": "ဤ iPhone တွင် ထည့်သွင်းရန်",
+   "iosNote": "iOS 17.4 နှင့်အထက် လိုအပ်သည်။ iPhone အဟောင်းတွင် အခြားဖန်သားပြင်မှ QR ကုဒ်ကို စကင်ဖတ်ပါ။",
+   "android": "Android 10 နှင့်အထက် လိုအပ်သည်။ ဘာမှမဖြစ်လျှင်: Settings → SIM → Add eSIM → ကုဒ်ကို ကိုယ်တိုင် ရိုက်ထည့်ပါ။",
+   "copy": "ကုဒ် ကူးယူရန်",
+   "copied": "ကူးယူပြီး",
+   "qrH": "အခြားဖန်သားပြင်မှ",
+   "manual": "သို့မဟုတ် ရိုက်ထည့်ပါ: SM-DP+ လိပ်စာ {smdp} · အသက်သွင်းကုဒ် {code}",
+   "land": "ရောက်ရှိသောအခါ eSIM လိုင်းနှင့် ၎င်း၏ Data roaming ကို ဖွင့်ပါ။",
+   "left": "ကျန်ဒေတာ {gb} GB · {until} အထိ",
+   "keep": "ဤစာမျက်နှာ၏ လင့်ခ်သည် သင့် eSIM ကို ထပ်ပြသည်:",
+   "cardH": "ကတ်ဖြင့်",
+   "card": "Airalo သည် {country} အတွက် eSIM ရောင်းပြီး ကတ်လက်ခံသည်။",
+   "cardBtn": "Airalo ရှိ {country}",
+   "paidLink": "အခကြေးငွေရှိသော လင့်ခ်: သင်ဝယ်လျှင် Hongdam က ကော်မရှင်ရသည်။",
+   "none": "{country} အတွက် ကတ်ဖြင့်ဝယ်နိုင်သော အစီအစဉ် ဤနေရာတွင် မရှိသေးပါ။ LINE တွင် ဆက်သွယ်ပါ။",
+   "err": {
+    "plan": "ထိုအစီအစဉ် မရှိတော့ပါ။ အခြားတစ်ခု ရွေးပါ။",
+    "gone": "ဤ eSIM လင့်ခ်သည် ကျွန်ုပ်တို့၏ လင့်ခ် မဟုတ်ပါ။",
+    "stock": "အစီအစဉ်များကို ယခု ခေတ္တရပ်ထားသည်။ အောက်ပါ ကတ်ဖြင့် ကို စမ်းပါ။"
+   },
+   "androidBtn": "ဤ Android ဖုန်းတွင် ထည့်သွင်းရန်"
+  },
+  "zh": {
+   "title": "旅行 eSIM · Hongdam",
+   "desc_off": "出国手机上网用 eSIM：日本、韩国、中国、老挝、欧洲等 22 个国家和地区，在 Airalo 用银行卡付款。",
+   "desc_on": "出国手机上网用 eSIM：日本、韩国、中国、老挝、欧洲等 22 个国家和地区。用 PromptPay 付款并在本页安装，或在 Airalo 用银行卡付款。",
+   "h1": "eSIM",
+   "sub": "ซิมดิจิทัล",
+   "lede": "出国手机上网，不用换 SIM 卡。",
+   "whereH": "国家",
+   "pick": "选择国家",
+   "phoneH": "您的手机",
+   "phone": "iPhone XS 及更新机型和许多安卓手机支持 eSIM。检查方法：拨 *#06#，显示 EID 号码即支持。",
+   "plansH": "PromptPay 付款，在这里安装",
+   "plansNote": "仅上网流量，没有电话号码。价格每月 1 日按需求调整。",
+   "plan": "{gb} GB · {days} 天",
+   "loading": "正在加载套餐…",
+   "noPlans": "今天这个国家没有套餐。可试下面的银行卡付款，或在 LINE 联系我们。",
+   "mineH": "您的 eSIM",
+   "pending": "已付款。正在生成您的 eSIM，几分钟内会显示在这里。订单 {ref}",
+   "ios": "安装到这部 iPhone",
+   "iosNote": "需要 iOS 17.4 或更新版本。较旧的 iPhone 请扫描另一块屏幕上的二维码。",
+   "android": "需要 Android 10 或更新版本。如果没有反应：设置 → SIM 卡 → 添加 eSIM → 手动输入代码。",
+   "copy": "复制代码",
+   "copied": "已复制",
+   "qrH": "从另一块屏幕扫码",
+   "manual": "或手动输入：SM-DP+ 地址 {smdp} · 激活码 {code}",
+   "land": "到达后，打开 eSIM 线路并为它开启数据漫游。",
+   "left": "剩余流量 {gb} GB · 有效至 {until}",
+   "keep": "本页链接可再次查看您的 eSIM：",
+   "cardH": "银行卡付款",
+   "card": "Airalo 销售{country}的 eSIM，接受银行卡。",
+   "cardBtn": "Airalo 上的{country}",
+   "paidLink": "付费链接：您通过此链接购买，Hongdam 会获得佣金。",
+   "none": "这里暂时没有{country}的银行卡套餐。请在 LINE 联系我们。",
+   "err": {
+    "plan": "这个套餐已经没有了，请选择其他套餐。",
+    "gone": "这个 eSIM 链接不是我们的。",
+    "stock": "套餐暂停销售，请试下面的银行卡付款。"
+   },
+   "androidBtn": "安装到这部安卓手机"
+  },
+  "de": {
+   "title": "eSIM für die Reise · Hongdam",
+   "desc_off": "Mobile Daten im Ausland per eSIM: Japan, Korea, China, Laos, Europa und 17 weitere, mit Karte bei Airalo.",
+   "desc_on": "Mobile Daten im Ausland per eSIM: Japan, Korea, China, Laos, Europa und 17 weitere. Mit PromptPay bezahlen und auf dieser Seite installieren, oder mit Karte bei Airalo.",
+   "h1": "eSIM",
+   "sub": "ซิมดิจิทัล",
+   "lede": "Mobile Daten im Ausland, ohne die SIM-Karte zu wechseln.",
+   "whereH": "Land",
+   "pick": "Land wählen",
+   "phoneH": "Ihr Telefon",
+   "phone": "iPhone XS und neuer nehmen eine eSIM, ebenso viele Android-Telefone. Zum Prüfen *#06# wählen: Steht dort eine EID, geht es.",
+   "plansH": "Mit PromptPay bezahlen, hier installieren",
+   "plansNote": "Nur Daten, keine Telefonnummer. Die Preise folgen der Nachfrage, jeweils am 1. des Monats.",
+   "plan": "{gb} GB · {days} Tage",
+   "loading": "Tarife werden geladen…",
+   "noPlans": "Heute kein Tarif für dieses Land. Versuchen Sie unten «Mit Karte», oder schreiben Sie uns auf LINE.",
+   "mineH": "Ihre eSIM",
+   "pending": "Bezahlt. Ihre eSIM wird erstellt und erscheint in wenigen Minuten hier. Bestellung {ref}",
+   "ios": "Auf diesem iPhone installieren",
+   "iosNote": "Braucht iOS 17.4 oder neuer. Auf einem älteren iPhone den QR-Code von einem anderen Bildschirm scannen.",
+   "android": "Braucht Android 10 oder neuer. Wenn nichts geschieht: Einstellungen → SIM → eSIM hinzufügen → Code von Hand eingeben.",
+   "copy": "Code kopieren",
+   "copied": "Kopiert",
+   "qrH": "Von einem anderen Bildschirm",
+   "manual": "Oder eintippen: SM-DP+-Adresse {smdp} · Aktivierungscode {code}",
+   "land": "Bei der Ankunft die eSIM-Leitung einschalten und dafür Daten-Roaming.",
+   "left": "Daten übrig: {gb} GB · bis {until}",
+   "keep": "Der Link dieser Seite zeigt Ihre eSIM wieder:",
+   "cardH": "Mit Karte",
+   "card": "Airalo verkauft eSIMs für {country} und nimmt Karten.",
+   "cardBtn": "{country} bei Airalo",
+   "paidLink": "Bezahlter Link: Hongdam erhält eine Provision, wenn Sie kaufen.",
+   "none": "Für {country} gibt es hier noch keinen Tarif mit Karte. Schreiben Sie uns auf LINE.",
+   "err": {
+    "plan": "Diesen Tarif gibt es nicht mehr. Wählen Sie einen anderen.",
+    "gone": "Dieser eSIM-Link ist nicht von uns.",
+    "stock": "Die Tarife sind gerade pausiert. Versuchen Sie unten «Mit Karte»."
+   },
+   "androidBtn": "Auf diesem Android-Telefon installieren"
+  }
+ }
+}
