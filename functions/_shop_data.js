@@ -2466,6 +2466,20 @@ export const CARDS = {
    }
   ]
  },
+ "pop-capture": {
+  "act": "buy",
+  "en": "POP Capture: paper forms into spreadsheets",
+  "opts": [
+   {
+    "id": "pop-capture-setup",
+    "price": {
+     "usd": 999
+    },
+    "unit": false,
+    "max": 99
+   }
+  ]
+ },
  "merit-dead": {
   "act": "buy",
   "en": "Merit (Buddhist good deeds) for someone who died",

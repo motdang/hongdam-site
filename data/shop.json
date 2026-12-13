@@ -8164,6 +8164,41 @@
    "feat": true
   },
   {
+   "id": "pop-capture",
+   "cat": "data",
+   "n": {
+    "en": "POP Capture: paper forms into spreadsheets",
+    "th": "POP Capture แบบฟอร์มกระดาษเป็นตาราง",
+    "my": "POP Capture စာရွက်ပုံစံမှ ဇယားသို့",
+    "zh": "POP Capture：纸质表格变成电子表格",
+    "de": "POP Capture: Papierformulare werden Tabellen"
+   },
+   "l": {
+    "en": "Stock counts, deliveries and samples, from paper into Excel, with every unsure cell marked. We set it up for your own forms.",
+    "th": "นับสต็อก รับของ เก็บตัวอย่าง จากกระดาษลง Excel ช่องไหนไม่ชัดมีเครื่องหมายบอก เราตั้งค่าให้เข้ากับแบบฟอร์มของคุณ",
+    "my": "စတော့ခ်စာရင်း၊ ပစ္စည်းလက်ခံ၊ နမူနာစာရင်း စာရွက်ကနေ Excel ထဲ။ မသေချာတဲ့အကွက် အမှတ်အသားပြ။ သင့်ပုံစံတွေနဲ့ တပ်ဆင်ပေးသည်။",
+    "zh": "盘点、收货、样品登记，从纸张进入 Excel，不确定的格子都有标记。我们按您的表格设置好。",
+    "de": "Bestandslisten, Lieferungen und Proben vom Papier nach Excel, unsichere Felder sind markiert. Wir richten es für Ihre Formulare ein."
+   },
+   "kw": "paper forms to excel ocr scan stock count receiving samples lab warehouse data entry handwriting spreadsheet แบบฟอร์ม กระดาษ สแกน สต็อก คีย์ข้อมูล 表格 扫描 盘点 录入 formulare erfassen",
+   "act": "buy",
+   "opts": [
+    {
+     "i": "pop-capture-setup",
+     "n": {
+      "en": "Set up for your own forms",
+      "th": "ตั้งค่าให้เข้ากับแบบฟอร์มของคุณ",
+      "my": "သင့်ပုံစံတွေနဲ့ တပ်ဆင်ပေး",
+      "zh": "按您的表格设置",
+      "de": "Für Ihre Formulare eingerichtet"
+     },
+     "price": {
+      "usd": 999
+     }
+    }
+   ]
+  },
+  {
    "id": "merit-dead",
    "cat": "merit",
    "n": {
