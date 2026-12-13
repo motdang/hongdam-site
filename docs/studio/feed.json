@@ -15,6 +15,69 @@
  ],
  "items": [
   {
+   "id": "https://hongdam.net/studio/notes/week-orjson-no-patch-node-fixes-vercel-2fa-r2-price/",
+   "url": "https://hongdam.net/studio/notes/week-orjson-no-patch-node-fixes-vercel-2fa-r2-price/",
+   "title": "The week: orjson flaws with no patch, Node.js fixes out, Vercel 2FA by 20 January",
+   "summary": "One unrelated key made orjson answer {'admin': True} in our test, and there is no fixed release. Plus Node.js fixes, Vercel's 2FA deadline, a 23% rise in R2 storage, PostgreSQL's new patch dates, and the week's six notes.",
+   "content_html": "<p>Security researchers published serious flaws in orjson, a fast JSON reader and writer for Python, and no release fixes them <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup><sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. Trail of Bits puts it at about eight million downloads a day, with some 17,000 packages depending on it indirectly, so an app can run it without naming it <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. That leads the five outside items. First, the week's six notes.</p>\n<h2 id=\"six-notes-7-to-12-december\">Six notes, 7 to 12 December</h2>\n<p><strong>Monday, models.</strong> <a href=\"https://hongdam.net/studio/notes/qwen4-35b-a3b-is-57b-on-disk-ngram-table-11-gb/\" rel=\"noopener\">Qwen4-35B-A3B is 57B parameters; 11.5 GB of its 4-bit file can stay on disk</a>: Alibaba's new open model carries a 20-billion-parameter lookup table its name leaves out. We read the file headers: the 4-bit download is 33 to 35 GB, and llama.cpp reads the table from disk when it needs it. The memory to plan for is 21 to 24 GB plus the context cache.</p>\n<p><strong>Tuesday, last-mile.</strong> <a href=\"https://hongdam.net/studio/notes/next-js-15-december-patch-16-5-only-3-percent-on-it/\" rel=\"noopener\">Next.js patches ten flaws on 15 December, on 16.5 only; 3.2% of downloads are on 16.5</a>: half of the week's downloads were 16.4, one step below the line that gets the fix. A fresh 16.4.6 app moved to 16.5.1 and built with no warnings. <code>create-next-app</code> pins the exact version, so <code>npm update</code> leaves it where it is. The patch is due this Tuesday.</p>\n<p><strong>Wednesday, security.</strong> <a href=\"https://hongdam.net/studio/notes/node-tar-23-advisories-fixed-in-8-only-npm-still-on-7/\" rel=\"noopener\">node-tar: 23 advisories in a week, fixed in tar 8 only; npm and node-gyp install tar 7</a>: on tar 7.5.24, an archive with a backslash in a folder name created a link that read a file outside the extraction folder. Tar 8 refused it. That day's node-gyp, 13.1.0, broke when forced onto tar 8. Since then node-gyp 13.2.0 has moved to tar 8 <sup class=\"ref\"><a href=\"#s10\" aria-label=\"source 10\">10</a></sup>; npm 12.2.3 still asks for tar 7 <sup class=\"ref\"><a href=\"#s11\" aria-label=\"source 11\">11</a></sup>, both read 13 December.</p>\n<p><strong>Thursday, automation.</strong> <a href=\"https://hongdam.net/studio/notes/n8n-latest-pulls-3-5-5-one-way-pin-n8n-2/\" rel=\"noopener\">n8n's latest Docker tag now pulls 3.5.5: one way, and with no migration report</a>: a self-hosted n8n 2.x with no version in its Compose file jumps to 3.x on its next pull. Going back takes a backup from before it. The report listing which workflows break shows on 2.x and is gone from 3.5.0. <code>n8nio/n8n:2</code> stays on the 2.x line.</p>\n<p><strong>Friday, models.</strong> <a href=\"https://hongdam.net/studio/notes/thai-tokens-0-96-to-1-52-times-english-qwen-bills-38-more/\" rel=\"noopener\">Thai takes 0.96 to 1.52 times English tokens, not 2.6; Qwen 3.8 still bills 38% more</a>: 480 answers from four Workers AI models, on 20 word problems in both languages. The bill followed the length of the answer, hidden thinking included: a Thai question cost 12% less than English on Gemma 4, 9% more on DeepSeek V4.1 Flash, 38% more on Qwen 3.8.</p>\n<p><strong>Saturday, security.</strong> <a href=\"https://hongdam.net/studio/notes/one-scraper-5727-networks-20-an-hour-stops-1-percent/\" rel=\"noopener\">One scraper came from 5,727 networks; 20 an hour per network would have stopped 1.1%</a>: it asked motdang.net for one page 35,725 times and said it was Chrome. Every request shared one TLS fingerprint (a hash of how a program opens a secure connection) and lacked <code>Sec-Fetch-Mode</code>, a header Chrome sends. The note has a short check for that header, and the two tools that get past it.</p>\n<h2 id=\"five-items-8-to-11-december\">Five items, 8 to 11 December</h2>\n<p><strong>10 December: orjson has no fixed release.</strong> Trail of Bits and OpenAI each found flaws and ran code of their own through them; repeated contact with the maintainer since August brought no fix <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. Versions from 3.10.6 to the latest, 3.13.0, are affected, and older ones may be <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. One flaw mixes up key names: orjson remembers keys by a hash (a number computed from the text) and does not compare the text itself <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. We ran the published example on 13 December 2026, Python 3.13, three runs each. After reading <code>{&quot;admin&quot;:false}</code>, each library read <code>{&quot;group:tkim2bobgfja6gmln7n&quot;:true}</code>:</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Library</th><th scope=\"col\">Answer</th></tr></thead><tbody><tr><th scope=\"row\">orjson 3.13.0</th><td data-h=\"Answer\"><code>{&#x27;admin&#x27;: True}</code></td></tr><tr><th scope=\"row\">Python's own <code>json</code></th><td data-h=\"Answer\"><code>{&#x27;group:tkim2bobgfja6gmln7n&#x27;: True}</code></td></tr><tr><th scope=\"row\">jiter 0.19.0</th><td data-h=\"Answer\"><code>{&#x27;group:tkim2bobgfja6gmln7n&#x27;: True}</code></td></tr><tr><th scope=\"row\">meteorjson 3.13.0</th><td data-h=\"Answer\"><code>{&#x27;group:tkim2bobgfja6gmln7n&#x27;: True}</code></td></tr></tbody></table></div>\n<p>Trail of Bits recommends <code>json</code> or jiter, with meteorjson, its temporary fork, as the stopgap until 31 May 2027 <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. To see whether a project has orjson, and which package brought it:</p>\n<div class=\"code\"><pre data-lang=\"bash\"><code>python3 -m pip show orjson | grep -E &quot;Version|Required-by&quot;</code></pre></div>\n<p><strong>9 December: the Node.js fixes are out.</strong> Versions 26.15.0, 24.24.0 and 22.24.0 fix four high-severity flaws <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. One concerns an app that accepts a public key from a stranger: a key marked as encrypted makes Node stop and wait for a password, freezing the whole process <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. We fed such a key to Node 24.23.0 in a terminal: three runs of three printed <code>Enter PEM pass phrase:</code> and were still stuck when we ended them at 10 seconds. Node 24.24.0 returned an error at once, three of three. Node's notice says a process started with an idle input pipe hangs too <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>; on our Mac, 24.23.0 returned an error in that setup. Another of the four lets a visitor crash a server that sends files with HTTP/2's <code>respondWithFD()</code> <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. <code>node -v</code> shows the version; the fix needs a redeploy where a Dockerfile or host setting pins it.</p>\n<p><strong>11 December: Vercel requires two-factor authentication by 20 January 2027.</strong> Each account needs an authenticator app, the kind that shows a six-digit code <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>. A passkey alone does not meet the rule <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup>. The requirement arrives in stages before the deadline, Enterprise teams first, and an account without the app then loses the dashboard, the command line and the API until it is set up <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>. The API part reaches automation: Vercel asks teams to find accounts whose personal tokens run deploy scripts and set up the app on those too <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>. A shared \"deploy\" login that nobody opens is the one to look for.</p>\n<p><strong>8 December: R2 storage goes up 23%.</strong> Cloudflare's file storage moves from US$0.015 to US$0.0185 per GB-month in the Standard class <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. Subscriptions started on or after 1 January 2027 pay it from the first day; existing pay-as-you-go ones from 15 March 2027 <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. Downloads stay free, and request prices and Infrequent Access storage (US$0.01, plus US$0.01 per GB read) do not change <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. With the first 10 GB free <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup>, 1,000 GB goes from US$14.85 to US$18.32 a month.</p>\n<p><strong>11 December: PostgreSQL patches every two months.</strong> From February 2027 the database's minor releases, the ones with bug and security fixes, come on the second Thursday of even-numbered months: 11 February, 8 April, 10 June, 12 August, 14 October and 9 December <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. The project says it fixed more security flaws in the past six months than in the ten years before <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. A minor update needs a restart and no data export <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>. Version 14 left support on 12 November 2026 <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>, so these dates bring it nothing. On a server you run yourself, that is six short restarts to put in the calendar.</p>",
+   "date_published": "2026-12-13T06:00:00+07:00",
+   "tags": [
+    "week"
+   ],
+   "language": "en",
+   "image": "https://hongdam.net/og/studio/n/week-orjson-no-patch-node-fixes-vercel-2fa-r2-price.jpg",
+   "_hongdam": {
+    "title_th": "สรุปสัปดาห์ 7 ธันวาคม: ช่องโหว่ orjson ที่ยังไม่มีแพตช์ Node.js ออกตัวแก้แล้ว และ Vercel บังคับ 2FA ภายใน 20 มกราคม",
+    "summary_th": "ในการทดสอบของเรา คีย์ที่ไม่เกี่ยวข้องตัวเดียวทำให้ orjson ตอบว่า {'admin': True} และยังไม่มีรุ่นที่แก้แล้ว พร้อมแพตช์ Node.js กำหนดเปิด 2FA ของ Vercel ค่าเก็บข้อมูล R2 ที่ขึ้น 23% รอบแพตช์ใหม่ของ PostgreSQL และบันทึกหกชิ้นของสัปดาห์",
+    "sources": [
+     {
+      "t": "Unpatched critical vulnerabilities in orjson · The Trail of Bits Blog, 10 December 2026",
+      "u": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+     },
+     {
+      "t": "orjson · PyPI",
+      "u": "https://pypi.org/project/orjson/"
+     },
+     {
+      "t": "Wednesday, December 9, 2026 Security Releases · Node.js",
+      "u": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+     },
+     {
+      "t": "Two-factor authentication required for all Vercel accounts by January 20, 2027 · Vercel changelog",
+      "u": "https://vercel.com/changelog/two-factor-authentication-required-for-all-vercel-accounts-by-january-20-2027"
+     },
+     {
+      "t": "Two-factor Authentication · Vercel docs",
+      "u": "https://vercel.com/docs/two-factor-authentication"
+     },
+     {
+      "t": "Updates to R2 pricing in 2027 · Cloudflare changelog, 8 December 2026",
+      "u": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/"
+     },
+     {
+      "t": "Pricing · Cloudflare R2 docs",
+      "u": "https://developers.cloudflare.com/r2/pricing/"
+     },
+     {
+      "t": "Changes to the PostgreSQL Minor Release Schedule · PostgreSQL, 11 December 2026",
+      "u": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/"
+     },
+     {
+      "t": "Versioning Policy · PostgreSQL",
+      "u": "https://www.postgresql.org/support/versioning/"
+     },
+     {
+      "t": "node-gyp · npm",
+      "u": "https://www.npmjs.com/package/node-gyp"
+     },
+     {
+      "t": "npm · npm",
+      "u": "https://www.npmjs.com/package/npm"
+     }
+    ]
+   }
+  },
+  {
    "id": "https://hongdam.net/studio/notes/one-scraper-5727-networks-20-an-hour-stops-1-percent/",
    "url": "https://hongdam.net/studio/notes/one-scraper-5727-networks-20-an-hour-stops-1-percent/",
    "title": "One scraper came from 5,727 networks; 20 an hour per network would have stopped 1.1%",
@@ -1525,109 +1588,6 @@
      {
       "t": "README · motdang/traffic-eye",
       "u": "https://github.com/motdang/traffic-eye/blob/main/README.md"
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://hongdam.net/studio/notes/llama-cpp-1-0-0-removed-calls-fp8-kv-cache/",
-   "url": "https://hongdam.net/studio/notes/llama-cpp-1-0-0-removed-calls-fp8-kv-cache/",
-   "title": "llama.cpp 1.0.0: 36 deprecated calls removed, --defrag-thold gone, FP8 KV cache on CUDA",
-   "summary": "Out 13 November 2026, 10:20 UTC. Code on the old names stops compiling, a preset with defrag-thold stops the router, and -ctk f8_e4m3 halves the KV cache on NVIDIA GPUs. Homebrew still gives 0.9.0.",
-   "content_html": "<p>llama.cpp, the program that runs open-weight language models on your own computer, published version 1.0.0 on 13 November 2026 at 10:20 UTC <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. The release page itself says one line, that a new version is out, with a note promising more at 15:00 CET; the notes are in the pull request that bumped the version, merged at 09:06 UTC <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. It is the first major version, and under the versioning rules proposed in the project's own discussion a major number means a break in the public library interface or the server's inference endpoints <sup class=\"ref\"><a href=\"#s19\" aria-label=\"source 19\">19</a></sup>. Both happen here.</p>\n<h2 id=\"36-functions-and-one-flag-are-gone-from-the-head\">36 functions and one flag are gone from the header</h2>\n<p>The notes list the removal of <code>llama_set_warmup</code>, 35 deprecated functions, the <code>defrag_thold</code> field of the context parameters and the <code>--defrag-thold</code> command-line option <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup><sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. We read the two tagged headers on 13 November 2026: <code>llama.h</code> at v0.9.0 marks 36 functions <code>DEPRECATED</code> <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>; at v1.0.0 none is marked and none of the 36 is declared <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup>. A deprecated function is one that still works but carries a warning naming its replacement; since 1.0.0 the compiler reports the old name as undeclared instead.</p>\n<p>The 36 fall into five families, each with the replacement the v0.9.0 header names <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>:</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Removed, v0.9.0 header</th><th scope=\"col\">Replacement</th></tr></thead><tbody><tr><th scope=\"row\"><code>llama_load_model_from_file</code>, <code>llama_free_model</code>, <code>llama_new_context_with_model</code></th><td data-h=\"Replacement\"><code>llama_model_load_from_file</code>, <code>llama_model_free</code>, <code>llama_init_from_model</code></td></tr><tr><th scope=\"row\"><code>llama_n_ctx_train</code>, <code>llama_n_embd</code>, <code>llama_n_layer</code>, <code>llama_n_head</code>, <code>llama_n_vocab</code></th><td data-h=\"Replacement\"><code>llama_model_n_ctx_train</code>, <code>llama_model_n_embd</code>, <code>llama_model_n_layer</code>, <code>llama_model_n_head</code>, <code>llama_vocab_n_tokens</code></td></tr><tr><th scope=\"row\"><code>llama_get_state_size</code>, <code>llama_copy_state_data</code>, <code>llama_set_state_data</code>, <code>llama_load_session_file</code>, <code>llama_save_session_file</code></th><td data-h=\"Replacement\"><code>llama_state_get_size</code>, <code>llama_state_get_data</code>, <code>llama_state_set_data</code>, <code>llama_state_load_file</code>, <code>llama_state_save_file</code></td></tr><tr><th scope=\"row\"><code>llama_token_get_text</code>, <code>llama_token_get_score</code>, <code>llama_token_get_attr</code>, <code>llama_token_is_eog</code>, <code>llama_token_is_control</code>, <code>llama_token_bos</code>, <code>llama_token_eos</code>, <code>llama_token_eot</code>, <code>llama_token_cls</code>, <code>llama_token_sep</code>, <code>llama_token_nl</code>, <code>llama_token_pad</code>, <code>llama_add_bos_token</code>, <code>llama_add_eos_token</code>, the six <code>llama_token_fim_*</code>, <code>llama_vocab_cls</code></th><td data-h=\"Replacement\">the same name with <code>llama_vocab_</code> in place of <code>llama_token_</code>; <code>llama_vocab_get_add_bos</code>, <code>llama_vocab_get_add_eos</code></td></tr><tr><th scope=\"row\"><code>llama_set_warmup</code>, <code>llama_sampler_init_grammar_lazy</code></th><td data-h=\"Replacement\">warm-up runs in your own code; <code>llama_sampler_init_grammar_lazy_patterns</code></td></tr></tbody></table></div>\n<p>One grep finds every one of them in a code base:</p>\n<div class=\"code\"><pre data-lang=\"sh\"><code>grep -rnE &#x27;llama_(load_model_from_file|free_model|new_context_with_model|n_(ctx_train|embd|layer|head|vocab)|(get_state_size|copy_state_data|set_state_data|load_session_file|save_session_file)|token_(get_text|get_score|get_attr|is_eog|is_control|bos|eos|eot|cls|sep|nl|pad|fim_(pre|suf|mid|pad|rep|sep))|add_(bos|eos)_token|vocab_cls|set_warmup|sampler_init_grammar_lazy)\\s*\\(&#x27; .</code></pre></div>\n<p>The same change promotes the NextN and speculative-decoding functions, 18 of them, from the private <code>llama-ext.h</code> into <code>llama.h</code>, and renames <code>llama_set_embd_state_src</code> to <code>llama_set_ctx_state_src</code> <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup><sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. Speculative decoding is the trick of letting a small draft model guess several tokens that the big model then checks in one pass.</p>\n<p><code>--defrag-thold</code> matters beyond C code. The server's router rejects a key it does not know in a <code>--models-preset</code> file, so a preset that still sets <code>defrag-thold</code> stops the router at start-up with an \"option not recognized\" error, as a comment on the pull request reports <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>.</p>\n<p>What stays: the <code>llama_batch</code> family. The v1.0.0 header still declares <code>llama_batch_init</code>, <code>llama_batch_get_one</code>, <code>llama_decode</code> and <code>llama_encode</code> next to the newer <code>llama_batch_ext</code> calls <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup>. A migration guide for it is an open pull request, and a reviewer there asked for a deprecation period before any removal <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>.</p>\n<h2 id=\"who-is-on-the-old-header-today\">Who is on the old header today</h2>\n<p>Anything compiled against <code>llama.h</code> by its old names: a C or C++ app, a Go, Rust, Dart or Swift binding, or a Python wheel that bundles the library. llama-cpp-python's newest wheel is 0.3.36 of 1 October 2026 <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup>, and its main branch pins llama.cpp at a commit of 8 November 2026, four days before the prune merged <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>, so it builds and runs today; the break arrives the day it moves its pin. Homebrew's formula is at 0.9.0 on 13 November 2026 <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>, which is the version <code>brew install llama.cpp</code> gives.</p>\n<h2 id=\"fp8-kv-cache-8-bits-a-value-the-same-perplexity-\">FP8 KV cache: 8 bits a value, the same perplexity as 8-bit blocks, CUDA for now</h2>\n<p>The KV cache is the model's memory of the conversation so far, so that each new token is compared against the old ones without rereading them; at long contexts it is the biggest thing in the GPU after the weights. Version 1.0.0 adds an FP8 cache, chosen with <code>-ctk f8_e4m3 -ctv f8_e4m3</code>, with optional static per-tensor scales <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup><sup class=\"ref\"><a href=\"#s10\" aria-label=\"source 10\">10</a></sup>. FP8 E4M3 is an 8-bit floating-point number with one sign bit, four exponent bits and three bits of mantissa. The list of cache types in <code>common/arg.cpp</code> at v1.0.0 now reads f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0 and q5_1 <sup class=\"ref\"><a href=\"#s12\" aria-label=\"source 12\">12</a></sup>.</p>\n<figure class=\"chart\"><table><caption>Bits per cached value <span class=\"lo\">· lower is better</span></caption><tbody><tr><th scope=\"row\">f16</th><td><span class=\"bar\" style=\"--w:100.0%\"></span><span class=\"v\">16 bits</span></td></tr><tr><th scope=\"row\">q8_0</th><td><span class=\"bar\" style=\"--w:53.1%\"></span><span class=\"v\">8.5 bits</span></td></tr><tr><th scope=\"row\">f8_e4m3</th><td><span class=\"bar\" style=\"--w:50.0%\"></span><span class=\"v\">8 bits</span></td></tr><tr><th scope=\"row\">q4_0</th><td><span class=\"bar\" style=\"--w:28.1%\"></span><span class=\"v\">4.5 bits</span></td></tr></tbody></table><figcaption>From the block definitions in ggml-common.h at v1.0.0: q8_0 and q4_0 store a 16-bit scale per block of 32 values, half a bit each. f8_e4m3 stores one byte per value and no block scale.</figcaption></figure>\n<p>The <code>q8_0</code> block is 32 signed bytes and one 16-bit scale, 8.5 bits a value; <code>q4_0</code> is 32 four-bit values and the same scale, 4.5 bits <sup class=\"ref\"><a href=\"#s13\" aria-label=\"source 13\">13</a></sup>. So FP8 saves 6% over <code>q8_0</code> and half over <code>f16</code>, and what it buys is a format the GPU's tensor cores read directly rather than one the kernel has to decode first. The CUDA kernels came in on 11 November 2026, tested on an RTX PRO 4500, a Blackwell card <sup class=\"ref\"><a href=\"#s11\" aria-label=\"source 11\">11</a></sup>. The author's quality table on that pull request, Wikitext-2 perplexity, where lower means the model predicts text better <sup class=\"ref\"><a href=\"#s11\" aria-label=\"source 11\">11</a></sup>:</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Model, 11 November 2026</th><th scope=\"col\">BF16 cache</th><th scope=\"col\">q8_0 cache</th><th scope=\"col\">FP8 E4M3 cache</th></tr></thead><tbody><tr><th scope=\"row\">NVFP4_fp8</th><td data-h=\"BF16 cache\">5.4527</td><td data-h=\"q8_0 cache\">5.4491</td><td data-h=\"FP8 E4M3 cache\">5.4550</td></tr><tr><th scope=\"row\">NVFP4_fp8_q8</th><td data-h=\"BF16 cache\">5.4727</td><td data-h=\"q8_0 cache\">5.4641</td><td data-h=\"FP8 E4M3 cache\">5.4812</td></tr></tbody></table></div>\n<p>The three columns sit within 0.02 of each other. The notes name FP8 kernels for CUDA and say nothing about FP8 on Metal, Apple's GPU, so what <code>-ctk f8_e4m3</code> does on a Mac is not in the release notes and not measured here. For an NVIDIA box serving long contexts, the move is one flag, and the memory comes back at the next restart.</p>\n<h2 id=\"the-server-refuses-more-by-default\">The server refuses more by default</h2>\n<p>Four changes land for <code>llama-server</code>, the HTTP server most apps talk to <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>:</p>\n<ul><li>With <code>--tools</code> or <code>--agent</code>, the web UI works on localhost by name or by its loopback number; any other host name on a loopback connection gets a 403. Behind a reverse proxy, <code>--agent</code> now needs <code>--cors-origins</code> set to the public origin, or the UI gets a 403. The fix closes DNS rebinding, where a page whose host name resolves to the loopback address could call <code>/tools</code> on a local server <sup class=\"ref\"><a href=\"#s14\" aria-label=\"source 14\">14</a></sup>.</li><li>Tools or MCP on a <code>--host</code> that is not loopback, with no API key, refuse to start unless <code>--allow-unauthenticated-tools</code> is passed <sup class=\"ref\"><a href=\"#s15\" aria-label=\"source 15\">15</a></sup>.</li><li>The CORS proxy no longer reaches local addresses at all, and a media URL on the LAN, a photo on a NAS for instance, needs <code>--media-allow-private-urls</code> <sup class=\"ref\"><a href=\"#s16\" aria-label=\"source 16\">16</a></sup>.</li><li><code>HF_TOKEN</code> goes only to huggingface.co hosts; a <code>--model-url</code> elsewhere no longer carries it, and <code>MODEL_ENDPOINT</code> is the explicit way to trust another host <sup class=\"ref\"><a href=\"#s17\" aria-label=\"source 17\">17</a></sup>.</li></ul>\n<h2 id=\"a-cache-for-mixture-of-experts-models-with-one-g\">A cache for mixture-of-experts models with one GPU</h2>\n<p>A mixture-of-experts model uses a small part of itself for each token. When the experts do not fit in the GPU, 1.0.0 leaves them in system RAM, caches some on the GPU, and computes a share of the misses on the CPU instead of copying them over, set with <code>--moe-cache-mib</code> and <code>--moe-cache-cpu-share</code>; <code>scripts/moe-cache-tune.py</code> runs the server at several settings and prints the ones that fit the machine <sup class=\"ref\"><a href=\"#s18\" aria-label=\"source 18\">18</a></sup>. The author's desktop example in the description runs at about 24 tokens a second with a 6,464 MiB cache and no CPU share, and at 83 with the recommended 24,000 MiB cache <sup class=\"ref\"><a href=\"#s18\" aria-label=\"source 18\">18</a></sup>; commenters with other cards report smaller gains, and some report that a high CPU share slows a machine with slow RAM, so the script's numbers for your own box are the ones that count.</p>\n<h2 id=\"getting-it\">Getting it</h2>\n<p>The release page links the nightly build b12359 for binaries; the macOS arm64 archive is 16.9 MB <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. From source: clone, <code>cmake -B build</code>, <code>cmake --build build --config Release</code>, with Metal on by default on a Mac <sup class=\"ref\"><a href=\"#s20\" aria-label=\"source 20\">20</a></sup>. The project's versioning discussion of 7 August 2026 describes weekly releases and semantic versioning, under which the next break of this size is a 2.0.0 <sup class=\"ref\"><a href=\"#s19\" aria-label=\"source 19\">19</a></sup>. Hongdam installs a local model and the server on a customer's own computer and pins the version that was tested <sup class=\"ref\"><a href=\"#s21\" aria-label=\"source 21\">21</a></sup>.</p>",
-   "date_published": "2026-11-13T06:00:00+07:00",
-   "tags": [
-    "models"
-   ],
-   "language": "en",
-   "image": "https://hongdam.net/og/studio/n/llama-cpp-1-0-0-removed-calls-fp8-kv-cache.jpg",
-   "_hongdam": {
-    "title_th": "llama.cpp 1.0.0: ตัดฟังก์ชันเก่า 36 ตัว ถอด --defrag-thold และเพิ่ม KV cache แบบ FP8 บน CUDA",
-    "summary_th": "ออกวันที่ 13 พฤศจิกายน 2569 เวลา 10:20 UTC โค้ดที่เรียกชื่อฟังก์ชันเก่าจะคอมไพล์ไม่ผ่าน พรีเซ็ตเซิร์ฟเวอร์ที่ยังมี defrag-thold จะทำให้ router ไม่สตาร์ต และ -ctk f8_e4m3 ลดขนาด KV cache ลงครึ่งหนึ่งบนการ์ด NVIDIA ส่วน Homebrew ยังให้เวอร์ชัน 0.9.0",
-    "sources": [
-     {
-      "t": "Release v1.0.0 · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0"
-     },
-     {
-      "t": "llama.cpp : bump version to 1.0.0 (#32190) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/32190"
-     },
-     {
-      "t": "llama : prune (#30565) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/30565"
-     },
-     {
-      "t": "include/llama.h at v0.9.0 · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/blob/v0.9.0/include/llama.h"
-     },
-     {
-      "t": "include/llama.h at v1.0.0 · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/blob/v1.0.0/include/llama.h"
-     },
-     {
-      "t": "docs: add migration guide for llama_batch (#32163) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/32163"
-     },
-     {
-      "t": "llama-cpp-python · PyPI",
-      "u": "https://pypi.org/project/llama-cpp-python/"
-     },
-     {
-      "t": "vendor · abetlen/llama-cpp-python",
-      "u": "https://github.com/abetlen/llama-cpp-python/tree/main/vendor"
-     },
-     {
-      "t": "llama.cpp · Homebrew Formulae",
-      "u": "https://formulae.brew.sh/formula/llama.cpp"
-     },
-     {
-      "t": "Add FP8 KV-cache support (#28392) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/28392"
-     },
-     {
-      "t": "CUDA: Add OCP FP8 support (#28413) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/28413"
-     },
-     {
-      "t": "common/arg.cpp at v1.0.0 · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/blob/v1.0.0/common/arg.cpp"
-     },
-     {
-      "t": "ggml/src/ggml-common.h at v1.0.0 · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/blob/v1.0.0/ggml/src/ggml-common.h"
-     },
-     {
-      "t": "server: fix --cors-origins handling + protect against DNS rebinding (#32098) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/32098"
-     },
-     {
-      "t": "server: explicit opt-in tools via non-loopback addr, check cors host port (#32113) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/32113"
-     },
-     {
-      "t": "server: disallow reaching local addresses from CORS proxy and media URLs (#32115) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/32115"
-     },
-     {
-      "t": "common : restrict HF token to huggingface.co hosts (#31730) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/31730"
-     },
-     {
-      "t": "llama_moe_cache: run missed experts on CPU, add tuning script (#30966) · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/pull/30966"
-     },
-     {
-      "t": "Releases and versioning of ggml-org projects · ggml-org/ggml discussion #1579",
-      "u": "https://github.com/ggml-org/ggml/discussions/1579"
-     },
-     {
-      "t": "Build llama.cpp locally · docs/build.md · ggml-org/llama.cpp",
-      "u": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md"
-     },
-     {
-      "t": "Buy · Hongdam",
-      "u": "https://hongdam.net/buy/?c=ai-own"
      }
     ]
    }
