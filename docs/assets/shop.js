@@ -732,6 +732,12 @@ async function startBuy() {
   if (P.get('ref') && P.get('pp')) { await cardBack(root, P); return null }
   if (P.get('ref')) { await track(root, P.get('ref')); return null }
   const card = (await cardsP).find((c) => c.id === P.get('c'))
+  // no service in the address: everything that can be bought, with its price
+  if (!P.get('c')) {
+    root.innerHTML = `<h1>${esc(T.choose)}</h1><ul class="buylist">${(await cardsP).filter((c) => c.act === 'buy').map((c) =>
+      `<li><a href="?c=${encodeURIComponent(c.id)}">${esc(c.n)}</a> <span>${c.ph || ''}</span></li>`).join('')}</ul>`
+    glyphs('front'); return null
+  }
   if (!card || card.act !== 'buy') { root.innerHTML = `<p>${esc(T.nocard)}</p><p><a class="btn" href="${esc(D.home)}">${esc(T.home)}</a></p>`; glyphs('front'); return null }
   document.body.style.setProperty('--line', `var(--c-${card.cat})`)
   let opt = card.opts.find((o) => o.id === P.get('o')) || card.opts[0]

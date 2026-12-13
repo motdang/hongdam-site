@@ -173,3 +173,12 @@ console.log('buy ok')
   kv.clear()
   assert.equal((await get(['HD-AAAAA2', 'file'])).status, 503)
 }
+
+// POP Capture set-up can be bought at the posted US$999, half now (the Labs shop sends buyers here)
+{
+  const q = quote('pop-capture', 'pop-capture-setup', 1, false, {})
+  assert.equal(q.total, 999)
+  assert.equal(q.cur, 'USD')
+  assert.ok(q.due < q.total)
+  console.log('ok pop-capture set-up is on sale')
+}
