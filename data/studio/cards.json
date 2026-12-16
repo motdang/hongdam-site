@@ -29,6 +29,20 @@
   "hash": "4aecbf3521"
  },
  {
+  "out": "og/studio/n/node-26-lts-needs-libatomic-self-hosted-runners-2-339",
+  "kicker": "Hongdam Studio · Automation · 17 December 2026",
+  "title": "Node 26 needs libatomic",
+  "th": "lts/* ใน setup-node ตอนนี้ได้ Node 26 ซึ่งรันไม่ขึ้นบน self-hosted runner ที่ไม่มี libatomic",
+  "sub": "Self-hosted GitHub runners, measured 17 December",
+  "line": [
+   "gears",
+   "robot",
+   "done"
+  ],
+  "hue": 225,
+  "hash": "bf4ab23cb2"
+ },
+ {
   "out": "og/studio/n/convex-auth-0-0-99-audits-clean-two-critical-fixes-missing",
   "kicker": "Hongdam Studio · Security · 16 December 2026",
   "title": "Convex Auth: audit says clean, it isn't",
