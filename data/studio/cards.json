@@ -29,6 +29,20 @@
   "hash": "4aecbf3521"
  },
  {
+  "out": "og/studio/n/convex-auth-0-0-99-audits-clean-two-critical-fixes-missing",
+  "kicker": "Hongdam Studio · Security · 16 December 2026",
+  "title": "Convex Auth: audit says clean, it isn't",
+  "th": "Convex Auth: npm audit บอกว่า 0.0.99 ไม่มีช่องโหว่ แต่ 0.0.100 ยังแก้ช่องโหว่ยึดบัญชีระดับวิกฤตอีกสองรายการ",
+  "sub": "0.0.100 fixes two critical takeovers npm audit does not list",
+  "line": [
+   "error",
+   "wrench",
+   "lock"
+  ],
+  "hue": 292,
+  "hash": "94b27f4299"
+ },
+ {
   "out": "og/studio/n/supabase-redeploy-skips-updates-66-percent-unpinned",
   "kicker": "Hongdam Studio · Last mile · 15 December 2026",
   "title": "Same code, same old packages",
