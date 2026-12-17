@@ -668,6 +668,7 @@ Prices are the prices in Hongdam's shop and change when the shop changes them.
 Notes on our work, newest first: https://hongdam.net/studio/notes/ · Atom https://hongdam.net/studio/feed.xml ·
 JSON Feed https://hongdam.net/studio/feed.json. A note lists its sources at the end.
 
+- 2026-12-17 · lts/* now installs Node 26, which fails on self-hosted runners that lack libatomic — https://hongdam.net/studio/notes/node-26-lts-needs-libatomic-self-hosted-runners-2-339/
 - 2026-12-16 · Convex Auth: npm audit passes 0.0.99, but 0.0.100 fixes two more critical takeovers — https://hongdam.net/studio/notes/convex-auth-0-0-99-audits-clean-two-critical-fixes-missing/
 - 2026-12-15 · Supabase skips unchanged redeploys; 66% of functions we read have unpinned packages — https://hongdam.net/studio/notes/supabase-redeploy-skips-updates-66-percent-unpinned/
 - 2026-12-13 · The week: orjson flaws with no patch, Node.js fixes out, Vercel 2FA by 20 January — https://hongdam.net/studio/notes/week-orjson-no-patch-node-fixes-vercel-2fa-r2-price/
@@ -679,7 +680,6 @@ JSON Feed https://hongdam.net/studio/feed.json. A note lists its sources at the 
 - 2026-12-07 · Qwen4-35B-A3B is 57B parameters; 11.5 GB of its 4-bit file can stay on disk — https://hongdam.net/studio/notes/qwen4-35b-a3b-is-57b-on-disk-ngram-table-11-gb/
 - 2026-12-06 · The week: Node.js fixes on 9 December, eight-hour GitHub tokens, an R2 bandwidth limit — https://hongdam.net/studio/notes/week-node-security-9-december-github-tokens-r2-limit/
 - 2026-12-05 · NASA's free rain map runs six hours behind; a missing frame still answers 200 — https://hongdam.net/studio/notes/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200/
-- 2026-12-04 · When to stop asking a model again: 238 calls instead of 400, and 2 wrong answers passed — https://hongdam.net/studio/notes/vote-stopping-rule-7-calls-certified-wrong-twice/
 
 ## The work
 
