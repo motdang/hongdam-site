@@ -15,6 +15,73 @@
  ],
  "items": [
   {
+   "id": "https://hongdam.net/studio/notes/week-node-26-json-parse-next-16-5-2-webpack-ends/",
+   "url": "https://hongdam.net/studio/notes/week-node-26-json-parse-next-16-5-2-webpack-ends/",
+   "title": "The week: Node 26.15.1 fixes a JSON.parse flaw, Next.js patch out, webpack ends in 17",
+   "summary": "Node.js 26.15.1 fixes a critical JSON.parse flaw; GitHub's hosted runners still cache 26.15.0 or older. Plus the Next.js patch at 4% of downloads, webpack's end, Vercel Schedules, GitHub Apps without a stored key, and five notes.",
+   "content_html": "<p>Node.js 26.15.1, released Thursday 17 December, fixes a critical flaw in <code>JSON.parse()</code>, the function that reads JSON, the format most apps receive their data in <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. A stranger who can send JSON to an app on Node 26 can crash it, and the Node.js team reproduced an exploit that ran code on the server <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. Node 24 and 22 are not affected <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. That leads the five outside items. First, the week's five notes.</p>\n<h2 id=\"five-notes-15-to-19-december\">Five notes, 15 to 19 December</h2>\n<p><strong>Tuesday, last-mile.</strong> <a href=\"https://hongdam.net/studio/notes/supabase-redeploy-skips-updates-66-percent-unpinned/\" rel=\"noopener\">Supabase skips unchanged redeploys; 66% of functions we read have unpinned packages</a>: since 14 December, deploying an edge function again with the same code leaves its old packages in place, security fixes included. Of 442 public functions, 292 import a package without an exact version. The note has a search command for them and the <code>forceBundle=true</code> parameter.</p>\n<p><strong>Wednesday, security.</strong> <a href=\"https://hongdam.net/studio/notes/convex-auth-0-0-99-audits-clean-two-critical-fixes-missing/\" rel=\"noopener\">Convex Auth: npm audit passes 0.0.99, but 0.0.100 fixes two more critical takeovers</a>: three advisories sat on the project's own page and not in the database <code>npm audit</code> reads. On 20 December GitHub's global advisory API still answers 404 for all three <sup class=\"ref\"><a href=\"#s11\" aria-label=\"source 11\">11</a></sup>.</p>\n<p><strong>Thursday, automation.</strong> <a href=\"https://hongdam.net/studio/notes/node-26-lts-needs-libatomic-self-hosted-runners-2-339/\" rel=\"noopener\">lts/* now installs Node 26, which fails on self-hosted runners that lack libatomic</a>: Node 25 and 26 load a system library that Node 24 does not. On 20 December GitHub's service still offers runner 2.338.2 for download; 2.339.1 remains the newest release <sup class=\"ref\"><a href=\"#s12\" aria-label=\"source 12\">12</a></sup>. The same alias matters for this week's lead item, below.</p>\n<p><strong>Friday, models.</strong> <a href=\"https://hongdam.net/studio/notes/transcribe-2-nano-hears-thai-as-chinese-a-score-flags-it/\" rel=\"noopener\">Cohere's open Transcribe 2 Nano hears Thai as Chinese; its own score flags all 8 clips</a>: the 450M speech model ran 36 times faster than real time on a 2022 Mac and matched its card on 28 of 28 clips. Thai is not among its 14 languages; it returned Chinese or Vietnamese with no error. A confidence score the model already computes separated every Thai clip from every supported one.</p>\n<p><strong>Saturday, automation.</strong> <a href=\"https://hongdam.net/studio/notes/ai-crawlers-402-price-none-paid-bytespider-retries/\" rel=\"noopener\">44,158 price tags to five AI crawlers: none offered to pay, Bytespider asked again</a>: for 14 days motdang.net answered AI training crawlers with 402 Payment Required and a price on one page in ten. GPTBot and ClaudeBot moved on. Bytespider asked again for 46% of the refusals within ten minutes.</p>\n<h2 id=\"five-items-15-to-18-december\">Five items, 15 to 18 December</h2>\n<p><strong>17 December: Node.js 26.15.1 fixes memory corruption in JSON.parse.</strong> The flaw, CVE-2026-143945, is in V8, the JavaScript engine inside Node, and affects every 26.x release up to 26.15.0 <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. A deeply nested, malformed document makes <code>JSON.parse()</code> throw its usual error and leave the process running with corrupted memory; wrapping the call in <code>try/catch</code> changes nothing <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. The exploit the team received needed three things: an endpoint that sends the parsed JSON back, the exact Node binary it was written for, and no reverse proxy (a web server such as nginx in front of the app) <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. Apps outside those conditions can still be crashed <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>.</p>\n<p><code>node --version</code> shows what runs. We read where a Node 26 comes from on 20 December 2026:</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Node 26 it gives</th></tr></thead><tbody><tr><th scope=\"row\">Docker <code>node:26</code>, <code>node:lts</code></th><td data-h=\"Node 26 it gives\">26.15.1 (same digest as <code>node:26.15.1</code>) <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup></td></tr><tr><th scope=\"row\">Docker <code>node:26-alpine</code>, <code>node:26-slim</code></th><td data-h=\"Node 26 it gives\">26.15.1 <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup></td></tr><tr><th scope=\"row\">GitHub hosted runner, Ubuntu 26.04 image 20261214.36.1, cached</th><td data-h=\"Node 26 it gives\">26.15.0 <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup></td></tr><tr><th scope=\"row\">GitHub hosted runner, Ubuntu 24.04 image 20261129.29.1, cached</th><td data-h=\"Node 26 it gives\">26.13.1 <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup></td></tr></tbody></table></div>\n<p>A container image built before 17 December still has the old Node inside it. <code>docker build --pull</code> fetches the current base, and <code>docker run --rm your-image node --version</code> prints the result.</p>\n<p>In GitHub Actions, <code>setup-node</code> looks in the runner's cache first and downloads only when nothing there matches; that is its default, <code>check-latest: false</code> <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. By its code, <code>lts/*</code> becomes \"26\", and a cached 26.15.0 matches. We read the lists and the code and did not run a job. This asks for the newest 26.x:</p>\n<div class=\"code\"><pre data-lang=\"yaml\"><code>- uses: actions/setup-node@v7\n  with:\n    node-version: 26\n    check-latest: true</code></pre></div>\n<p><strong>15 December: the Next.js patch is out, on 16.5.2 and 15.5.31.</strong> It fixes eight flaws, five rated high <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. In one, a Server Action (a server function a page calls) that redirects twice can pass platform credentials to an attacker's site; in two more, a crafted TIFF or PNG stops Image Optimization <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. The announcement two weeks earlier counted ten. Two were ways around Proxy, the file once called middleware, and Next.js no longer counts those as vulnerabilities: \"Proxy is not an authorization boundary\" <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. An app that checks logins only there has those two still open, and the fix is a check in the page, action or route that reads the data <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>.</p>\n<p>npm's count for the last week, read 20 December 2026, is 96.2 million downloads of <code>next</code> <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup>:</p>\n<figure class=\"chart\"><table><caption>next downloads by version, last week</caption><tbody><tr><th scope=\"row\">16.4.x</th><td><span class=\"bar\" style=\"--w:100.0%\"></span><span class=\"v\">40.4%</span></td></tr><tr><th scope=\"row\">16.0 to 16.3</th><td><span class=\"bar\" style=\"--w:42.3%\"></span><span class=\"v\">17.1%</span></td></tr><tr><th scope=\"row\">16.5.0 and 16.5.1</th><td><span class=\"bar\" style=\"--w:40.1%\"></span><span class=\"v\">16.2%</span></td></tr><tr><th scope=\"row\">15.5.30 and older 15.5</th><td><span class=\"bar\" style=\"--w:36.4%\"></span><span class=\"v\">14.7%</span></td></tr><tr><th scope=\"row\">14 and older</th><td><span class=\"bar\" style=\"--w:13.6%\"></span><span class=\"v\">5.5%</span></td></tr><tr><th scope=\"row\">16.5.2 and 16.5.3 (patched)</th><td><span class=\"bar\" style=\"--w:8.2%\"></span><span class=\"v\">3.3%</span></td></tr><tr><th scope=\"row\">15.0 to 15.4</th><td><span class=\"bar\" style=\"--w:4.0%\"></span><span class=\"v\">1.6%</span></td></tr><tr><th scope=\"row\">15.5.31 (patched)</th><td><span class=\"bar\" style=\"--w:1.7%\"></span><span class=\"v\">0.7%</span></td></tr></tbody></table><figcaption>npm download counts by version, read 20 December 2026. The patched versions were out for about four of the seven days.</figcaption></figure>\n<p>The two patched lines add up to 4.0%. The 16.4 line, the largest, gets no fix; <code>npm install next@16.5.2</code> moves it <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>.</p>\n<p><strong>16 December: Next.js 17 removes webpack.</strong> Webpack is the bundler, the program that packs an app's files for the browser. Next.js 17, due in early 2027, ships with Turbopack only <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. Next.js 16 gets security fixes for at least 18 months after 17 ships, through late 2028 <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. Vercel says 90.4% of Next.js 16 production builds already run on Turbopack, and that more than half of the remaining development sessions have no custom webpack configuration <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. For those, removing <code>--webpack</code> from the scripts in <code>package.json</code> on 16.5 is the whole move <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. A project with a <code>webpack</code> function in <code>next.config.js</code> has loaders or plugins to map, and a migration guide covers them <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>.</p>\n<p><strong>17 December: Vercel Cron Jobs become Schedules.</strong> Existing jobs move automatically after 30 June 2027, and the <code>crons</code> list in <code>vercel.json</code> goes on working <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>. Schedules add a timezone for each job, a run history, pause, and a run-now button <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>. One difference for anyone moving early: a schedule sends POST where a cron job sends GET, so a route that only handles GET needs <code>&quot;requestMethod&quot;: &quot;GET&quot;</code> in its entry <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>. On the Hobby plan, runs past 5,000 a month are skipped for the rest of the billing period <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>.</p>\n<p><strong>18 December: a GitHub App can trust a workflow, with no private key stored.</strong> A workflow that acts as a GitHub App, to push to another repository for example, has needed the app's private key saved as a secret. In public preview, the workflow's own identity token is exchanged for a short-lived app token <sup class=\"ref\"><a href=\"#s10\" aria-label=\"source 10\">10</a></sup>. It takes <code>actions/create-github-app-token</code> v3.5.0 or later with the <code>client-id</code> and no <code>private-key</code>, the <code>id-token: write</code> permission, and a policy on the app naming one repository, workflow file and branch; an app can have ten policies <sup class=\"ref\"><a href=\"#s10\" aria-label=\"source 10\">10</a></sup>. The preview covers private apps installed on the organisation that owns them <sup class=\"ref\"><a href=\"#s10\" aria-label=\"source 10\">10</a></sup>.</p>",
+   "date_published": "2026-12-20T06:00:00+07:00",
+   "tags": [
+    "week"
+   ],
+   "language": "en",
+   "image": "https://hongdam.net/og/studio/n/week-node-26-json-parse-next-16-5-2-webpack-ends.jpg",
+   "_hongdam": {
+    "title_th": "สรุปสัปดาห์ 14 ธันวาคม: Node.js 26.15.1 แก้ช่องโหว่ระดับวิกฤตใน JSON.parse แพตช์ Next.js ออกแล้ว และ Next.js 17 จะเลิกรองรับ webpack",
+    "summary_th": "Node.js 26.15.1 แก้ช่องโหว่ระดับวิกฤตใน JSON.parse แต่ runner ของ GitHub ยังแคชรุ่น 26.15.0 หรือเก่ากว่า พร้อมแพตช์ Next.js ที่มียอดดาวน์โหลดเพียง 4% กำหนดเลิก webpack ระบบ Schedules ของ Vercel GitHub App ที่ไม่ต้องเก็บ private key และบันทึกห้าชิ้นของสัปดาห์",
+    "sources": [
+     {
+      "t": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse · Node.js",
+      "u": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+     },
+     {
+      "t": "node - Official Image · Docker Hub",
+      "u": "https://hub.docker.com/_/node"
+     },
+     {
+      "t": "setup-node advanced usage · actions/setup-node",
+      "u": "https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md"
+     },
+     {
+      "t": "Ubuntu 26.04 image readme · actions/runner-images",
+      "u": "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md"
+     },
+     {
+      "t": "Ubuntu 24.04 image readme · actions/runner-images",
+      "u": "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md"
+     },
+     {
+      "t": "December 2026 Security Release · Next.js",
+      "u": "https://nextjs.org/blog/december-2026-security-release"
+     },
+     {
+      "t": "next · npm",
+      "u": "https://www.npmjs.com/package/next"
+     },
+     {
+      "t": "Deprecating webpack support as Next.js moves to Turbopack · Next.js",
+      "u": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"
+     },
+     {
+      "t": "Vercel Cron Jobs will migrate to Schedules · Vercel changelog",
+      "u": "https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules"
+     },
+     {
+      "t": "GitHub Apps now trust Actions workflows as credentials · GitHub Changelog",
+      "u": "https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+     },
+     {
+      "t": "Convex Auth v1: Account takeover through verification codes (incomplete fix for GHSA-hmvv-g278-4x95)",
+      "u": "https://github.com/convex/convex-auth/security/advisories/GHSA-jrf4-9rqv-jq54"
+     },
+     {
+      "t": "Releases · actions/runner",
+      "u": "https://github.com/actions/runner/releases"
+     }
+    ]
+   }
+  },
+  {
    "id": "https://hongdam.net/studio/notes/ai-crawlers-402-price-none-paid-bytespider-retries/",
    "url": "https://hongdam.net/studio/notes/ai-crawlers-402-price-none-paid-bytespider-retries/",
    "title": "44,158 price tags to five AI crawlers: none offered to pay, Bytespider asked again",
@@ -1497,57 +1564,6 @@
      {
       "t": "Automation · Hongdam, Chiang Rai",
       "u": "https://hongdam.net/buy/?c=ai-automation"
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://hongdam.net/studio/notes/n8n-global-credential-runs-stop-blanking/",
-   "url": "https://hongdam.net/studio/notes/n8n-global-credential-runs-stop-blanking/",
-   "title": "n8n 2.48.4 and 2.47.7 stop blanking the execution page for a global credential",
-   "summary": "An execution that used a global credential came back as 'Data redacted' with no reveal button, even for the user who ran it. Fixed in 2.48.4 and 2.47.7 on 13 November, 2.49.0 on 17 November.",
-   "content_html": "<p>n8n 2.48.4 and 2.47.7 shipped a single bug fix on 13 November 2026: \"Stop redacting executions that use global credentials\" <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup><sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. The same change landed on master on 10 November <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>; the 2.49.0 pre-release carried it forward on 17 November <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>. One block removed in one file does the work <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup>.</p>\n<h2 id=\"a-redacted-run-that-you-cannot-un-redact\">A redacted run that you cannot un-redact</h2>\n<p>n8n has an execution-data redaction feature. The docs set two triggers: a per-workflow toggle (\"Redact production execution data\" and \"Redact manual execution data\") and an instance-level policy a license can enforce <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. When redaction fires, the execution page shows node names, status and timing, and replaces each payload with a \"Data redacted\" indicator and a shredder icon. A user with <code>execution:reveal</code> — instance owners, admins and project admins by default — can press <strong>Reveal data</strong>, confirm an audit warning, and read the payload for that session <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>.</p>\n<p>There is a second redaction path the docs do not describe: the credential check. When you view an execution, n8n also asks whether you can use every credential the workflow referenced. If you cannot, the payload is blanked and the reveal button is hidden. The PR puts the case plainly <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>:</p>\n<blockquote><p>Redaction hides execution data from a viewer who cannot use a credential that the workflow references.</p></blockquote>\n<p>That check ignored the instance-wide <code>credential:use</code> scope of owners and admins, and it left out global credentials — the kind every user on the installation may use. An execution that touched a global credential came back blanked for every viewer, with no reveal button to recover it.</p>\n<h2 id=\"the-shape-of-the-blank\">The shape of the blank</h2>\n<p>The PR's integration test seeds a project with a credential marked <code>isGlobal: true</code>, runs a workflow that reads it, and views the execution as a plain member <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. Before the fix: <code>redactionInfo</code> was <code>{reason: &#x27;credential_inaccessible&#x27;, canReveal: false}</code> — no payload, no reveal button. After: <code>redactionInfo</code> is <code>undefined</code>, and the JSON output appears as it did on the run itself. A second test covers the opposite case, a non-global credential the member cannot use: redacted as before, reveal still denied.</p>\n<p>The changed file is <code>packages/@n8n/backend-services/src/credentials/credentials-finder.service.ts</code> <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup>. The function at the centre is <code>findCredentialIdsWithScopeForUser</code>, called by three paths that answer \"as if this user had no instance-wide <code>credential:use</code>\": the redaction check, a team-project run check, and a publish check. The diff removes the enclosing <code>if (!options.ignoreGlobalOverride)</code> so the global-credentials lookup runs regardless of that option.</p>\n<div class=\"code\"><pre data-lang=\"diff\"><code>-        // Also include global credentials if scopes allow read-only access.\n-        if (!options.ignoreGlobalOverride) {\n-            if (this.hasGlobalReadOnlyAccess(scopes)) {\n-                const globalIds = await this.credentialAccessRepository.findGlobalProjectCredentialIds(\n-                    credentialIds,\n-                    false,\n-                );\n-                for (const id of globalIds) result.add(id);\n-            } else if (this.hasGlobalConnectAccess(scopes)) {\n-                // ...connect access branch...\n-            }\n-        }\n+        // Also include global credentials if scopes allow read-only access. Every user\n+        // may use a global credential, so this applies even when the instance-wide\n+        // override is ignored.\n+        if (this.hasGlobalReadOnlyAccess(scopes)) {\n+            const globalIds = await this.credentialAccessRepository.findGlobalProjectCredentialIds(\n+                credentialIds,\n+                false,\n+            );\n+            for (const id of globalIds) result.add(id);\n+        } else if (this.hasGlobalConnectAccess(scopes)) {\n+            // ...connect access branch...\n+        }</code></pre></div>\n<p>Measured 19 November 2026 from GitHub's <code>/pulls/43223/files</code> endpoint: +18 and -17 lines in the finder, +27 and -1 in its unit test, +131 and -0 in a new integration test. One block removed; <code>ignoreGlobalOverride</code> no longer suppresses the global-credentials lookup.</p>\n<h2 id=\"which-versions-carry-it\">Which versions carry it</h2>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Release line</th><th scope=\"col\">Version</th><th scope=\"col\">Date</th><th scope=\"col\">PR</th></tr></thead><tbody><tr><th scope=\"row\">master</th><td data-h=\"Version\">the merge on 10 Nov 2026</td><td data-h=\"Date\">10 Nov</td><td data-h=\"PR\">#43223 <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup></td></tr><tr><th scope=\"row\">2.48.x</th><td data-h=\"Version\">2.48.4</td><td data-h=\"Date\">13 Nov</td><td data-h=\"PR\">#43775 <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup></td></tr><tr><th scope=\"row\">2.47.x</th><td data-h=\"Version\">2.47.7</td><td data-h=\"Date\">13 Nov</td><td data-h=\"PR\">#43776 <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup></td></tr><tr><th scope=\"row\">2.49.x pre-release</th><td data-h=\"Version\">2.49.0</td><td data-h=\"Date\">17 Nov</td><td data-h=\"PR\"><sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup></td></tr></tbody></table></div>\n<p>2.48.5 (18 November) and the 2.49.1 beta (18 November) include the same fix with later patches on top <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>.</p>\n<h2 id=\"what-a-viewer-sees-after-upgrading\">What a viewer sees after upgrading</h2>\n<p>An execution whose workflow used a global credential, viewed under the upgraded installation, shows its node payloads with no \"Data redacted\" indicator for viewers with read access to the workflow. An execution that used a credential the viewer cannot use is redacted as before, with the reveal button for admins. The fix narrows what the credential check covers; the per-workflow redaction toggles, the instance policy and the reveal audit trail do not change <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>.</p>\n<p>For a team running n8n in Docker, the upgrade path is <code>docker pull n8nio/n8n:2.48.4</code> (or <code>:2.47.7</code>) and a container restart. <code>GET /rest/settings</code> returns the running version in <code>versionCli</code>.</p>",
-   "date_published": "2026-11-19T06:00:00+07:00",
-   "tags": [
-    "automation"
-   ],
-   "language": "en",
-   "image": "https://hongdam.net/og/studio/n/n8n-global-credential-runs-stop-blanking.jpg",
-   "_hongdam": {
-    "title_th": "n8n 2.48.4 และ 2.47.7 เลิกปิดบังหน้าดูผลการรันของ workflow ที่ใช้ credential ส่วนกลาง",
-    "summary_th": "การรัน workflow ที่ใช้ credential ส่วนกลางกลับขึ้นหน้า 'Data redacted' และไม่มีปุ่มเปิดดูให้กด แม้จะเป็นคนรันเอง แก้แล้วใน 2.48.4 และ 2.47.7 เมื่อ 13 พ.ย. และ 2.49.0 เมื่อ 17 พ.ย.",
-    "sources": [
-     {
-      "t": "Release n8n@2.48.4 · n8n-io/n8n",
-      "u": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.48.4"
-     },
-     {
-      "t": "Release n8n@2.47.7 · n8n-io/n8n",
-      "u": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.47.7"
-     },
-     {
-      "t": "fix(core): Stop redacting executions that use global credentials · PR #43223 · n8n-io/n8n",
-      "u": "https://github.com/n8n-io/n8n/pull/43223"
-     },
-     {
-      "t": "Backport #43223 to release-candidate/2.48.x · PR #43775 · n8n-io/n8n",
-      "u": "https://github.com/n8n-io/n8n/pull/43775"
-     },
-     {
-      "t": "Backport #43223 to release-candidate/2.47.x · PR #43776 · n8n-io/n8n",
-      "u": "https://github.com/n8n-io/n8n/pull/43776"
-     },
-     {
-      "t": "Redact execution data · n8n Docs",
-      "u": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/redact-execution-data/"
-     },
-     {
-      "t": "credentials-finder.service.ts · n8n-io/n8n",
-      "u": "https://github.com/n8n-io/n8n/blob/master/packages/%40n8n/backend-services/src/credentials/credentials-finder.service.ts"
-     },
-     {
-      "t": "Release notes · n8n Docs",
-      "u": "https://docs.n8n.io/release-notes/"
      }
     ]
    }
