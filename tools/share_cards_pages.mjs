@@ -55,6 +55,7 @@ h1{margin:0;font-size:${big.length > 40 ? 52 : big.length > 26 ? 62 : big.length
 const CARDS = [
   ['og/shop/buy', 'buy', 'ซื้อ · 购买', 'Pick a service, pay, and we start. PromptPay, PayPal or Wise.', ['send', 'coin', 'gears', 'done'], 145, 'cart'],
   ['og/shop/ask', 'write to us', 'เขียนถึงเรา · 给我们留言', 'Something not on the list? Write what you need.', ['chat', 'envelope', 'paper-boat'], 250, 'mailbox'],
+  ['og/esim', 'esim', 'ซิมดิจิทัล · 旅行 eSIM', 'Phone data abroad: Japan, Korea, China, Laos, Europe and 17 more.', ['compass', 'scan', 'send', 'done'], 112, 'airplane'],
 ]
 // every page in data/pages.json, one card per language where it has more than one
 for (const p of Object.values(PAGES)) {

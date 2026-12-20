@@ -110,7 +110,8 @@ const AR_F = path.join(ROOT, 'data/arrange.json')
 if (fs.existsSync(AR_F)) {
   const ar = JSON.parse(fs.readFileSync(AR_F, 'utf8'))
   const byId = Object.fromEntries(SHOP.cards.map((c) => [c.id, c]))
-  const gs = [...ar.jobs, ...ar.software].flatMap((j) => j.pic).concat(byId[ar.first.card] ? pic(byId[ar.first.card]) : [])
+  const gs = [...ar.jobs, ...ar.software, ...(ar.offers || []), ...(ar.local ? [ar.local] : []), ...(ar.selected ? [ar.selected] : [])]
+    .flatMap((j) => j.pic).concat(byId[ar.first.card] ? pic(byId[ar.first.card]) : [])
   groups.front.push(...gs)
   groups['p-arrange'] = [...always, ...gs]
 }

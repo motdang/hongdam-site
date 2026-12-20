@@ -117,7 +117,8 @@ export const lineUrl = (text) => `https://line.me/R/oaMessage/${LINE_OA}/?text=$
 // ── reading ────────────────────────────────────────────────────────────────
 export async function answersFor(db, ids) {
   if (!ids.length) return {}
-  const rows = (await db.prepare(`SELECT * FROM answer WHERE task_id IN (${ids.map(() => '?').join(',')}) AND state = 'up' ORDER BY created_at`).bind(...ids).all()).results
+  // The ids go as one JSON value: D1 takes 100 parameters a query, and the board passed 100 open tasks in December 2026.
+  const rows = (await db.prepare("SELECT * FROM answer WHERE task_id IN (SELECT value FROM json_each(?)) AND state = 'up' ORDER BY created_at").bind(JSON.stringify(ids)).all()).results
   const by = {}
   for (const a of rows) (by[a.task_id] ||= []).push(a)
   return by

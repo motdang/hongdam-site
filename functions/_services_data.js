@@ -1,7 +1,7 @@
 // Written by tools/build_services.py from data/services.json; changes go there.
 export const LADDER = [10, 20, 30, 50, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000, 25000, 30000, 40000, 50000, 60000, 80000, 100000, 150000, 200000]
 export const PCT_LADDER = [5, 8, 10, 12, 15, 20]
-export const USD_LADDER = [1, 2, 3, 5, 9, 19, 29, 39, 49, 59, 79, 99, 149, 199, 299, 499, 999]
+export const USD_LADDER = [1, 2, 3, 5, 9, 19, 29, 39, 49, 59, 79, 99, 149, 199, 299, 499, 999, 1499, 1999, 2499]
 export const OPENED = "2026-11-01"
 export const SERVICES = {
  "assistant-10": {
@@ -493,6 +493,14 @@ export const SERVICES = {
   "floor": 3000,
   "ceiling": 5000,
   "slots": 12
+ },
+ "esim-fee": {
+  "en": "eSIM for your trip: Hongdam's fee",
+  "th": "eSIM \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07: \u0e04\u0e48\u0e32\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 Hongdam",
+  "open": 100,
+  "floor": 50,
+  "ceiling": 300,
+  "slots": 60
  },
  "lang-new": {
   "en": "New translation",
@@ -1529,6 +1537,56 @@ export const SERVICES = {
   "floor": 4000,
   "ceiling": 25000,
   "slots": 3
+ },
+ "wholesale-studio": {
+  "en": "Wholesale Studio Personal, for one business",
+  "th": "Wholesale Studio \u0e09\u0e1a\u0e31\u0e1a\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27 \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08",
+  "open": 19,
+  "floor": 9,
+  "ceiling": 49,
+  "slots": 30,
+  "usd": true,
+  "opened": "2026-12"
+ },
+ "wholesale-studio-partner": {
+  "en": "Wholesale Studio Partner, up to 10 client businesses",
+  "th": "Wholesale Studio \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e1e\u0e32\u0e23\u0e4c\u0e17\u0e40\u0e19\u0e2d\u0e23\u0e4c \u0e25\u0e39\u0e01\u0e04\u0e49\u0e32\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e44\u0e14\u0e49\u0e16\u0e36\u0e07 10 \u0e23\u0e32\u0e22",
+  "open": 499,
+  "floor": 299,
+  "ceiling": 999,
+  "slots": 5,
+  "usd": true,
+  "opened": "2026-12"
+ },
+ "siwt-evidence-check": {
+  "en": "Evidence Check: one research claim traced to its files",
+  "th": "Evidence Check: \u0e15\u0e23\u0e27\u0e08\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e2a\u0e23\u0e38\u0e1b\u0e07\u0e32\u0e19\u0e27\u0e34\u0e08\u0e31\u0e22\u0e01\u0e31\u0e1a\u0e44\u0e1f\u0e25\u0e4c\u0e15\u0e49\u0e19\u0e17\u0e32\u0e07",
+  "open": 99,
+  "floor": 49,
+  "ceiling": 199,
+  "slots": 8,
+  "usd": true,
+  "opened": "2026-12"
+ },
+ "siwt-stress-test": {
+  "en": "Workflow Stress Test: an AI research setup in the wind tunnel",
+  "th": "Workflow Stress Test: \u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e23\u0e30\u0e1a\u0e1a\u0e27\u0e34\u0e08\u0e31\u0e22 AI \u0e43\u0e19\u0e2d\u0e38\u0e42\u0e21\u0e07\u0e04\u0e4c\u0e25\u0e21",
+  "open": 1499,
+  "floor": 999,
+  "ceiling": 2499,
+  "slots": 3,
+  "usd": true,
+  "opened": "2026-12"
+ },
+ "wholesale-studio-setup": {
+  "en": "Wholesale Studio, set up for you",
+  "th": "Wholesale Studio \u0e40\u0e23\u0e32\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e43\u0e2b\u0e49",
+  "open": 299,
+  "floor": 199,
+  "ceiling": 499,
+  "slots": 4,
+  "usd": true,
+  "opened": "2026-12"
  },
  "media-graphics": {
   "en": "Graphics and brand look",

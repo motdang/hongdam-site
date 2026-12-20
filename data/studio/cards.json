@@ -29,6 +29,218 @@
   "hash": "4aecbf3521"
  },
  {
+  "out": "og/studio/n/week-node-26-json-parse-next-16-5-2-webpack-ends",
+  "kicker": "Hongdam Studio · Weekly summary · 20 December 2026",
+  "title": "The week: five notes, five items",
+  "th": "สรุปสัปดาห์ 14 ธันวาคม: Node.js 26.15.1 แก้ช่องโหว่ระดับวิกฤตใน JSON.parse แพตช์ Next.js ออกแล้ว และ Next.js 17 จะเลิกรองรับ webpack",
+  "sub": "Node 26.15.1 · Next.js 16.5.2 · webpack ends",
+  "line": [
+   "typewriter",
+   "page",
+   "send"
+  ],
+  "hue": 322,
+  "hash": "bfae387dbf"
+ },
+ {
+  "out": "og/studio/n/ai-crawlers-402-price-none-paid-bytespider-retries",
+  "kicker": "Hongdam Studio · Automation · 19 December 2026",
+  "title": "44,158 price tags, no offers",
+  "th": "ส่ง 402 พร้อมราคาให้บอท AI ห้าตัว 44,158 ครั้ง: ไม่มีตัวไหนเสนอจ่าย ส่วน Bytespider ขอหน้าเดิมซ้ำ",
+  "sub": "What five AI crawlers did with a 402",
+  "line": [
+   "gears",
+   "robot",
+   "done"
+  ],
+  "hue": 225,
+  "hash": "cc4af7b2e7"
+ },
+ {
+  "out": "og/studio/n/transcribe-2-nano-hears-thai-as-chinese-a-score-flags-it",
+  "kicker": "Hongdam Studio · AI models · 18 December 2026",
+  "title": "Thai in, Chinese out",
+  "th": "Transcribe 2 Nano โมเดลถอดเสียงแบบเปิดของ Cohere ฟังภาษาไทยเป็นภาษาจีนโดยไม่แจ้งข้อผิดพลาด แต่คะแนนความมั่นใจของมันเองจับได้ครบทั้ง 8 คลิป",
+  "sub": "Cohere Transcribe 2 Nano, measured on a MacBook",
+  "line": [
+   "page",
+   "robot",
+   "chat"
+  ],
+  "hue": 205,
+  "hash": "5d2c40923c"
+ },
+ {
+  "out": "og/studio/n/node-26-lts-needs-libatomic-self-hosted-runners-2-339",
+  "kicker": "Hongdam Studio · Automation · 17 December 2026",
+  "title": "Node 26 needs libatomic",
+  "th": "lts/* ใน setup-node ตอนนี้ได้ Node 26 ซึ่งรันไม่ขึ้นบน self-hosted runner ที่ไม่มี libatomic",
+  "sub": "Self-hosted GitHub runners, measured 17 December",
+  "line": [
+   "gears",
+   "robot",
+   "done"
+  ],
+  "hue": 225,
+  "hash": "bf4ab23cb2"
+ },
+ {
+  "out": "og/studio/n/convex-auth-0-0-99-audits-clean-two-critical-fixes-missing",
+  "kicker": "Hongdam Studio · Security · 16 December 2026",
+  "title": "Convex Auth: audit says clean, it isn't",
+  "th": "Convex Auth: npm audit บอกว่า 0.0.99 ไม่มีช่องโหว่ แต่ 0.0.100 ยังแก้ช่องโหว่ยึดบัญชีระดับวิกฤตอีกสองรายการ",
+  "sub": "0.0.100 fixes two critical takeovers npm audit does not list",
+  "line": [
+   "error",
+   "wrench",
+   "lock"
+  ],
+  "hue": 292,
+  "hash": "94b27f4299"
+ },
+ {
+  "out": "og/studio/n/supabase-redeploy-skips-updates-66-percent-unpinned",
+  "kicker": "Hongdam Studio · Last mile · 15 December 2026",
+  "title": "Same code, same old packages",
+  "th": "Supabase ข้ามการ deploy ซ้ำเมื่อโค้ดไม่เปลี่ยน และ 66% ของฟังก์ชันที่เราอ่านไม่ได้ล็อกเวอร์ชันแพ็กเกจ",
+  "sub": "Supabase skips unchanged redeploys",
+  "line": [
+   "robot",
+   "laptop",
+   "wrench",
+   "send"
+  ],
+  "hue": 258,
+  "hash": "1eb6b3bbd5"
+ },
+ {
+  "out": "og/studio/n/week-orjson-no-patch-node-fixes-vercel-2fa-r2-price",
+  "kicker": "Hongdam Studio · Weekly summary · 13 December 2026",
+  "title": "The week: six notes, five items",
+  "th": "สรุปสัปดาห์ 7 ธันวาคม: ช่องโหว่ orjson ที่ยังไม่มีแพตช์ Node.js ออกตัวแก้แล้ว และ Vercel บังคับ 2FA ภายใน 20 มกราคม",
+  "sub": "orjson, no patch · Node.js fixes · Vercel 2FA",
+  "line": [
+   "typewriter",
+   "page",
+   "send"
+  ],
+  "hue": 322,
+  "hash": "980e12af88"
+ },
+ {
+  "out": "og/studio/n/one-scraper-5727-networks-20-an-hour-stops-1-percent",
+  "kicker": "Hongdam Studio · Security · 12 December 2026",
+  "title": "One scraper, 5,727 networks",
+  "th": "สเครปเปอร์ตัวเดียวมาจาก 5,727 เครือข่าย จำกัดเครือข่ายละ 20 ครั้งต่อชั่วโมงก็กันได้แค่ 1.1%",
+  "sub": "A limit per network stops 1.1% of it",
+  "line": [
+   "error",
+   "wrench",
+   "lock"
+  ],
+  "hue": 292,
+  "hash": "4f6664cf54"
+ },
+ {
+  "out": "og/studio/n/thai-tokens-0-96-to-1-52-times-english-qwen-bills-38-more",
+  "kicker": "Hongdam Studio · AI models · 11 December 2026",
+  "title": "Thai costs 0.96–1.52× English",
+  "th": "ภาษาไทยใช้โทเคน 0.96 ถึง 1.52 เท่าของภาษาอังกฤษ ไม่ใช่ 2.6 เท่า แต่ Qwen 3.8 ยังคิดเงินเพิ่ม 38%",
+  "sub": "Not 2.6×. The thinking sets the bill",
+  "line": [
+   "page",
+   "robot",
+   "chat"
+  ],
+  "hue": 205,
+  "hash": "61d64669aa"
+ },
+ {
+  "out": "og/studio/n/n8n-latest-pulls-3-5-5-one-way-pin-n8n-2",
+  "kicker": "Hongdam Studio · Automation · 10 December 2026",
+  "title": "n8n:latest is 3.x now",
+  "th": "แท็ก latest ของ n8n บน Docker ตอนนี้ดึงรุ่น 3.5.5 แล้ว อัปเกรดข้ามเวอร์ชันหลักแบบย้อนกลับไม่ได้ และรายงานตรวจก่อนย้ายก็หายไป",
+  "sub": "Pin n8nio/n8n:2 before the next pull",
+  "line": [
+   "gears",
+   "robot",
+   "done"
+  ],
+  "hue": 225,
+  "hash": "a4a263fe76"
+ },
+ {
+  "out": "og/studio/n/node-tar-23-advisories-fixed-in-8-only-npm-still-on-7",
+  "kicker": "Hongdam Studio · Security · 9 December 2026",
+  "title": "node-tar: 23 flaws, fixed in 8 only",
+  "th": "node-tar ประกาศช่องโหว่ 23 รายการในสัปดาห์เดียว แก้แล้วเฉพาะ tar 8 แต่ npm และ node-gyp ยังติดตั้ง tar 7",
+  "sub": "npm and node-gyp still install tar 7; an override breaks node-gyp",
+  "line": [
+   "error",
+   "wrench",
+   "lock"
+  ],
+  "hue": 292,
+  "hash": "0cec3a4159"
+ },
+ {
+  "out": "og/studio/n/next-js-15-december-patch-16-5-only-3-percent-on-it",
+  "kicker": "Hongdam Studio · Last mile · 8 December 2026",
+  "title": "Next.js patch day: 15 December",
+  "th": "Next.js จะออกแพตช์ความปลอดภัย 10 จุดวันที่ 15 ธันวาคม เฉพาะสาย 16.5 แต่ยอดดาวน์โหลดสัปดาห์ที่แล้วอยู่บน 16.5 แค่ 3.2%",
+  "sub": "On 16.5 only. Half of downloads are 16.4",
+  "line": [
+   "robot",
+   "laptop",
+   "wrench",
+   "send"
+  ],
+  "hue": 258,
+  "hash": "f1280b8388"
+ },
+ {
+  "out": "og/studio/n/qwen4-35b-a3b-is-57b-on-disk-ngram-table-11-gb",
+  "kicker": "Hongdam Studio · AI models · 7 December 2026",
+  "title": "35B on the label, 57B in the file",
+  "th": "Qwen4-35B-A3B มีพารามิเตอร์จริง 57 พันล้านตัวในไฟล์ และ 11.5 GB ของไฟล์ 4 บิตเป็นตาราง n-gram ที่ llama.cpp อ่านจากดิสก์โดยไม่โหลดเข้า RAM",
+  "sub": "Qwen4's n-gram table, measured",
+  "line": [
+   "page",
+   "robot",
+   "chat"
+  ],
+  "hue": 205,
+  "hash": "d58296693b"
+ },
+ {
+  "out": "og/studio/n/week-node-security-9-december-github-tokens-r2-limit",
+  "kicker": "Hongdam Studio · Weekly summary · 6 December 2026",
+  "title": "The week: six notes, five items",
+  "th": "สรุปสัปดาห์ 30 พฤศจิกายน: Node.js ออกแพตช์ความปลอดภัยวันที่ 9 ธันวาคม โทเค็นของแอป GitHub ใหม่หมดอายุใน 8 ชั่วโมง และ R2 มีเพดานแบนด์วิดท์",
+  "sub": "Node.js fixes 9 Dec · GitHub tokens · R2 limit",
+  "line": [
+   "typewriter",
+   "page",
+   "send"
+  ],
+  "hue": 322,
+  "hash": "1c4dce42b3"
+ },
+ {
+  "out": "og/studio/n/nasa-gibs-rain-six-hours-behind-empty-frames-answer-200",
+  "kicker": "Hongdam Studio · Automation · 5 December 2026",
+  "title": "NASA rain map: six hours behind",
+  "th": "แผนที่ฝนฟรีของ NASA ช้ากว่าเวลาจริงหกชั่วโมง ส่วนภาพที่ยังไม่มีก็ยังตอบกลับเป็น 200",
+  "sub": "Clouds 30 minutes; a missing frame still answers 200",
+  "line": [
+   "gears",
+   "robot",
+   "done"
+  ],
+  "hue": 225,
+  "hash": "3c05aaa818"
+ },
+ {
   "out": "og/studio/n/vote-stopping-rule-7-calls-certified-wrong-twice",
   "kicker": "Hongdam Studio · AI models · 4 December 2026",
   "title": "When to stop asking again",

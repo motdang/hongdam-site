@@ -1,5 +1,5 @@
 import assert from 'node:assert'
-import { quote, payLinks, HALF_FROM } from '../functions/_shop.js'
+import { quote, payLinks, walkedPrices, HALF_FROM } from '../functions/_shop.js'
 import { CARDS } from '../functions/_shop_data.js'
 import { onRequest } from '../functions/api/buy/[[path]].js'
 
@@ -47,12 +47,14 @@ const db = { batch: async (list) => list.map((st) => { const k = st.a.join('|'),
   prepare: (sql) => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO svc_buy')) rows.push(a); return { meta: { changes: 1 } } },
   first: async () => (rows[0] ? { ref: rows[0][0], card: rows[0][1], opt: rows[0][2], qty: rows[0][3], addon: 0, total: rows[0][5], due: rows[0][6], cur: rows[0][7], contact: rows[0][8], state: 'booked' } : null),
   all: async () => ({ results: [] }) }), all: async () => ({ results: [] }) }) }
+const CALL = quote('call', 'call', 1, false, await walkedPrices(db, Date.now())).total   // the walk moves it on the 1st
+assert.ok(CALL > 0)
 const told = []
 const env = { TASKS: db }
 const ctx = (method, path, body) => ({ env, params: { path }, waitUntil: (p) => told.push(p),
   request: new Request('https://hongdam.net/api/buy' + (path ? '/' + path.join('/') : ''), { method, headers: { 'content-type': 'application/json', origin: 'https://hongdam.net' }, body: body && JSON.stringify(body) }) })
 let r = await (await onRequest(ctx('POST', undefined, { card: 'call', opt: 'call', qty: 2, contact: 'line:abc', lang: 'th' }))).json()
-assert.equal(r.ok, true); assert.match(r.ref, /^HD-[0-9A-Z]{6}$/); assert.equal(r.total, 600); assert.equal(r.pay.promptpay, '0988239210')
+assert.equal(r.ok, true); assert.match(r.ref, /^HD-[0-9A-Z]{6}$/); assert.equal(r.total, 2 * CALL); assert.equal(r.pay.promptpay, '0988239210')
 assert.equal(rows.length, 1)
 r = await (await onRequest(ctx('POST', undefined, { card: 'call', contact: 'x' }))).json()
 assert.equal(r.why, 'contact')
@@ -94,6 +96,17 @@ assert.equal(pr.ok, true)
 assert.equal(calls.filter(([u]) => u.includes('discord')).length, 0)
 const sent = calls.filter(([u]) => u.includes('resend'))
 assert.equal(sent.length, 1); assert.deepEqual(JSON.parse(sent[0][1]).to, ['nan@motdang.net'])
+// no mail key on the project, or Resend refuses it: #help-desk hears the order's number, never the buyer
+for (const [key, status] of [[undefined, 200], ['x', 403]]) {
+  calls.length = 0
+  globalThis.fetch = async (u, o) => { calls.push([String(u), o && o.body]); return new Response('{}', { status: String(u).includes('resend') ? status : 200 }) }
+  const quiet = await (await onRequest({ env: { ...penv, RESEND_API_KEY: key }, params: {}, waitUntil: (p) => pend.push(p),
+    request: new Request('https://hongdam.net/api/buy', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://hongdam.net' }, body: JSON.stringify({ card: 'thai-plan', opt: 'thai-plan', contact: 'a@b.co', note: 'my secret' }) }) })).json()
+  await Promise.all(pend)
+  const heard = calls.filter(([u]) => u.includes('discord')).map(([, b]) => b)
+  assert.equal(heard.length, 1); assert.ok(heard[0].includes(quiet.ref)); assert.ok(!/a@b\.co|my secret/.test(heard[0]))
+}
+globalThis.fetch = async (u, o) => { calls.push([String(u), o && o.body]); return new Response('{}') }
 // another card still posts in #help-desk and mails the desk
 calls.length = 0
 await (await onRequest({ env: penv, params: {}, waitUntil: (p) => pend.push(p),
@@ -127,3 +140,45 @@ const dr = await onRequest({ env: { TASKS: down }, params: {}, waitUntil: () => 
 assert.equal(dr.status, 503); assert.deepEqual(await dr.json(), { ok: false, why: 'price', retry: true })
 globalThis.fetch = realFetch
 console.log('buy ok')
+
+// a card sold as a download (FILES in functions/_shop.js): the tracker names the file; the file waits for payment
+{
+  const { FILES } = await import('../functions/_shop.js')
+  // a download is paid in full, even over US$300; a service of the same size is not
+  const pq = quote('wholesale-studio', 'wholesale-studio-partner', 1, false, { 'wholesale-studio-partner': { price: 499, cur: 'USD' } })
+  assert.equal(pq.total, 499); assert.equal(pq.due, 499)
+  assert.equal(CARDS['wholesale-studio'].act, 'buy')
+  const orders = { 'HD-AAAAA1': { ref: 'HD-AAAAA1', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'booked' },
+    'HD-AAAAA2': { ref: 'HD-AAAAA2', card: 'wholesale-studio', opt: 'wholesale-studio', state: 'paid' },
+    'HD-AAAAA3': { ref: 'HD-AAAAA3', card: 'call', opt: 'call', state: 'paid' },
+    'HD-AAAAA4': { ref: 'HD-AAAAA4', card: 'wholesale-studio', opt: 'wholesale-studio-partner', state: 'paid' } }
+  const kv = new Map([[FILES['wholesale-studio'].key, new Uint8Array([80, 75, 3, 4]).buffer], ['file:wholesale-studio-partner', new Uint8Array([80, 75, 9, 9]).buffer]])
+  const fenv = { TASKS: { prepare: () => ({ bind: (ref) => ({ first: async () => orders[ref] || null }) }) }, RT_LIMIT: { get: async (k) => kv.get(k) || null } }
+  const get = (path) => onRequest({ env: fenv, params: { path }, waitUntil: () => {}, request: new Request('https://hongdam.net/api/buy/' + path.join('/')) })
+  let t = await (await get(['HD-AAAAA1'])).json()
+  assert.equal(t.file, '/api/buy/HD-AAAAA1/file')
+  assert.equal((await (await get(['HD-AAAAA3'])).json()).file, undefined)
+  let f = await get(['HD-AAAAA1', 'file'])
+  assert.equal(f.status, 402); assert.equal((await f.json()).why, 'unpaid')
+  f = await get(['HD-AAAAA2', 'file'])
+  assert.equal(f.status, 200); assert.equal(f.headers.get('content-type'), 'application/zip')
+  assert.match(f.headers.get('content-disposition'), /wholesale-studio\.zip/)
+  assert.deepEqual([...new Uint8Array(await f.arrayBuffer())], [80, 75, 3, 4])
+  assert.equal((await get(['HD-AAAAA3', 'file'])).status, 404)
+  assert.equal((await get(['HD-ZZZZZZ', 'file'])).status, 404)
+  // the partner option downloads the partner zip
+  f = await get(['HD-AAAAA4', 'file'])
+  assert.match(f.headers.get('content-disposition'), /wholesale-studio-partner\.zip/)
+  assert.deepEqual([...new Uint8Array(await f.arrayBuffer())], [80, 75, 9, 9])
+  kv.clear()
+  assert.equal((await get(['HD-AAAAA2', 'file'])).status, 503)
+}
+
+// POP Capture set-up can be bought at the posted US$999, half now (the Labs shop sends buyers here)
+{
+  const q = quote('pop-capture', 'pop-capture-setup', 1, false, {})
+  assert.equal(q.total, 999)
+  assert.equal(q.cur, 'USD')
+  assert.ok(q.due < q.total)
+  console.log('ok pop-capture set-up is on sale')
+}

@@ -1,0 +1,122 @@
+<div class="sb-stats">
+<div class="sb-stat hot"><b>$1,153</b><span>database reads for search, October to 4 December</span></div>
+<div class="sb-stat"><b>3.7M</b><span>searches, 20 September to 4 December</span></div>
+<div class="sb-stat"><b>87%</b><span>of them by GPTBot, OpenAI's crawler</span></div>
+<div class="sb-stat"><b>~115</b><span>searches typed by people</span></div>
+</div>
+
+<div class="s-body">
+<h2>The bill went up 50 times in two months</h2>
+<p>Search on motdang.net runs on Cloudflare D1, a database billed by the row: every row a query reads counts, at US$0.001 per million rows past 25 billion a month. In September search cost $16. In November it cost $863, while every other service on the account cost about $25.</p>
+</div>
+<figure class="sb-fig">
+<svg id="cBill" role="img" aria-labelledby="dBill"><desc id="dBill">Bar chart of D1 search charges by month: September $16, October $200, November $863, December 1 to 4 $90.</desc></svg>
+<figcaption>D1 charges for search by month, US$. December covers 1 to 4 December, up to the fix.</figcaption>
+<details><summary>Table</summary><table id="tBill"></table></details>
+</figure>
+
+<div class="s-body">
+<h2>It started on 18 October</h2>
+<p>Before that week, search got a few hundred visits a week. Then GPTBot arrived and stayed at about half a million a week. Amazonbot joined a week later and left in mid-November.</p>
+</div>
+<figure class="sb-fig">
+<div class="sb-legend" id="lWeek"></div>
+<svg id="cWeek" role="img" aria-labelledby="dWeek"><desc id="dWeek">Stacked bar chart of searches a week by GPTBot, Amazonbot and other bots, 20 September to 29 November. Near zero until the week of 18 October, then about 600,000 a week.</desc></svg>
+<figcaption>Searches on motdang.net/find a week, from the site's own request log. People made 14 to 260 a week, apart from 1,465 in the week of 18 October: too few to see at this scale. The last week runs to 4 December.</figcaption>
+<details><summary>Table</summary><table id="tWeek"></table></details>
+</figure>
+
+<div class="s-body">
+<h2>We invited it in</h2>
+<p>A search results page on motdang.net links to its own variations: filter by site, by date, by type, by section, by "has photos" or "has hours", clear the filters, page 2, page 3. Each variation is a new results page with its own set of links. The set of search addresses never ends.</p>
+<p>The page told crawlers <code>noindex,follow</code>: don't list this page, but do follow its links. Our robots.txt, the file crawlers read for where they may go, allowed <code>/find</code>. GPTBot did as told. Every address it followed ran a full database search, and by the end of November each search read about five times more rows than at the start, most of them spent counting every match to print a total.</p>
+</div>
+<figure class="sb-fig">
+<svg id="cTrap" role="img" aria-labelledby="dTrap"><desc id="dTrap">Diagram: one results page links to six filtered pages; each of those links to six more, giving 36, then 216, then 1,296 addresses, each one a database search.</desc></svg>
+<figcaption>Six links a page, four steps deep: 1,555 searches from one starting page. Ours had more than six links a page.</figcaption>
+</figure>
+
+<div class="s-body">
+<h2>Who ran up the bill</h2>
+<p>Splitting each month's charge by who made the searches:</p>
+</div>
+<figure class="sb-fig">
+<svg id="cWho" role="img" aria-labelledby="dWho"><desc id="dWho">Horizontal bar chart of search cost by visitor: GPTBot about $1,006, Amazonbot about $129, all other bots about $17, people under $1.</desc></svg>
+<figcaption>US$, October to 4 December. Each month's D1 search charge is split by share of searches, so this assumes every search read about the same number of rows.</figcaption>
+<details><summary>Table</summary><table id="tWho"></table></details>
+</figure>
+
+<div class="s-body">
+<h2>What we changed on 4 December</h2>
+<ol class="sb-fix">
+<li><b>A capped count.</b> The results page counts up to 1,000 matches and prints "1,000+" past that. A search now reads at most about 4,600 rows instead of up to 95,000.</li>
+<li><b>A gate for machines.</b> A browser searches as before. A crawler without a key gets a 402 ("payment required") page showing its own searches over the last 1, 7 and 30 days and its share of November's bill. The price for a key is US$0.01 a search.</li>
+<li><b>Next:</b> <code>Disallow: /find</code> in robots.txt, and filter links that crawlers are told not to follow.</li>
+</ol>
+<p>Search costs about $14 a month at the new row count. We also asked Cloudflare for a credit.</p>
+
+<h2>Try your own numbers</h2>
+<p>A per-row or per-request bill turns a small mistake into a large one. Put in what one action costs you and see what a bad month does.</p>
+</div>
+
+<section class="sb-panel" aria-labelledby="h-in">
+<h3 id="h-in">Your numbers</h3>
+<div class="sb-presets" role="group" aria-label="Start from">
+<button type="button" data-preset="ours" aria-pressed="true">Our November</button>
+<button type="button" data-preset="swarm">A bot swarm for a weekend</button>
+<button type="button" data-preset="loop">A retry loop overnight</button>
+</div>
+<p class="sb-note" id="presetNote"></p>
+<fieldset>
+<legend>A normal day</legend>
+<div class="sb-grid">
+<label>Actions a day<small>searches, page loads, jobs</small><input id="n" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Units per action<small>rows read, requests, tokens: whatever you are billed for</small><input id="u" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Price per million units (USD)<small>beyond the free allowance</small><input id="p" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Free units a month<small>the plan's included allowance</small><input id="f" type="number" min="0" step="any" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>The bad stretch</legend>
+<div class="sb-grid">
+<label>Traffic ×<small>more visitors or bots</small><input id="tm" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Work per action ×<small>heavier query, retries, fan-out</small><input id="wm" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Hours until someone notices<small>720 = the whole month</small><input id="h" type="number" min="0" max="720" step="any" inputmode="decimal"></label>
+<label>Monthly budget (USD)<small>what you would accept</small><input id="b" type="number" min="0" step="any" inputmode="decimal"></label>
+</div>
+</fieldset>
+</section>
+
+<section class="sb-panel sb-fig" aria-labelledby="h-out" aria-live="polite">
+<h3 id="h-out" class="sb-sr">Result</h3>
+<p class="sb-verdict" id="verdict">—</p>
+<div class="sb-cards">
+<div class="sb-card"><div class="k">A normal month</div><div class="v" id="oNormal">—</div><div class="s" id="sNormal"></div></div>
+<div class="sb-card hot"><div class="k">This month</div><div class="v" id="oBad">—</div><div class="s" id="sBad"></div></div>
+<div class="sb-card"><div class="k">Budget gone after</div><div class="v" id="oWhen">—</div><div class="s" id="sWhen"></div></div>
+<div class="sb-card"><div class="k">Budget breaks at</div><div class="v" id="oBreak">—</div><div class="s" id="sBreak"></div></div>
+</div>
+<svg id="chart" role="img" aria-labelledby="chartDesc" style="margin-top:1.1rem"><desc id="chartDesc">Spend through the month against the budget.</desc></svg>
+<p class="sb-note">Spend through a 30-day month: dashed is a normal month, red is this month, the flat line is your budget. The bad stretch starts on day 1, so the free allowance takes some of it. Taxes, plan fees and other products are left out.</p>
+<div class="sb-row">
+<button type="button" id="copyLink">Copy a link to these numbers</button>
+<button type="button" id="copySum">Copy a summary</button>
+<span id="copyStatus" class="sb-note" role="status"></span>
+</div>
+</section>
+
+<section class="sb-panel sb-checks" aria-labelledby="h-check">
+<h3 id="h-check">Before you ship it</h3>
+<label><input type="checkbox"><span><b>Price one action.</b> Count what a single request reads and writes, not just how many requests come in.</span></label>
+<label><input type="checkbox"><span><b>Cap the work.</b> Put a limit on rows, retries and fan-out per action. Exact totals (a count of every match) are often the expensive part.</span></label>
+<label><input type="checkbox"><span><b>Shut crawlers out of search.</b> <code>Disallow</code> it in robots.txt and mark filter and page links <code>nofollow</code>.</span></label>
+<label><input type="checkbox"><span><b>Find out who is calling.</b> Log the user agent on expensive routes and look at it weekly.</span></label>
+<label><input type="checkbox"><span><b>Set an alert below the budget.</b> An alert at half our budget would have fired within days of GPTBot arriving.</span></label>
+<label><input type="checkbox"><span><b>Write down the off switch.</b> Who turns it off, how, and how to roll back.</span></label>
+<p id="checkStatus" class="sb-note"></p>
+</section>
+
+<div class="s-body">
+<p>Want someone to look over your app's bill and code? We do this under <a href="/buy/?c=vibe">Finish my vibe code: check</a>; the shop shows the current price and scope.</p>
+<p class="sb-note"><a href="https://developers.cloudflare.com/d1/platform/pricing/">Cloudflare D1 pricing</a> · <a href="https://developers.cloudflare.com/billing/manage/spend-management/">Cloudflare spending limits</a> · <a href="https://platform.openai.com/docs/bots">OpenAI's crawlers</a></p>
+</div>

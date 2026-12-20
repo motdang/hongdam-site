@@ -704,6 +704,8 @@ async function track(root, ref, note = '') {
     `<p class="state" role="status">${esc(said[o.state] || T.tOrdered)}</p>` +
     orderLine(card, at, [word(T.how[0]), word(T.how[1])]) +
     (note ? `<p class="note" role="alert">${esc(note)}</p>` : '') +
+    // a card sold as a file: the download, once paid
+    (o.file && ['paid', 'started', 'done'].includes(o.state) && T.tDl ? `<p><a class="btn" href="${esc(o.file)}" download>${esc(T.tDl)}</a></p><p class="note">${esc(T.tDlNote || '')}</p>` : '') +
     `<p class="note">${esc(T.trackKeep)}</p><p><a class="btn alt" href="${esc(D.lineUrl)}">${esc(T.msgUs)} · ${esc(o.ref)}</a>` +
     (o.state === 'done' && T.buyAgain ? ` <a class="btn" href="${esc(location.pathname)}?c=${encodeURIComponent(o.card)}&o=${encodeURIComponent(o.opt)}">${esc(T.buyAgain)}</a>` : '') + '</p>'
   glyphs(card.cat)
@@ -730,6 +732,12 @@ async function startBuy() {
   if (P.get('ref') && P.get('pp')) { await cardBack(root, P); return null }
   if (P.get('ref')) { await track(root, P.get('ref')); return null }
   const card = (await cardsP).find((c) => c.id === P.get('c'))
+  // no service in the address: everything that can be bought, with its price
+  if (!P.get('c')) {
+    root.innerHTML = `<h1>${esc(T.choose)}</h1><ul class="buylist">${(await cardsP).filter((c) => c.act === 'buy').map((c) =>
+      `<li><a href="?c=${encodeURIComponent(c.id)}">${esc(c.n)}</a> <span>${c.ph || ''}</span></li>`).join('')}</ul>`
+    glyphs('front'); return null
+  }
   if (!card || card.act !== 'buy') { root.innerHTML = `<p>${esc(T.nocard)}</p><p><a class="btn" href="${esc(D.home)}">${esc(T.home)}</a></p>`; glyphs('front'); return null }
   document.body.style.setProperty('--line', `var(--c-${card.cat})`)
   let opt = card.opts.find((o) => o.id === P.get('o')) || card.opts[0]
@@ -746,7 +754,7 @@ async function startBuy() {
     return t
   }
   const cur = (o) => (o.price.usd ? 'USD' : 'THB')
-  const half = (t, c) => t >= (c === 'USD' ? 300 : 10000)
+  const half = (t, c) => !opt.full && t >= (c === 'USD' ? 300 : 10000)
   root.innerHTML = `<h1>${esc(card.n)}</h1>
 ${orderLine(card, 1, [word(T.how[0]), word(T.how[1])])}<p class="lede">${esc(card.l)}</p>
 <form id="bf">
@@ -810,7 +818,7 @@ ${card.add ? `<label class="opt addon"><input type="checkbox" name="addon"> <spa
     let j
     try {
       j = await (await fetch('/api/buy', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-        card: card.id, opt: opt.id, qty: n(), addon: f.elements.addon && f.elements.addon.checked ? (card.add.unit ? addN() : true) : false, contact, note: f.elements.note.value, lang: D.lang, pay: payCur() }) })).json()
+        card: card.id, opt: opt.id, qty: n(), addon: f.elements.addon && f.elements.addon.checked ? (card.add.unit ? addN() : true) : false, contact, note: f.elements.note.value, lang: D.lang, pay: payCur(), via: new URLSearchParams(location.search).get('utm_source') || undefined }) })).json()
     } catch { j = { ok: false, why: 'service' } }
     if (!j.ok) { m.textContent = (j.retry ? T.err.service : T.err[j.why]) || T.err.service; return }
     m.textContent = ''

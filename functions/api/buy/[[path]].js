@@ -13,6 +13,8 @@
  *   POST /api/buy/ln {ref}                                      a bitcoin Lightning bill for the amount due: {pr, sats, exp, check}
  *   POST /api/buy/ln/check {ref}                                the bill paid? asks the wallet (check: true only) → paid
  *   GET  /api/buy/HD-xxxxxx                                     the order tracker: card, option and state, nothing else
+ *                                                               (file: the download's address, for a card in FILES)
+ *   GET  /api/buy/HD-xxxxxx/file                                the download, once the order is paid (FILES in _shop.js)
  *   POST /api/buy/state {ref, state: paid|started|done, force?} the team moves an order on   Authorization: Bearer TASKS_ADMIN
  *                                                               (force: true moves one held while PayPal captures)
  *
@@ -35,7 +37,7 @@
  * it runs out (CodeRabbit on #91: a bill replaced early could still be paid, unseen).
  */
 import { CARDS } from '../../_shop_data.js'
-import { quote, walkedPrices, payLinks } from '../../_shop.js'
+import { quote, walkedPrices, payLinks, fileOf } from '../../_shop.js'
 import { record, whoHash } from '../../_services.js'
 import { checkSlip, slipOn } from '../pay/_verify.js'
 import { tell } from '../../_tasks.js'
@@ -89,19 +91,25 @@ async function paidDemand(db, o, now) {
 
 async function mail(env, subject, text, replyTo, only) {
   const to = (only || env.ORDER_TO || env.CONTACT_TO || '').split(',').map((s) => s.trim()).filter(Boolean)
-  if (!env.RESEND_API_KEY || !to.length) return
-  await fetch('https://api.resend.com/emails', {
+  if (!env.RESEND_API_KEY || !to.length) return false
+  return fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({ from: env.CONTACT_FROM || 'Hongdam <hongdam@send.motdang.net>', to, subject, text,
       ...(/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(replyTo) ? { reply_to: replyTo } : {}) }),
-  }).catch(() => {})
+  }).then((r) => r.ok).catch(() => false)
 }
 
 export const HERS = new Set(['thai-plan'])
+/** An order of hers: the mail to her alone. When no mail goes out (no key on the project, Resend down), #help-desk
+ * hears its number and nothing about the buyer, so a paid order is not left unseen. */
+async function toHer(env, ref, subject, text, replyTo) {
+  if (await mail(env, subject, text, replyTo, env.PLAN_TO || 'nan@motdang.net')) return
+  await tell(env, `For NaN: order ${ref}`, ['The mail about it did not go out. The order and its contact are in svc_buy.'])
+}
 /** An order's notice. Her cards: a mail to her alone. The rest: its ticket on the Team Wheel (w), or #help-desk when the
  * wheel does not take it, and ORDER_TO. An alert (a capture or bill that does not match) goes to #help-desk as well. */
 async function notify(env, card, title, lines, subject, replyTo, w, alert = false) {
-  if (HERS.has(card)) return mail(env, subject, lines.join('\n'), replyTo, env.PLAN_TO || 'nan@motdang.net')
+  if (HERS.has(card)) return toHer(env, (subject.match(/HD-[0-9A-Z]{6}/) || [''])[0], subject, lines.join('\n'), replyTo)
   const took = w ? await toWheel(env, w) : false
   await Promise.all([took && !alert ? null : tell(env, title, lines), mail(env, subject, lines.join('\n'), replyTo)])
 }
@@ -139,6 +147,7 @@ async function order(ctx, b, now) {
   const { request, env } = ctx
   const card = clean(b.card, 40), opt = clean(b.opt, 40)
   const contact = clean(b.contact, 120), note = clean(b.note, 600), lang = LANGS.includes(b.lang) ? b.lang : 'en'
+  const via = clean(b.via, 60).replace(/[^\w.-]/g, '')   // utm_source of the link that brought the buyer (motdang.net/labs/ sends labs.<word>)
   if (!CARDS[card] || CARDS[card].act !== 'buy') return json({ ok: false, why: 'card' }, 400)
   if (contact.length < 3) return json({ ok: false, why: 'contact' }, 400)
   const db = env.TASKS
@@ -169,7 +178,7 @@ async function order(ctx, b, now) {
   if (!spam) ctx.waitUntil(Promise.all([
     record(db, q.opt, await whoHash(contact), 'buy', now),
     q.addon && record(db, CARDS[card].add.id, await whoHash(contact), 'buy', now),
-    notify(env, card, `Order ${ref} · ${CARDS[card].en}`, ['New order, not paid yet', ...lineOf(o)], `Order ${ref} — ${CARDS[card].en} — ${money(p.due, p.cur)} due`, contact, wheelOf(o)),
+    notify(env, card, `Order ${ref} · ${CARDS[card].en}`, ['New order, not paid yet', ...lineOf(o), ...(via ? [`Came by: ${via}`] : [])], `Order ${ref} — ${CARDS[card].en} — ${money(p.due, p.cur)} due`, contact, via ? { ...wheelOf(o), notes: `${wheelOf(o).notes}\n🔗 Came by: ${via}` } : wheelOf(o)),
   ]))
   // a slip is checked against the baht kept in pay: no PromptPay for a US$ price until 0011 is applied
   const thb = q.cur === 'THB' ? q.due : cols ? p.thb : 0
@@ -386,7 +395,21 @@ async function tracked(ctx, ref, now) {
     const s = await settled(p.ln).catch(() => ({}))
     if (s.paid) { await lnPaid(ctx, o, p, now); o = (await env.TASKS.prepare('SELECT * FROM svc_buy WHERE ref = ?').bind(ref).first()) || o }
   }
-  return json({ ok: true, ref: o.ref, card: o.card, opt: o.opt, state: o.state === 'capturing' ? 'claimed' : o.state })
+  return json({ ok: true, ref: o.ref, card: o.card, opt: o.opt, state: o.state === 'capturing' ? 'claimed' : o.state, ...(fileOf(o.card, o.opt) ? { file: `/api/buy/${o.ref}/file` } : {}) })
+}
+
+// The download for a card sold as a file, once its order is paid.
+async function download(ctx, ref) {
+  const { env } = ctx
+  if (!REF.test(ref)) return json({ ok: false, why: 'ref' }, 404)
+  if (!env.TASKS) return json({ ok: false, why: 'off' }, 503)
+  const o = await env.TASKS.prepare('SELECT ref, card, opt, state FROM svc_buy WHERE ref = ?').bind(ref).first()
+  const f = o && fileOf(o.card, o.opt)
+  if (!f || o.state === 'void') return json({ ok: false, why: 'ref' }, 404)
+  if (!['paid', 'started', 'done'].includes(o.state)) return json({ ok: false, why: 'unpaid', state: o.state === 'capturing' ? 'claimed' : o.state }, 402)
+  const body = env.RT_LIMIT && await env.RT_LIMIT.get(f.key, { type: 'arrayBuffer' })
+  if (!body) return json({ ok: false, why: 'file' }, 503)
+  return new Response(body, { headers: { 'content-type': f.type, 'content-disposition': `attachment; filename="${f.name}"`, 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' } })
 }
 
 // The team (or the Desk bot) moves an order forward: paid for a PayPal or Wise payment it found, started, done.
@@ -407,7 +430,7 @@ async function moved(ctx, b, now) {
   // the Team Wheel moved it (its ticket's 🔨, ✅ or 💰): the ticket says so already
   if (b.from === 'wheel') return json({ ok: true, ref, state })
   const said = [`Marked ${state} ${new Date(now).toISOString().slice(0, 16)}Z`, ...lineOf(o)]
-  ctx.waitUntil(HERS.has(o.card) ? mail(env, `Order ${ref} ${state}`, said.join('\n'), '', env.PLAN_TO || 'nan@motdang.net')
+  ctx.waitUntil(HERS.has(o.card) ? toHer(env, ref, `Order ${ref} ${state}`, said.join('\n'), '')
     : toWheel(env, wheelOf(o, { ...(state === 'paid' ? { pay: 'paid', how: 'team' } : {}), line: `🧾 Marked ${state} on hongdam.net` })).then((took) => took || tell(env, `Order ${ref} ${state}`, said)))
   return json({ ok: true, ref, state })
 }
@@ -417,6 +440,7 @@ async function handle(ctx, now) {
   const path = [].concat(params.path || [])
   if (request.method === 'GET' && !path.length) return json({ slip: slipOn(env), card: cardOn(env), ln: lnOn(), cards: Object.keys(CARDS).filter((k) => CARDS[k].act === 'buy').length })
   if (request.method === 'GET' && path.length === 1) return tracked(ctx, clean(path[0], 12), now)
+  if (request.method === 'GET' && path.length === 2 && path[1] === 'file') return download(ctx, clean(path[0], 12))
   if (request.method !== 'POST') return json({ ok: false, why: 'route' }, 404)
   if (!path.length) {
     let b

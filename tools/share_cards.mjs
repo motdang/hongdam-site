@@ -85,6 +85,14 @@ if (AR && (!only.length || only.includes('arrange'))) {
   await shoot('software', page(AR.ui.en.softTitle, AR.ui.th.softTitle, AR.ui.en.softL, ['check', 'chat', 'page', 'coin'], HUE.web ?? 258, 'hongsa', 'p-arrange') + FIT, dir)
   console.log(AR.jobs.length + 1, 'cards in docs/og/arrange/')
 }
+// The five offer pages and selected work (six ways to work with us): `node tools/share_cards.mjs offers` draws only these
+if (AR && AR.offers && (!only.length || only.includes('arrange') || only.includes('offers'))) {
+  const dir = path.join(DOCS, 'og/arrange')
+  fs.mkdirSync(dir, { recursive: true })
+  for (const o of AR.offers) await shoot(o.id, page(o.n.en, o.n.th, o.h.en, o.pic, HUE[o.line] ?? 32, 'hongsa', 'p-arrange') + FIT, dir)
+  if (AR.selected) await shoot('work', page(AR.ui.en.workTitle, AR.ui.th.workTitle, AR.ui.en.workL, AR.selected.pic, HUE[AR.selected.line] ?? 32, 'hongsa', 'p-arrange') + FIT, dir)
+  console.log(AR.offers.length + (AR.selected ? 1 : 0), 'offer cards in docs/og/arrange/')
+}
 if (!only.length) {
   for (const cat of SHOP.cats) {
     const first = SHOP.cards.find((c) => c.cat === cat.id)

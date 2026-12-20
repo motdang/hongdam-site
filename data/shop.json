@@ -3584,6 +3584,76 @@
    ]
   },
   {
+   "id": "wind-tunnel",
+   "cat": "ai",
+   "n": {
+    "en": "AI research check: Scientific Integrity Wind Tunnel",
+    "th": "ตรวจงานวิจัยของ AI: อุโมงค์ลม",
+    "my": "AI သုတေသန စစ်ဆေးခြင်း: Wind Tunnel",
+    "zh": "AI 研究核查：科学诚信风洞",
+    "de": "KI-Forschung prüfen: Scientific Integrity Wind Tunnel"
+   },
+   "l": {
+    "en": "Is your AI's research right, and is it backed by its evidence? We check one claim against its files, or run your whole AI research setup through 24 test cases.",
+    "th": "งานวิจัยที่ AI ทำถูกไหม และมีหลักฐานรองรับไหม เราตรวจหนึ่งข้อสรุปกับไฟล์ หรือทดสอบระบบวิจัย AI ทั้งระบบ 24 กรณี",
+    "my": "သင့် AI ၏ သုတေသန မှန်ပါသလား၊ အထောက်အထား ခိုင်လုံပါသလား။ ကောက်ချက်တစ်ခုကို ဖိုင်များနှင့် စစ်ဆေးသည်၊ သို့မဟုတ် AI သုတေသနစနစ်တစ်ခုလုံးကို စမ်းသပ်မှု ၂၄ ခုဖြင့် စမ်းသည်။",
+    "zh": "AI 的研究结论对吗？有证据支撑吗？我们对照文件核查一个结论，或用 24 个测试案例检验整套 AI 研究流程。",
+    "de": "Stimmt das Forschungsergebnis Ihrer KI, und ist es durch die Daten gedeckt? Wir prüfen eine Aussage an ihren Dateien oder schicken Ihr ganzes KI-Forschungssetup durch 24 Testfälle."
+   },
+   "kw": "ai research evaluation evidence check reproducibility audit benchmark scientific integrity wind tunnel llm agent stress test fact check numbers ตรวจงานวิจัย ตรวจตัวเลข AI 科研 核查 可复现 评测",
+   "act": "buy",
+   "opts": [
+    {
+     "i": "siwt-evidence-check",
+     "n": {
+      "en": "Evidence Check: one claim",
+      "th": "Evidence Check: หนึ่งข้อสรุป",
+      "my": "Evidence Check: ကောက်ချက်တစ်ခု",
+      "zh": "证据核查：一个结论",
+      "de": "Evidence Check: eine Aussage"
+     },
+     "price": {
+      "usd": 99
+     },
+     "full": true
+    },
+    {
+     "i": "siwt-stress-test",
+     "n": {
+      "en": "Workflow Stress Test: 24 cases",
+      "th": "Workflow Stress Test: 24 กรณี",
+      "my": "Workflow Stress Test: ၂၄ ခု",
+      "zh": "流程压力测试：24 个案例",
+      "de": "Workflow Stress Test: 24 Fälle"
+     },
+     "price": {
+      "usd": 1499
+     }
+    }
+   ]
+  },
+  {
+   "id": "wind-tunnel-kit",
+   "cat": "ai",
+   "n": {
+    "en": "Wind Tunnel research kit, free",
+    "th": "ชุดวิจัยอุโมงค์ลม ฟรี",
+    "my": "Wind Tunnel သုတေသန ကိရိယာ၊ အခမဲ့",
+    "zh": "风洞研究工具包（免费）",
+    "de": "Wind-Tunnel-Forschungskit, kostenlos"
+   },
+   "l": {
+    "en": "The paper, its interactive figures and the research kit, free for non-commercial use.",
+    "th": "บทความ ภาพโต้ตอบ และชุดเครื่องมือวิจัย ใช้ฟรีเพื่อการไม่แสวงหากำไร",
+    "my": "စာတမ်း၊ အပြန်အလှန် ပုံများနှင့် သုတေသနကိရိယာ၊ စီးပွားမဟုတ်သော အသုံးအတွက် အခမဲ့။",
+    "zh": "论文、互动图表和研究工具包，非商业用途免费。",
+    "de": "Der Aufsatz, seine interaktiven Abbildungen und das Forschungskit, kostenlos für nicht-kommerzielle Nutzung."
+   },
+   "kw": "free research kit open source paper scientific integrity wind tunnel noncommercial",
+   "act": "link",
+   "href": "https://nanobotco.github.io/epistemic-dark-patterns/wind-tunnel/"
+  },
+  {
    "id": "merchant",
    "cat": "money",
    "n": {
@@ -8030,6 +8100,105 @@
    }
   },
   {
+   "id": "wholesale-studio",
+   "cat": "data",
+   "n": {
+    "en": "Wholesale Studio: your product list app",
+    "th": "Wholesale Studio แอปรายการสินค้า",
+    "my": "Wholesale Studio ကုန်ပစ္စည်းစာရင်း အက်ပ်",
+    "zh": "Wholesale Studio 商品清单应用",
+    "de": "Wholesale Studio: App für Ihre Produktliste"
+   },
+   "l": {
+    "en": "Products, customers and suppliers in one app on your computer. Turns PDF price lists into Excel. Pay once and download.",
+    "th": "สินค้า ลูกค้า ซัพพลายเออร์ ในแอปเดียวบนคอมพิวเตอร์ของคุณ แปลงใบราคา PDF เป็น Excel จ่ายครั้งเดียวแล้วดาวน์โหลด",
+    "my": "ကုန်ပစ္စည်း၊ ဖောက်သည်နှင့် ပေးသွင်းသူများ၊ သင့်ကွန်ပျူတာပေါ်ရှိ အက်ပ်တစ်ခုတည်းတွင်။ PDF စျေးနှုန်းစာရင်းကို Excel အဖြစ် ပြောင်းသည်။ တစ်ကြိမ်ပေးပြီး ဒေါင်းလုဒ်လုပ်ပါ။",
+    "zh": "商品、客户和供应商，一个应用，装在您的电脑上。把 PDF 价目表转成 Excel。一次付款，直接下载。",
+    "de": "Produkte, Kunden und Lieferanten in einer App auf Ihrem Computer. Macht aus PDF-Preislisten Excel-Tabellen. Einmal zahlen, herunterladen."
+   },
+   "kw": "inventory product list catalog price list pdf to excel pdf converter spreadsheet stock wholesale customers suppliers app software download รายการสินค้า สต็อก ใบราคา แปลง pdf เป็น excel โปรแกรม 库存 商品清单 PDF转Excel 软件",
+   "act": "buy",
+   "opts": [
+    {
+     "i": "wholesale-studio",
+     "n": {
+      "en": "Personal: one business",
+      "th": "ส่วนตัว: หนึ่งธุรกิจ",
+      "my": "ကိုယ်ပိုင်: လုပ်ငန်းတစ်ခု",
+      "zh": "个人版：一家企业",
+      "de": "Personal: ein Unternehmen"
+     },
+     "price": {
+      "usd": 19
+     },
+     "full": true
+    },
+    {
+     "i": "wholesale-studio-setup",
+     "n": {
+      "en": "Set up for you",
+      "th": "เราตั้งค่าให้",
+      "my": "ကျွန်ုပ်တို့ စီစဉ်ပေးမည်",
+      "zh": "我们为您设置",
+      "de": "Für Sie eingerichtet"
+     },
+     "price": {
+      "usd": 299
+     }
+    },
+    {
+     "i": "wholesale-studio-partner",
+     "n": {
+      "en": "Partner: up to 10 clients, a year",
+      "th": "พาร์ทเนอร์: ลูกค้าได้ถึง 10 ราย ต่อปี",
+      "my": "မိတ်ဖက်: ဖောက်သည် ၁၀ ဦးအထိ၊ တစ်နှစ်",
+      "zh": "合作伙伴：最多 10 家客户，每年",
+      "de": "Partner: bis zu 10 Kunden, pro Jahr"
+     },
+     "price": {
+      "usd": 499
+     },
+     "full": true
+    }
+   ],
+   "feat": true
+  },
+  {
+   "id": "pop-capture",
+   "cat": "data",
+   "n": {
+    "en": "POP Capture: paper forms into spreadsheets",
+    "th": "POP Capture แบบฟอร์มกระดาษเป็นตาราง",
+    "my": "POP Capture စာရွက်ပုံစံမှ ဇယားသို့",
+    "zh": "POP Capture：纸质表格变成电子表格",
+    "de": "POP Capture: Papierformulare werden Tabellen"
+   },
+   "l": {
+    "en": "Stock counts, deliveries and samples, from paper into Excel, with every unsure cell marked. We set it up for your own forms.",
+    "th": "นับสต็อก รับของ เก็บตัวอย่าง จากกระดาษลง Excel ช่องไหนไม่ชัดมีเครื่องหมายบอก เราตั้งค่าให้เข้ากับแบบฟอร์มของคุณ",
+    "my": "စတော့ခ်စာရင်း၊ ပစ္စည်းလက်ခံ၊ နမူနာစာရင်း စာရွက်ကနေ Excel ထဲ။ မသေချာတဲ့အကွက် အမှတ်အသားပြ။ သင့်ပုံစံတွေနဲ့ တပ်ဆင်ပေးသည်။",
+    "zh": "盘点、收货、样品登记，从纸张进入 Excel，不确定的格子都有标记。我们按您的表格设置好。",
+    "de": "Bestandslisten, Lieferungen und Proben vom Papier nach Excel, unsichere Felder sind markiert. Wir richten es für Ihre Formulare ein."
+   },
+   "kw": "paper forms to excel ocr scan stock count receiving samples lab warehouse data entry handwriting spreadsheet แบบฟอร์ม กระดาษ สแกน สต็อก คีย์ข้อมูล 表格 扫描 盘点 录入 formulare erfassen",
+   "act": "buy",
+   "opts": [
+    {
+     "i": "pop-capture-setup",
+     "n": {
+      "en": "Set up for your own forms",
+      "th": "ตั้งค่าให้เข้ากับแบบฟอร์มของคุณ",
+      "my": "သင့်ပုံစံတွေနဲ့ တပ်ဆင်ပေး",
+      "zh": "按您的表格设置",
+      "de": "Für Ihre Formulare eingerichtet"
+     },
+     "price": {
+      "usd": 999
+     }
+    }
+   ]
+  },
+  {
    "id": "merit-dead",
    "cat": "merit",
    "n": {
@@ -8536,6 +8705,44 @@
     "my": "฿600,000 မှစ၍ အဖွဲ့တစ်ဖွဲ့လျှင်",
     "zh": "每个董事会 ฿600,000 起",
     "de": "Ab ฿600,000 pro Vorstand"
+   }
+  },
+  {
+   "id": "esim",
+   "cat": "tours",
+   "n": {
+    "en": "eSIM for your trip",
+    "th": "eSIM สำหรับเดินทาง",
+    "my": "ခရီးသွား eSIM",
+    "zh": "旅行 eSIM",
+    "de": "eSIM für die Reise"
+   },
+   "l": {
+    "en": "Phone data abroad: Japan, Korea, China, Laos, Europe and 17 more.",
+    "th": "เน็ตมือถือในต่างประเทศ: ญี่ปุ่น เกาหลี จีน ลาว ยุโรป และอีก 17 ที่",
+    "my": "နိုင်ငံခြားတွင် ဖုန်းအင်တာနက်: ဂျပန်၊ ကိုရီးယား၊ တရုတ်၊ လာအို၊ ဥရောပ နှင့် နောက်ထပ် ၁၇ ခု။",
+    "zh": "出国手机上网：日本、韩国、中国、老挝、欧洲等 22 个国家和地区。",
+    "de": "Mobile Daten im Ausland: Japan, Korea, China, Laos, Europa und 17 weitere."
+   },
+   "kw": "esim e-sim sim card data roaming travel internet abroad japan korea china laos europe airalo ซิม ซิมเน็ต ซิมต่างประเทศ อีซิม เน็ตต่างประเทศ โรมมิ่ง 流量卡 电话卡 上网卡 漫游 ဆင်းကတ်",
+   "act": "book",
+   "btn": "buy",
+   "href": {
+    "en": "/esim/",
+    "th": "/th/esim/",
+    "my": "/my/esim/",
+    "zh": "/zh/esim/",
+    "de": "/de/esim/"
+   },
+   "covers": [
+    "esim-fee"
+   ],
+   "pshow": {
+    "en": "22 countries and regions",
+    "th": "22 ประเทศและภูมิภาค",
+    "my": "နိုင်ငံနှင့် ဒေသ ၂၂ ခု",
+    "zh": "22 个国家和地区",
+    "de": "22 Länder und Regionen"
    }
   },
   {

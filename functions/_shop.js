@@ -7,7 +7,8 @@
  * same currency, with price.part "tail" for an item's second price. The total is worked out here,
  * never taken from the browser.
  *
- * Under ฿10,000 (US$300) the buyer pays it all; from there, half now and half at delivery.
+ * Under ฿10,000 (US$300) the buyer pays it all; from there, half now and half at delivery. An option marked full
+ * (a download, which opens once paid) is paid in full at any price.
  */
 import { CARDS } from './_shop_data.js'
 import { prices } from './_services.js'
@@ -21,6 +22,15 @@ export const PAY = {
   // bitcoin by Lightning (functions/_lightning.js): her wallet's Lightning Address, '' while there is none
   lightning: 'g77kszun@pig.gy',
 }
+
+// Cards sold as a download: the file is the KV value at RT_LIMIT key 'file:<card>' (uploaded with wrangler, not
+// in this public repo). GET /api/buy/HD-xxxxxx/file hands it over once the order is paid.
+export const FILES = {
+  'wholesale-studio': { key: 'file:wholesale-studio', name: 'wholesale-studio.zip', type: 'application/zip' },
+  'wholesale-studio/wholesale-studio-partner': { key: 'file:wholesale-studio-partner', name: 'wholesale-studio-partner.zip', type: 'application/zip' },
+}
+/** The file an order of this card and option downloads: the option's own, else the card's. */
+export const fileOf = (card, opt) => FILES[card + '/' + opt] || FILES[card] || null
 
 export const optionOf = (card, opt) => {
   const c = CARDS[card]
@@ -61,7 +71,7 @@ export function quote(card, opt, qty, addon, walked) {
     k = add.unit ? Math.max(1, Math.min(add.max || 8, Math.floor(Number(addon)) || 1)) : n
     total += (walkNum(add.w && walked[add.w], 'price', 'THB') ?? add.fixed) * k
   }
-  const due = total >= HALF_FROM[cur] ? Math.ceil(total / 2) : total
+  const due = total >= HALF_FROM[cur] && !o.full ? Math.ceil(total / 2) : total
   return { total, due, cur, qty: n, opt: o.id, addon: k }
 }
 

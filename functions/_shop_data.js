@@ -330,6 +330,35 @@ export const CARDS = {
   "act": "open",
   "en": "Test your chatbot yourself"
  },
+ "wind-tunnel": {
+  "act": "buy",
+  "en": "AI research check: Scientific Integrity Wind Tunnel",
+  "opts": [
+   {
+    "id": "siwt-evidence-check",
+    "price": {
+     "usd": 99,
+     "w": "siwt-evidence-check"
+    },
+    "unit": false,
+    "max": 99,
+    "full": true
+   },
+   {
+    "id": "siwt-stress-test",
+    "price": {
+     "usd": 1499,
+     "w": "siwt-stress-test"
+    },
+    "unit": false,
+    "max": 99
+   }
+  ]
+ },
+ "wind-tunnel-kit": {
+  "act": "link",
+  "en": "Wind Tunnel research kit, free"
+ },
  "merchant": {
   "act": "buy",
   "en": "Unfuck my merchant services",
@@ -2402,6 +2431,55 @@ export const CARDS = {
   "act": "ask",
   "en": "Thai places data"
  },
+ "wholesale-studio": {
+  "act": "buy",
+  "en": "Wholesale Studio: your product list app",
+  "opts": [
+   {
+    "id": "wholesale-studio",
+    "price": {
+     "usd": 19,
+     "w": "wholesale-studio"
+    },
+    "unit": false,
+    "max": 99,
+    "full": true
+   },
+   {
+    "id": "wholesale-studio-setup",
+    "price": {
+     "usd": 299,
+     "w": "wholesale-studio-setup"
+    },
+    "unit": false,
+    "max": 99
+   },
+   {
+    "id": "wholesale-studio-partner",
+    "price": {
+     "usd": 499,
+     "w": "wholesale-studio-partner"
+    },
+    "unit": false,
+    "max": 99,
+    "full": true
+   }
+  ]
+ },
+ "pop-capture": {
+  "act": "buy",
+  "en": "POP Capture: paper forms into spreadsheets",
+  "opts": [
+   {
+    "id": "pop-capture-setup",
+    "price": {
+     "usd": 999
+    },
+    "unit": false,
+    "max": 99
+   }
+  ]
+ },
  "merit-dead": {
   "act": "buy",
   "en": "Merit (Buddhist good deeds) for someone who died",
@@ -2655,6 +2733,10 @@ export const CARDS = {
  "retreat": {
   "act": "link",
   "en": "Board retreat, five nights"
+ },
+ "esim": {
+  "act": "book",
+  "en": "eSIM for your trip"
  },
  "voice": {
   "act": "buy",

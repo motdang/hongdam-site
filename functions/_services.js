@@ -31,8 +31,11 @@ export const tailOf = (s, price) => (s.tail ? LADDER[rungOf((s.tail * price) / s
 export const rungOf = (b, L = LADDER) => L.reduce((best, v, i) => (Math.abs(v - b) < Math.abs(L[best] - b) ? i : best), 0)
 export const OPENED_MONTH = monthOf(Date.parse(OPENED + 'T00:00:00+07:00'))
 
+// An item added after the shop opened walks from its own first month (services.json "opened": "2026-12").
+export const openedOf = (id) => (SERVICES[id]?.opened ? Math.max(OPENED_MONTH, monthOf(Date.parse(SERVICES[id].opened + '-01T00:00:00+07:00'))) : OPENED_MONTH)
+
 /** The walk for one service. counts: {month number: orders}. */
-export function walk(id, counts, now, from = OPENED_MONTH) {
+export function walk(id, counts, now, from = openedOf(id)) {
   const s = SERVICES[id], L = ladderOf(id), r0 = rungOf(s.open, L), lo = rungOf(s.floor, L), hi = rungOf(s.ceiling, L)
   let r = r0
   const steps = []
