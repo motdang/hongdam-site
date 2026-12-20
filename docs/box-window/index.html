@@ -1,0 +1,272 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=theme-color content="#101116">
+<title>Box Window GP · Can you beat my pit calls?</title>
+<meta name=description content="Eight impossible-looking pit calls. Pick one of two moves, see both finishes and challenge a friend.">
+<meta property="og:title" content="You're on the pit wall. What's your call?"><meta property="og:description" content="Two cars, one crew. Play eight quick strategy duels and compare both finishes."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{background:#101116;color:#f5f5f8;font:17px/1.4 Arial,sans-serif;margin:0;--lime:#d8ff67}main{margin:auto;max-width:848px;padding:clamp(15px,3vw,30px)}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #383940}strong{font:italic 1000 23px Arial;letter-spacing:-1px}i{color:#ff8959}small,summary{font:bold 12px Arial;letter-spacing:1px;text-transform:uppercase;color:#bfc0ce}h1{font:italic 1000 clamp(37px,6.5vw,68px)/1 Arial;letter-spacing:-.058em;margin:13px 0;text-wrap:balance}p{color:#d4d6df;margin:12px 0 19px;font-size:clamp(17px,2.6vw,21px);text-wrap:pretty}button{border:1px solid #43444e;background:#23242d;color:inherit;border-radius:9px;font:bold 15px Arial;padding:12px 15px;cursor:pointer;touch-action:manipulation}button:hover{border-color:white}button:focus-visible{outline:3px solid #72dbff}.hot,#choices button:hover{background:var(--lime);color:#101116;border-color:transparent}#race{border-radius:12px;background:#1b1c24;overflow:hidden}svg{display:block;width:100%}#choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}#choices button{font-size:clamp(19px,3.4vw,31px);text-align:left;letter-spacing:-.035em;padding:18px}#choices span{display:block;font-size:15px;margin-top:7px;font-weight:400;letter-spacing:0}#choices b{display:inline-grid;place-items:center;border:4px solid currentColor;border-radius:50%;width:38px;height:38px;background:#131418;font-size:17px;margin-right:10px;vertical-align:middle}#line{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:17px 0}#line div{height:6px;border-radius:3px;background:#33353e}#line .here{background:white}#line .won{background:var(--lime)}#line .lost{background:#ff8959}#kind,#match{color:var(--lime)}#match{font-weight:bold;margin:9px 0}#match:empty{display:none}#tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}#tools button:first-child{flex:1}footer{color:#9da1b0;font-size:13px;margin-top:18px}dialog{background:#17181f;color:white;border:1px solid #575965;border-radius:16px;width:min(94vw,450px);padding:20px}dialog::backdrop{background:#03030bd9}dialog input{width:100%;padding:12px;font-size:16px;border:none;border-radius:6px;margin:10px 0}dialog img{display:block;width:200px;max-width:100%;margin:12px auto}#scrub{width:100%;accent-color:var(--lime)}.pair{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center;padding:15px;font-size:clamp(15px,2.6vw,23px);border-bottom:1px solid #36383f}.pair span{display:block;font-size:13px;color:#c5c8d2}.pair em{font-style:normal;color:#ff8959}.pair em:last-child{color:#72dbff}#next{width:100%;font-size:19px;margin:12px 0}#help{font-size:15px;color:#bbbfc8}summary{cursor:pointer}#pass{width:100%;margin-top:9px}#pass[hidden],[hidden]{display:none!important}#feedback{font-size:14px;color:var(--lime)}@media(max-width:550px){#choices button{padding:13px 10px}#choices b{display:grid;margin-bottom:9px}#choices span{font-size:13px}#choices{gap:7px}.pair{padding:12px 8px}.pair span{font-size:11px}strong{font-size:19px}button{font-size:14px;padding:11px}#tools{gap:5px}#tools button{font-size:13px}#record,#kind{font-size:11px}}
+#studio{display:block;margin:16px 0;padding:16px;border-radius:12px;background:#1b2410;border:2px solid var(--lime);color:inherit;text-decoration:none}#studio b{color:var(--lime);font-size:20px;display:block}#studio span{display:block;color:#e2e4ea;font-size:16px;margin-top:6px}#studio em{font-style:normal;font-weight:bold;color:white}</style>
+<main><small>HONGDAM / PIT WALL</small><header><strong><i>///</i> BOX WINDOW <i>GP</i></strong><button onclick="daily()">Daily call →</button></header>
+<div id=line></div><div class=row><small id=kind></small><small id=record></small></div>
+<h1 id=title></h1><p id=desc></p><div id=match></div><div id=race></div><div id=choices></div>
+<div class=row id=extra><button onclick="hint()" id=help>Hint</button><button onclick="passPhone()">Pass the phone →</button></div>
+<div id=review hidden><div class=row><small id=frame></small><small>Replay both calls</small></div><input id=scrub aria-label="Compare race lap" type=range min=0 max=12 value=12 oninput="replay()"><button id=next class=hot onclick="next()"></button></div>
+<div id=tools><button id=invite onclick="send()">Challenge a friend</button><button id=copy onclick="copyLink()">Copy link</button><button onclick="shareMore()" id=more>QR + card</button></div>
+<button id=pass hidden onclick="newRun()">Play eight new calls</button><a id=studio hidden href="/box-window-studio/"><b>Run the whole race yourself →</b><span>The studio: book both cars’ stops lap by lap, let the solver search thousands of plans, then drive Vega’s lap and carry your time into the race. <em id=studioPrice>One payment.</em></span></a>
+<div id=feedback aria-live=polite></div><footer>Fictional race · 22 cars · 12 laps left<br>Pick the higher team score. Each call is a separate simulation.</footer>
+</main>
+<dialog id=sheet><div class=row><b id=sheetTitle>Scan to play</b><button onclick="$('sheet').close()">Close</button></div><div id=code></div><input id=url readonly aria-label="Challenge link" onclick="this.select()"><div class=row><button onclick="card()" class=hot>Save story card</button><button onclick="download()">Save playable file</button></div><p style="font-size:15px">Friends see your picks after they choose.</p></dialog>
+<script src="qrcode.js"></script><script>
+
+</script><script>
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t,colors=['#ff8959','#72dbff'],names=['Vega','Mori','Bell','Sato','Costa','Diaz','Liu','West','Khan','Roux','Park','Neri','Sanz','Reed','Chen','Berg','Novak','Ives','Gray','Luna','Ford','Ames'],tires={S:'Soft',M:'Medium',H:'Hard',I:'Inter',W:'Full wet'},life={S:10,M:18,H:26,I:20,W:18},points=[25,18,15,12,10,8,6,4,2,1],paces=['Save','Balance','Push'],clone=x=>({...x,log:x.log.slice(),sc:x.sc.slice(),wet:x.wet.slice(),c:x.c.map(c=>({...c,sets:{...c.sets},used:c.used.slice()}))}),rank=x=>[...x.c].sort((a,b)=>a.t-b.t||a.id-b.id),pos=(x,i)=>rank(x).findIndex(c=>c.id===i)+1,valid=c=>c.used.some(wetT)||new Set(c.used).size>1,done=x=>x.l>52
+const ink={S:'#ff676b',M:'#ffda56',H:'#f8f8f8',I:'#61ea94',W:'#6cabff'},wetT=t=>t==='W'||t==='I',match=(r,t)=>r===2?t==='W':r?t==='I':!wetT(t)
+let z=0,s;
+s={l:41,wet:[],sc:[],slow:false,log:[],c:names.map((name,id)=>{
+let k=[2,4,0,1,3][id]??id,tire=id===0?'M':id===1?'S':k%2?'M':'H',age=id===0?16:id===1?9:k%2?13:12
+return {id,name,t:k<5?[0,2.8,3.6,5.1,6.8][k]:7+(k-4)*1.95,tire,age,wear:age/life[tire],used:id<2||k%2?[tire]:['S','H'],sets:{S:1,M:1,H:1,I:2,W:2},when:id===0?'41':id===1?'42':'auto',next:id===0?'H':'M',pace:1,energy:id?55:75,boost:false,damage:false,stops:0,ot:false,base:id<2?-.27+id*.09:.045*k-.18}
+})}
+for(let l=41;l<=52;l++){s.wet[l]=z===3&&l<=45?2:z===1&&l>=44&&l<=48;s.sc[l]=z===2&&l<=42}
+detect(s);
+function detect(x){let a=rank(x);a.forEach((c,k)=>c.ot=k>0&&!x.sc[x.l-1]&&c.t-a[k-1].t<=1)}
+function auto(x,c){
+let l=x.l,wet=x.wet[l],remaining=53-l
+if(wet){let t=wet===2?'W':'I';return c.tire!==t&&c.sets[t]?t:null}
+let dry=Object.keys(tires).filter(k=>!wetT(k)&&c.sets[k]&&(valid(c)||k!==c.tire))
+if(!dry.length)return null
+let need=wetT(c.tire)||c.damage||c.wear>=.98||(!valid(c)&&(l>=(c.id<2?43+c.id:42+c.id%5)||x.sc[l]||l===52))
+if(!need)return null
+if(!wetT(c.tire)&&x.wet[l+1]&&l<52&&!c.damage)return null
+return dry.find(k=>life[k]>=remaining)||dry.at(-1)}
+function choice(x,c){return c.when==='auto'?auto(x,c):+c.when===x.l&&c.sets[c.next]?c.next:null}
+function pitInfo(x){
+let p=x.c.map(c=>choice(x,c)),wait=[0,0],a=x.c[0].t<=x.c[1].t?0:1
+if(p[0]&&p[1])wait[1-a]=Math.max(0,5.5+(x.slow?3:0)+(x.c[a].damage?6:0)-Math.abs(x.c[0].t-x.c[1].t))
+return {p,wait}}
+function lap(x){
+let l=x.l,sc=x.sc[l],wet=x.wet[l],{p,wait}=pitInfo(x),order=rank(x),lead=order[0].t,events=[]
+for(let [k,c] of order.entries()){
+let i=c.id,us=i<2,stop=p[i],delta=0
+if(sc)c.t=lead+(c.t-lead)*.38+k*.58
+if(stop){
+delta=(sc?11:21)+(wait[i]||0)+(us&&x.slow?3:0)+(c.damage?6:0)
+c.damage=false;c.tire=stop;c.age=c.wear=0;c.used.push(stop);c.sets[stop]--;c.stops++;c.when='auto'
+if(us){events.push(c.name+' took '+tires[stop]+(wait[i]?' · waited '+wait[i].toFixed(1)+'s':''));c.next=Object.keys(tires).find(t=>c.sets[t])||'M'}
+}
+let boost=c.boost&&!sc&&c.energy>=25,wrong=!match(wet,c.tire)
+let pace=c.base+({S:-.75,M:-.32,H:0,I:0,W:0}[c.tire])+c.wear*.92+Math.max(0,c.wear-.85)*5.5+(wrong?(wet===2?(wetT(c.tire)?4:12):wet?(wetT(c.tire)?3:8):5):0)+(c.damage?1.4:0)+[.47,0,-.44][c.pace]-(boost?.72:0)-(c.ot?.3:0)
+c.t+=delta+(sc?118:87+(wet?8:0)+pace)
+c.age++;c.wear+=(sc?.38:[.77,1,1.31][c.pace])*(wrong?2.2:1)/life[c.tire]
+c.energy=Math.min(100,c.energy+(sc?12:[12,4,0][c.pace])-(boost?25:0))
+if(boost)c.boost=false
+}
+x.l++;x.slow=false;detect(x);return events}
+function result(x){let a=rank(x),pts=0,bad=0,total=0,p=[]
+for(let i=0;i<2;i++){let c=x.c[i],k=a.indexOf(c);p.push(k+1);if(valid(c))pts+=points[k]||0;else bad++;total+=c.t}
+return {pts,bad,total,p,value:pts*1000-bad*100000-total}}
+let deck=[
+['Tire gamble','Soft or hard?','Choose the set that earns the team more points. Vega pits now with 12 laps left. Softs are faster but last about 10 laps. Hards last 26. Mori pits next lap.',4,[['Soft','More speed now',41,42,1,'S'],['Hard','Make it to the flag',41,42,1,'H']],'A second stop costs 21 seconds.','Softs wear out before the finish. The hard set saves Vega a second trip through the pits.'],
+['Cloudburst','How wet is too wet?','Five laps of heavy rain, then dry asphalt. Pick Vega’s tires. Mori takes full wets on the next lap.',5,[['Full wet','Deep water',41,42,1,'W'],['Inter','Light rain',41,42,1,'I']],'A mismatched set triggers an automatic switch on the next lap.','The intermediates cost Vega grip and an extra stop. Full wets last until the track dries.'],
+['The queue','One lap of cheap stops.','A stop costs 11 seconds now, 21 when the safety car leaves next lap. Mori needs tires now. Bring Vega in too and Mori waits 2.3 seconds.',0,[['Pit both','Take the queue',41,41],['Mori alone','Vega waits two laps',43,41]],'Vega’s soft tires last about ten laps. Twelve remain.','Waiting gives Vega ten laps on softs. An early set wears out and costs another stop.'],
+['The extra lap','Same cars. One more yellow lap.','Two laps of cheaper stops behind the safety car. Mori needs tires now. If both pit, Mori waits 2.3 seconds.',1,[['Pit both','Take the queue',41,41],['Mori alone','Vega waits two laps',43,41]],'Behind the safety car, tires wear at 38% of normal speed.','The extra slow lap saves enough rubber. Vega can take the cheap stop and finish on that set.'],
+['The rain dance','Would you buy tires for three laps?','Rain arrives on lap 44. Vega and Mori have just 11% and 10% of tire life left. Both will need rain tires.',2,[['Wait for rain','Both switch on lap 44',44,44],['Buy dry tires','Vega now, Mori next lap',41,42]],'Each extra stop takes 21 seconds.','Worn tires cost time, but the extra dry stops cost more. Waiting lets both switch directly to rain tires.'],
+['The broken nose','Who gets the garage?','Vega has a broken wing. Repairs take six seconds. Mori is only 3.2 seconds behind and needs tires.',3,[['Repair first','Vega now, Mori next lap',41,42],['Mori first','Mori now, Vega on lap 43',43,41]],'Damage costs 1.4 seconds a lap. Check how long the fresh soft tires must last.','In this model, two laps of damage cost less than another pit stop for worn softs.'],
+['The selfish podium','Would you trade away second place?','Mori pits now. Vega can take softs on lap 43 or 44. Maximize the two drivers’ combined points.',4,[['Lap 43','Give Vega the earlier stop',43,41],['Lap 44','Keep Vega out one more lap',44,41]],'Second to third costs three points. Seventh to fifth earns four.','Vega drops from second to third, but Mori climbs from seventh to fifth. The team gains one point.'],
+['The lead foot','Can you be too fast?','Vega pits on lap 44. Mori pits now. Both can push all the way or keep a steady pace.',4,[['Push both','Faster laps, more wear',44,41,2],['Keep it steady','Normal tire wear',44,41,1]],'Pushing adds 31% to tire wear.','Pushing burns through the new tires. Vega needs another stop, wiping out the early gains.']
+]
+let answered=new Set(),round=0,wins=0,picked=-1,paths=[],flashing=true,helped=false,quickTitle,quickSub
+function scenario(j,d=cur()){
+let x=clone(seed),v=d[4][j],g=d[7]
+if(g){
+for(let l=41;l<=52;l++){x.sc[l]=g.sc.includes(l);x.wet[l]=g.wet[l-41]}
+x.c[0].damage=g.damage
+for(let i=0;i<2;i++){let c=x.c[i],k=g.cars[i];c.tire=k[0];c.age=k[1];c.wear=k[1]/life[k[0]];c.used=[k[0]];c.when=String(v[2+i]);c.next=v[5+i];c.pace=v[4]}
+return x}
+for(let l=41;l<=52;l++){x.sc[l]=d[3]===0&&l===41||d[3]===1&&l<43;x.wet[l]=d[3]===5&&l<=45?2:d[3]===2&&l>=44&&l<=48}
+x.c[0].damage=d[3]===3
+for(let i=0;i<2;i++){let c=x.c[i];c.when=String(v[2+i]);c.next=i===0&&v[5]?v[5]:x.wet[c.when]===2?'W':x.wet[c.when]?'I':i?'M':'S';c.pace=v[4]||1}
+return x}
+function path(j,d){let x=scenario(j,d),frames=[]
+for(;;){frames.push({...result(x),stops:x.c.slice(0,2).map(c=>c.stops)});if(done(x))return frames;lap(x)}}
+function car(x,y,i){return `<g transform="translate(${x},${y})" fill="${colors[i]}"><path d="M-180 -3H-12 M-132 14H-23 M-200 -17H-28" stroke="${colors[i]}" stroke-width="2" opacity=".38"/><g fill="#090b10" stroke="#555962"><rect x="12" y="-32" width="28" height="19" rx="4"/><rect x="12" y="13" width="28" height="19" rx="4"/><rect x="121" y="-32" width="24" height="16" rx="4"/><rect x="121" y="16" width="24" height="16" rx="4"/></g><path d="M0 -27H11V-9L43 -10 63 -21H97L111 -10 154 -4V-27L165 -31 170 0 165 31 154 27V4L111 10 97 21H63L43 10 11 9V27H0Z"/><path d="M39 -6L78 -13 103 -7 119 0 103 7 78 13 39 6Z" fill="#15171a"/><circle cx="93" r="8" fill="#ecece2"/><path d="M98 -6V6" stroke="#14161b" stroke-width="4"/><text x="57" y="5" font-size="14" fill="white" font-weight="bold">${i?27:14}</text></g>`}
+const seed=clone(s),base=new URL('.',location.href).href,online=/^https?:$/.test(location.protocol)
+const cur=()=>dayMode&&dayCard?dayCard:deck[round],today=()=>Math.floor(Date.now()/86400000)
+const plural={S:'softs',M:'mediums',H:'hards',I:'inters',W:'full wets'},blurb={S:'Fastest · about 10 laps',M:'About 18 laps',H:'Slowest · 26 laps',W:'Deep water',I:'Light rain'}
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function skies(w){
+ let runs=[];w.forEach((v,k)=>{let q=runs.at(-1);if(q&&q.v===v)q.to=41+k;else runs.push({v,to:41+k})})
+ let t=runs.map(q=>['dry','light rain','heavy rain'][q.v]+(q.to<52?' to lap '+q.to:' to the flag')).join(', then ')+'.'
+ return t[0].toUpperCase()+t.slice(1)}
+// One call per UTC day, drawn from the race model. The same day number gives the same call on every device.
+function makeCard(seed,force){
+ let r=rng(seed*7919+101),int=(a,b)=>a+Math.floor(r()*(b-a+1)),pick=a=>a[int(0,a.length-1)],dry=['S','M','H'],on=l=>l===41?'now':'on lap '+l
+ for(let n=0;n<400;n++){
+ let fam=force&&n<300?force:pick(['tire','tire','rain','when','when','when','queue','pace','pace','order'])
+ let cars=[0,1].map(()=>{let t=pick(dry);return[t,int(Math.round(life[t]*.45),Math.round(life[t]*.9))]})
+ let g={sc:[],wet:Array(12).fill(0),damage:false,cars},other=i=>pick(dry.filter(t=>t!==cars[i][0])),tv=other(0),tm=other(1),kind,ask,hint,ch,auto=true
+ if(fam==='tire'){
+ let p=int(41,45);if(r()<.25)g.sc=[p]
+ ch=dry.filter(t=>t!==cars[0][0]).map(t=>[tires[t],blurb[t],p,'auto',1,t,'M'])
+ kind='Compound';ask='Vega pits '+on(p)+'. Which set?';hint='Softs last about 10 laps, mediums 18, hards 26. Past 85% wear a set loses time fast.'
+ }else if(fam==='rain'){
+ let a=int(40,45),b=int(Math.max(a,42),49);g.wet=g.wet.map((_,k)=>41+k<=a?2:41+k<=b?1:0)
+ ch=['W','I'].map(t=>[tires[t],blurb[t],41,'auto',1,t,'M'])
+ kind='Rain call';ask='Both cars are on dry tires in the rain. Vega pits now. Which set?';hint='Full wets suit heavy rain, inters light rain. After a stop, a mismatched set is swapped on the next lap, and that swap is another stop.'
+ }else if(fam==='when'){
+ let p=int(42,46),z=r()
+ if(z<.3){let R=int(42,46),E=int(R+1,50);g.wet=g.wet.map((_,k)=>41+k>=R&&41+k<=E?1:0)}
+ else if(z<.55){let E=int(41,45);g.wet=g.wet.map((_,k)=>41+k<=E?1:0)}
+ else if(z<.85)g.sc=r()<.5?[41]:[41,42]
+ let fit=l=>[tv,'I','W'][g.wet[l-41]]
+ ch=[['Now',tires[fit(41)],41,'auto',1,fit(41),'M'],['Lap '+p,tires[fit(p)],p,'auto',1,fit(p),'M']]
+ kind='Timing';ask='Vega’s next stop: '+plural[fit(41)]+' now, or '+plural[fit(p)]+' on lap '+p+'.';hint='A stop costs 21 seconds, 11 behind the safety car. On the wrong set for the weather a car loses 5 to 8 seconds a lap.'
+ }else if(fam==='queue'){
+ g.sc=r()<.5?[41]:[41,42];let k=int(42,44);auto=false
+ ch=[['Pit both','Mori queues behind Vega',41,41,1,tv,tm],r()<.5?['Split','Mori waits until lap '+k,41,k,1,tv,tm]:['Split','Vega waits until lap '+k,k,41,1,tv,tm]]
+ kind='The queue';ask='Both cars need tires and share one crew. Vega takes '+plural[tv]+', Mori '+plural[tm]+'.';hint='The crew needs 5.5 seconds between cars, and Mori is 3.2 seconds behind Vega.'
+ }else if(fam==='pace'){
+ let pv=int(41,44),pm=int(41,44),pair=pick([[2,1],[1,0],[2,0]]),sub=['Slower laps · 23% less wear','Normal pace and wear','Faster laps · 31% more wear'];auto=false
+ ch=pair.map(q=>[paces[q],sub[q],pv,pm,q,tv,tm])
+ kind='Pace';ask='Vega pits '+on(pv)+' for '+plural[tv]+', Mori '+on(pm)+' for '+plural[tm]+'. Both cars run one pace to the flag.';hint='Push gains 0.44 seconds a lap. Save gives up 0.47.'
+ }else{
+ g.damage=true;let k=int(42,43);auto=false
+ ch=[['Repair first','Vega now, Mori on lap 42',41,42,1,tv,tm],['Tires first','Mori now, Vega on lap '+k,k,41,1,tv,tm]]
+ kind='Repair order';ask='Both cars need tires and share one crew. Vega takes '+plural[tv]+', Mori '+plural[tm]+'.';hint='Damage costs 1.4 seconds a lap. The repair adds 6 seconds to Vega’s stop.'
+ }
+ let card=[kind,'','',-1,ch,hint,'',g,fam],res=[story(card,0),story(card,1)],gap=Math.abs(res[0].pts-res[1].pts)
+ if(res[0].bad||res[1].bad||gap<3||gap>12)continue
+ let w=res[0].pts>res[1].pts?0:1,because=why(res[1-w],res[w])
+ if(!because.length)continue
+ if(r()<.5){ch.reverse();res.reverse();w=1-w}
+ card[1]=ch[0][0]+' or '+ch[1][0].toLowerCase()+'?'
+ card[2]=[ask,'Vega has '+cars[0][1]+' laps on '+plural[cars[0][0]]+', Mori '+cars[1][1]+' on '+plural[cars[1][0]]+'.',skies(g.wet),g.sc.length?'Safety car '+(g.sc.length>1?'on laps 41 and 42':g.sc[0]===41?'this lap':'on lap '+g.sc[0])+': a stop costs 11 seconds then, not 21.':'',g.damage?'Vega has a broken wing: 1.4 seconds a lap until a stop, where the repair adds 6 seconds.':'',auto?'Mori’s stops are automatic.':''].filter(Boolean).join(' ')
+ let line=i=>ch[i][0]+': Vega P'+res[i].p[0]+', Mori P'+res[i].p[1]+', '+res[i].pts+' points'
+ card[6]=line(w)+'. '+line(1-w)+'. Pick '+ch[1-w][0].toLowerCase()+' and '+because.join(', and ')+'.'
+ return card}
+ return null}
+const makeDaily=day=>makeCard(day)||fixed[day%8]
+// What the two calls do differently over the twelve laps, counted lap by lap.
+function story(d,j){let x=scenario(j,d),o=[0,1].map(()=>({wrong:0,worn:0,wait:0,dmg:0}))
+ while(!done(x)){let {p,wait}=pitInfo(x);for(let i=0;i<2;i++){let c=x.c[i],t=p[i]||c.tire;if(!match(x.wet[x.l],t))o[i].wrong++;if(!p[i]&&c.wear>.85)o[i].worn++;o[i].wait+=wait[i]||0;if(c.damage&&!p[i])o[i].dmg++}lap(x)}
+ return {...result(x),stops:x.c.slice(0,2).map(c=>c.stops),o}}
+function why(L,W){let out=[],who=['Vega','Mori'],laps=v=>v+(v>1?' more laps':' more lap')
+ for(let i=0;i<2;i++){let n=k=>L.o[i][k]-W.o[i][k],st=L.stops[i]-W.stops[i]
+ if(st>0)out.push(who[i]+' makes '+(st>1?st+' more stops':'one more stop'))
+ if(n('wrong')>0)out.push(who[i]+' runs '+laps(n('wrong'))+' on the wrong tires for the weather')
+ if(n('worn')>1)out.push(who[i]+' runs '+laps(n('worn'))+' on worn tires')
+ if(n('wait')>=1.5)out.push(who[i]+' waits '+n('wait').toFixed(1)+' more seconds for the crew')
+ if(n('dmg')>0)out.push(who[i]+' drives '+laps(n('dmg'))+' with the broken wing')}
+ return out}
+// Eight calls drawn from one number; set 0 is the hand-written eight.
+const fixed=deck
+let set=0
+function makeSet(id){let r=rng(id*104729+7),f=['tire','rain','when','queue','pace','order','when','tire']
+ for(let i=7;i>0;i--){let k=Math.floor(r()*(i+1));[f[i],f[k]]=[f[k],f[i]]}
+ return f.map((fam,j)=>makeCard(5e6+id*8+j,fam)||fixed[j])}
+function useSet(id){set=id;deck=id?makeSet(id):fixed;winners=deck.map(d=>path(0,d)[12].pts>path(1,d)[12].pts?1:2)}
+// Links carry picks as a five-character code, not as digits.
+const B3=6561,mask=(salt,k)=>Math.floor(rng(salt*31+k*7+3)()*B3),pack=a=>a.reduce((n,v,i)=>n+v*3**i,0),unpack=n=>Array.from({length:8},(_,i)=>Math.floor(n/3**i)%3)
+function code(n,k){let salt=Math.floor(Math.random()*1296);return salt.toString(36).padStart(2,'0')+((n+mask(salt,k))%B3).toString(36).padStart(3,'0')}
+function decode(c,k){let salt=parseInt(c.slice(0,2),36),m=parseInt(c.slice(2),36);return m<B3?(m-mask(salt,k)+B3)%B3:null}
+function saveRun(){try{localStorage.setItem('bw-duel-v2',JSON.stringify({set,answers,friend,round,first,dayDone}))}catch{}}
+function loadRun(){try{let v=JSON.parse(localStorage.getItem('bw-duel-v2'));return v&&Array.isArray(v.answers)&&v.answers.length===8?v:null}catch{return null}}
+//ui
+let dayCard=null,dayNum=0,dayFriend=-1,dayDone=0
+let answers=Array(8).fill(0),friend=answers.slice(),passPick=null,summary=false,dayMode=false,first=0,passStart=false
+const original='<!doctype html>'+document.documentElement.outerHTML
+const tok=()=>dayMode?'gpd2-'+dayNum+'-'+code(picked+1+3*Math.floor(Math.random()*2187),dayNum):'gp2-'+set.toString(36)+'-'+(summary?first:round)+'-'+code(pack(answers),set),theirs=()=>passPick??(dayMode?dayFriend:friend[round]-1)
+function link(){return base+'#'+tok()}
+function parse(raw){
+ let m=/^gp1-([0-7])-([012]{8})$/.exec(raw),n=/^gpd-(\d{5})-([012])$/.exec(raw),p=/^gp2-([0-9a-z]{1,6})-([0-7])-([0-9a-z]{5})$/.exec(raw),q=/^gpd2-(\d{5})-([0-9a-z]{5})$/.exec(raw)
+ if(q&&+q[1]<=today()){let v=decode(q[2],+q[1]);if(v!==null)return {day:+q[1],pick:v%3}}
+ if(n&&+n[1]<=today())return {day:+n[1],pick:+n[2]}
+ if(p){let id=parseInt(p[1],36),v=decode(p[3],id);if(v!==null)return {set:id,i:+p[2],a:unpack(v)}}
+ return m?{set:0,i:+m[1],a:m[2].split('').map(Number)}:null}
+function start(){
+ let d=parse(location.hash.slice(1))||parse(document.documentElement.dataset.duel||''),sv=loadRun()
+ dayDone=sv?.dayDone||0
+ if(d&&!d.day){useSet(d.set);friend=d.a;round=first=d.i;answers=Array(8).fill(0)}
+ else if(sv){useSet(sv.set);answers=sv.answers;friend=sv.friend||Array(8).fill(0);round=sv.round%8;first=sv.first%8}
+ else{useSet(0);answers=Array(8).fill(0);friend=answers.slice();round=first=0}
+ passStart=false;passPick=null;dayMode=false
+ if(d&&d.day)return openDaily(d.day,d.pick-1)
+ if(answers[round])return next()
+ draw()}
+function openDaily(day,pick){passStart=false;passPick=null;dayNum=day;dayCard=makeDaily(day);dayFriend=pick;dayMode=true;draw()}
+function daily(){let t=today();if(dayDone===t){notice('Today’s call is played. It changes at 00:00 UTC.');return}if(dayMode&&dayNum===t)return;openDaily(t,-1)}
+function newRun(){try{history.replaceState(null,'',location.pathname)}catch{}useSet(1+Math.floor(Math.random()*2e6));friend=Array(8).fill(0);answers=friend.slice();round=first=0;dayMode=false;passPick=null;draw()}
+const winsFor=arr=>arr.reduce((n,v,i)=>n+Number(v===winners[i]),0)
+let winners=[]
+const count=()=>answers.filter(Boolean).length
+function meter(){
+ $('line').innerHTML=answers.map((v,i)=>'<div class="'+(v?v===winners[i]?'won':'lost':i===round&&!dayMode?'here':'')+'"></div>').join('')
+ put('record',count()?winsFor(answers)+' / '+count()+' correct':'12 laps left')
+}
+function notice(t){put('feedback',t)}
+function draw(){
+ summary=false;picked=-1;paths=[path(0),path(1)];notice('');meter();saveRun();$('studio').hidden=true
+ let d=cur()
+ put('kind',(dayMode?'Daily · '+new Date(dayNum*864e5).toLocaleDateString('en',{day:'numeric',month:'short',timeZone:'UTC'}):passPick!==null?'Player 2':friend[round]?'Duel':'Call '+(count()+1)+'/8')+' · '+d[0])
+ put('title',d[1]);put('desc',d[2]);put('match',passPick!==null?'Player 1 locked in. Your turn.':theirs()>=0?'A friend made this call. Pick to reveal it.':'')
+ $('race').innerHTML=`<svg viewBox="0 0 760 170" aria-label="Vega third, Mori fifth, 3.2 seconds apart"><path stroke="#535665" stroke-dasharray="32 17" stroke-width="2" d="M0 85H760"/><path d="M706 0v170" stroke="#d8ff67" stroke-width="4"/>${car(484,43,0)}${car(307,127,1)}<g font-family="Arial" font-weight="bold" font-size="27"><text fill="#ff8959" x="22" y="51">P3  VEGA</text><text fill="#72dbff" x="22" y="137">P5  MORI</text><text fill="#fff" x="525" y="137">+3.2s</text></g></svg>`
+
+ $('choices').innerHTML=d[4].map((a,j)=>'<button onclick="choose('+j+')">'+(a[5]&&d[4][0][5]!==d[4][1][5]?'<b style="color:'+ink[a[5]]+'">'+a[5]+'</b>':'')+a[0]+'<span>'+a[1]+'</span></button>').join('')
+ $('review').hidden=$('pass').hidden=false;$('pass').hidden=$('review').hidden=true
+ $('extra').hidden=$('help').hidden=false;$('extra').lastElementChild.hidden=passPick!==null||passStart
+ $('tools').hidden=passPick!==null||passStart
+ if(passStart)put('match','Player 1 · Pick secretly, then hand over the phone.')
+ put('invite',online?'Challenge a friend':'Send playable challenge');window.scrollTo(0,0)}
+function hint(){put('desc',cur()[2]+' '+cur()[5]);$('help').hidden=true}
+function passPhone(){passStart=true;draw()}
+function choose(j){
+ if(picked>=0||summary)return
+ if(passStart){passStart=false;passPick=j;draw();return}
+ let rival=theirs();picked=j;if(dayMode){if(dayNum===today())dayDone=dayNum}else answers[round]=j+1;meter()
+ let d=cur(),v=paths[j][12].pts,other=paths[1-j][12].pts,gap=Math.abs(v-other)
+ put('title',(v>other?'You gained ':'You gave up ')+gap+(gap===1?' point.':' points.'))
+ put('desc',d[6]);put('match',rival<0?'':(rival===j?'Same call! ':v>other?'You win! ':'They win! ')+(passPick===null?'Friend':'Player 1')+' chose '+d[4][rival][0]+' · '+paths[rival][12].pts+' vs your '+v)
+ $('choices').innerHTML='';$('extra').hidden=true;$('tools').hidden=$('review').hidden=false
+ saveRun();$('studio').hidden=!studioOn;put('next',count()===8?'See scorecard →':'Next call →');$('scrub').value=12;replay();put('invite',online?'Challenge a friend':'Send playable challenge');notice('')}
+function replay(){
+ let n=+$('scrub').value;put('frame',n?'After lap '+(40+n):'Before lap 41')
+ $('race').innerHTML=paths.map((a,j)=>'<div class=pair><b>'+cur()[4][j][0]+'<span>'+(j===picked?'You · ':'')+a[12].pts+' final pts</span></b>'+a[n].p.map((p,k)=>'<em>'+names[k]+' P'+p+'<span>'+a[n].stops[k]+' stop'+(a[n].stops[k]===1?'':'s')+'</span></em>').join('')+'</div>').join('')}
+function next(){
+ let was=dayMode;passPick=null;dayMode=false
+ if(count()<8){if(!was||answers[round])do{round=(round+1)%8}while(answers[round]);draw();return}
+ summary=true;put('title',winsFor(answers)+' / 8 pit calls.');put('kind','Finish line');put('desc','Challenge a friend to run all eight.');saveRun();$('studio').hidden=!studioOn
+ put('match',friend.every(Boolean)?'You '+winsFor(answers)+' · Friend '+winsFor(friend):'')
+ $('race').innerHTML=deck.map((d,i)=>'<div class=pair><b>'+d[0]+'</b><span>'+d[4][answers[i]-1][0]+'</span><small>'+(answers[i]===winners[i]?'+ Won':'Missed')+'</small></div>').join('')
+ $('review').hidden=true;$('pass').hidden=false;put('invite',online?'Share my score':'Send playable scorecard');window.scrollTo(0,0)}
+function message(){return summary?'I got '+winsFor(answers)+'/8 on the pit wall. Beat that?':cur()[1]+' '+cur()[4].map(a=>a[0]).join(' or ')+(picked<0?'? Try this pit call.':'? Pick before you see my call.')}
+function file(){let raw=original.replace(/^<!doctype html><html[^>]*>/i,'<!doctype html><html lang="en" data-duel="'+tok()+'">');return new File([raw],'BoxWindow-Duel.html',{type:'text/html'})}
+function save(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)}
+function download(){save(file(),'BoxWindow-Duel.html');notice('Send the downloaded HTML file to play offline.')}
+async function send(){
+ try{let data={title:'Box Window GP',text:message()};if(online)data.url=link();else data.files=[file()]
+ if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){await navigator.share(data);return}
+ }catch(e){if(e.name==='AbortError')return}
+ if(online)shareMore();else download()}
+async function copyLink(){try{await navigator.clipboard.writeText(link());notice('Challenge link copied.')}catch{shareMore();$('url').select()}}
+function qr(){let q=qrcode(0,'M');q.addData(link());q.make();return q}
+function shareMore(){if(online){$('code').innerHTML=qr().createImgTag(6,24,'Scan to play');$('url').value=link()}else{put('sheetTitle','Send a playable file');$('url').hidden=true;$('sheet').querySelector('p').textContent='Send the HTML file. Open it in a browser to play offline.'}$('sheet').showModal()}
+function card(){
+ let canvas=document.createElement('canvas'),c=canvas.getContext('2d');canvas.width=1080;canvas.height=1920
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function write(t,x,y,size,col='#fff',style='bold'){c.fillStyle=col;c.font=style+' '+size+'px Arial';c.fillText(t,x,y,940)}
+ rect(0,0,1080,1920,'#101116');let lime='#d8ff67'
+ write('HONGDAM / BOX WINDOW GP',70,170,60,'#ff8959','italic 900')
+ write(summary?'MY PIT WALL SCORE':dayMode?'DAILY CALL  /  LAP 41':'MAKE THE CALL  /  LAP 41',70,310,43,lime)
+ write(summary?winsFor(answers)+' / 8':cur()[1],70,460,96,'white','italic 900')
+ let t=summary?'Two drivers. Eight calls. Can you beat me?':cur()[2],line='',y=565;c.font='47px Arial'
+ for(let word of t.split(' ')){if(c.measureText(line+word).width>920){write(line,70,y,47,'#d9d9df','normal');line='';y+=62}line+=word+' '}write(line,70,y,47,'#d9d9df','normal')
+ if(!summary)cur()[4].forEach((a,i)=>{rect(70,875+i*144,940,120,'#272831');write((i?'B    ':'A    ')+a[0],108,954+i*144,57,i?'#72dbff':'#ff8959')})
+ else answers.forEach((v,i)=>rect(70+i*118,920,104,104,v===winners[i]?lime:'#ff8959'))
+ if(online){let q=qr(),n=q.getModuleCount(),z=Math.floor(426/(n+8)),side=(n+8)*z,x=(1080-side)/2;rect(x,1190,side,side,'white');for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))rect(x+(j+4)*z,1190+(i+4)*z,z,z,'black')}
+ write(online?'SCAN TO PLAY':'WHAT WOULD YOU DO?',70,1735,60,lime);write('Fictional race  /  Box Window GP',70,1810,34)
+ canvas.toBlob(b=>save(b,'BoxWindow-Story.png'))}
+if(!online){$('copy').hidden=true;put('more','Story card');put('invite','Save challenge')}
+const studioOn=!!$('studio').getAttribute('href')
+if(studioOn)fetch('/api/box-window/status').then(r=>r.json()).then(j=>{if(j.price)put('studioPrice',j.price+', one payment.')}).catch(()=>{})
+window.onhashchange=()=>{passStart=false;start()};document.onkeydown=e=>{if($('sheet').open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(['1','2'].includes(e.key))choose(+e.key-1);if(e.key==='Enter'&&picked>=0&&!summary&&e.target.tagName!=='BUTTON'){e.preventDefault();next()}}
+start()
+
+</script></html>
