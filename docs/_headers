@@ -26,3 +26,9 @@
 
 /:lang/studio/black-swan/one/*
   X-Robots-Tag: noindex
+
+/box-window-studio/*
+  ! Permissions-Policy
+
+/box-window-studio/:page/*
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(self), accelerometer=(self), display-capture=(), browsing-topics=()
