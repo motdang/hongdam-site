@@ -62,6 +62,16 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 // Only GET is passed through; a failed read is a scan error.
 const LIVE = process.env.CONTRAST_LIVE || 'https://hongdam.net'
 const apiErrors = []
+// A route whose function is in this checkout but not yet on the live site answers 404
+// there until the deploy; the page then renders as it would with that read failing.
+function unshipped(url) {
+  const parts = url.split('?')[0].split('/').filter(Boolean)
+  for (let n = parts.length; n > 1; n--) {
+    const dir = join(ROOT, 'functions', ...parts.slice(0, n))
+    if (existsSync(dir + '.js') || existsSync(join(dir, 'index.js')) || existsSync(join(join(ROOT, 'functions', ...parts.slice(0, n - 1)), '[[path]].js'))) return true
+  }
+  return false
+}
 const inFlight = new Set()
 async function proxy(req, res) {
   if (req.method !== 'GET') { res.writeHead(405); return res.end() }
@@ -69,6 +79,7 @@ async function proxy(req, res) {
     try {
       const r = await fetch(LIVE + req.url, { signal: AbortSignal.timeout(15000), headers: { accept: req.headers.accept || '*/*' } })
       const body = Buffer.from(await r.arrayBuffer())
+      if (r.status === 404 && unshipped(req.url)) { res.writeHead(404); return res.end() }
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       res.writeHead(r.status, { 'content-type': r.headers.get('content-type') || 'application/json', 'access-control-allow-origin': '*' })
       return res.end(body)
