@@ -134,10 +134,51 @@ body.wide #camSlot{left:20px;top:616px;width:460px;height:444px;border:3px solid
 
 header strong,#cup{white-space:nowrap}@media(max-width:430px){header strong{font-size:17px}header strong em{display:none}#cup{font-size:14px}header button{padding:4px;min-width:35px}}
 
+/* ---- choosing: the question, buttons in the picture, one Go button ---- */
+#ask:empty,#title:empty{display:none}#ask{margin:2px 0 6px;color:#fff}
+body[data-phase=call]:not(.wide) #title{display:none}body.wide #ask{display:none}
+#go{width:100%;min-height:60px;margin:6px 0;font:900 21px/1.2 Arial,Thai,Myanmar,sans-serif;background:#222944;color:#cdd8f4;border:2px dashed #8791b8;position:sticky;top:6px;bottom:6px;z-index:4}
+#go.ready{background:#63ffd4;color:#071525;border:0;box-shadow:inset 0 -5px #0004,0 0 0 4px #070918}
+#taps{position:absolute;inset:0;pointer-events:none}
+.tap{position:absolute;pointer-events:auto;background:none;border:2px solid #cdd8f488;border-radius:8px;box-shadow:none;min-height:0;padding:0;overflow:hidden;font:bold 16px/1.15 Arial,Thai,Myanmar,sans-serif;color:#fff}
+.tap:hover:enabled{filter:none;border-color:#fff;background:#ffffff14}.tap[aria-pressed=true]{border:4px solid #63ffd4}
+.tap.who b,.tap.car b,.tap.rack span{display:none}
+.tap.who span,.tap.car span{position:absolute;left:0;right:0;bottom:0;height:32px;display:grid;place-items:center;background:#f3f4ff;color:#071525}.tap.car span{left:50%;right:auto;transform:translateX(-50%);width:min(96%,210px);border-radius:6px 6px 0 0}
+.tap:is(.who,.car)[aria-pressed=true] span{background:#63ffd4}.tap.out span{background:#39436b;color:#fff}
+.tap.plate{white-space:nowrap;display:grid;align-content:center;justify-items:start;padding-left:54px;text-align:left;border-color:var(--tone)}.tap.plate b{color:var(--tone)}.tap.plate span{font-size:15px}.tap.plate[aria-pressed=true] span{color:#63ffd4}
+.tap.rack{display:grid;align-content:center;justify-items:end;padding-right:9px}
+@keyframes invite{50%{box-shadow:0 0 0 4px #63ffd466}}#taps.nudge .tap{animation:invite .35s 3}.coaching #taps .tap{animation:none}
+#help{position:absolute;right:6px;top:6px;z-index:2;width:44px;height:44px;min-height:0;padding:0;font:900 24px Arial,sans-serif;background:#f3f4ff;color:#071525;border:0;border-radius:50%}
+#coach{background:#f3f4ff;color:#071525;padding:10px 14px;margin:5px 0;font:600 17px/1.4 Arial,Thai,Myanmar,sans-serif;border-left:8px solid #ffb300}#coach b{display:block;font-size:20px}#coach>span{display:block;margin:2px 0 8px}
+#coach>div{display:flex;align-items:center;gap:10px;justify-content:space-between}#coach button{background:none;color:#071525;border:2px solid #071525;box-shadow:none;font:bold 16px Arial,Thai,Myanmar,sans-serif}#coach .next{background:#071525;color:#fff;min-width:110px}#coach i{font-style:normal}
+.ring{position:absolute;z-index:3;pointer-events:none;border:4px solid #ffb300;border-radius:10px;box-shadow:0 0 0 3px #070918,0 0 18px 4px #ffb300aa;animation:ringIn 1.1s infinite}@keyframes ringIn{50%{border-color:#fff}}
+#gloss b{font-size:18px}
+/* Cards read as options: an empty circle, filled once chosen. */
+body[data-phase=call] #choices button{position:relative;box-shadow:none;border:2px solid #505978;border-top:4px solid var(--tone,#ffd266)}
+body[data-phase=call] #choices button:before{content:'';position:absolute;left:7px;top:7px;width:16px;height:16px;border:2px solid #cdd8f4;border-radius:50%;box-sizing:border-box}
+body[data-phase=call] #choices button.chosen{background:#1d5a55;border-color:#63ffd4}body[data-phase=call] #choices button.chosen:before{border:5px solid #63ffd4;background:#071525}
+body[data-phase=call] #choices button.pick{outline:none}body[data-phase=call] #choices button.pick i{color:#ffd266}body[data-phase=call] #choices button.pick i:before{content:'★ '}
+body[data-phase=call] #choices.pairs button{padding-left:32px}
+@media(max-width:650px){body[data-phase=call] #choices:not(.pairs) button:before{display:none}#ask{font-size:24px}#coach{font-size:16px;padding:8px 10px}body[data-phase=call] #choices.pairs button:before{top:calc(50% - 8px)}.tap.plate{padding-left:49px;font-size:15px}.tap.plate span{font-size:14px}.tap.rack{padding-right:6px;font-size:15px}.tap.who span,.tap.car span{font-size:15px;height:31px}#help{width:40px;height:40px}}
+@media(max-height:540px) and (orientation:landscape){
+ body[data-phase=call]:not(.wide) #race{grid-template-rows:auto auto 1fr}
+ body[data-phase=call]:not(.wide) #race>.screen{grid-column:1;grid-row:1/4}body[data-phase=call]:not(.wide) #race>#radio{grid-column:1/3;grid-row:4}
+ body[data-phase=call]:not(.wide) #race>#ask{grid-column:2;grid-row:1;margin:0 0 3px}body[data-phase=call]:not(.wide) #race>:is(article,#coach){grid-column:2;grid-row:2;margin:0}body[data-phase=call]:not(.wide) #race>#go{grid-column:2;grid-row:3;align-self:start;min-height:48px;font-size:18px;margin:5px 0 0}
+ body:not(.wide) #race>#coach{grid-column:2;grid-row:1/6;margin:0}body.coaching:not(.wide) #race>article{display:none}
+ #coach{font-size:15px;line-height:1.35;padding:7px 10px}#coach b{font-size:17px}#coach button{min-height:40px;padding:3px 10px;font-size:14px}
+ body[data-phase=call] #choices button:before{display:none}body[data-phase=call] #choices.pairs button{padding-left:6px}
+ .tap{font-size:14px}.tap.plate{padding-left:40px;font-size:13px;line-height:1.1}.tap.plate span{font-size:13px}.tap.who span,.tap.car span{height:23px;font-size:14px}#help{width:40px;height:40px;top:3px;right:3px}
+}
+body.wide #go{left:518px;top:982px;width:880px;height:66px;font-size:28px;margin:0;z-index:2}body.wide .tap{font-size:22px}body.wide .tap.plate{padding-left:76px}body.wide .tap.plate span{font-size:20px}body.wide .tap:is(.who,.car) span{height:42px;font-size:21px}
+body.wide #coach{left:20px;top:616px;width:460px;z-index:3;font-size:24px}body.wide #coach b{font-size:28px}body.wide #help{display:none}
+@media(prefers-reduced-motion:reduce){.ring,#taps.nudge .tap{animation:none}}
+
 </style></head><body data-phase=ready>
 <main><header><strong><em>///</em> BOX WINDOW GP</strong><span id=cup></span><button id=streamBtn hidden></button><button id=menuBtn data-t=menu></button><button id=setBtn data-t=controls></button><button id=clipBtn data-t=clip></button><button id=sound aria-pressed=false>♪</button></header>
 <div id=strip></div>
-<section id=race><div class=screen><canvas id=screen width=480 height=180 role=img aria-label="Chiang Mai night race"></canvas><div class=top><span class=tag id=tagL></span><span class=tag id=tagR></span></div></div>
+<section id=race><h2 id=ask></h2><div class=screen><canvas id=screen width=480 height=180 role=img aria-label="Chiang Mai night race"></canvas><div class=top><span class=tag id=tagL></span><span class=tag id=tagR></span></div><button id=help hidden>?</button></div>
+<div id=coach hidden><b></b><span></span><div><button class=skip></button><i></i><button class=next></button></div></div>
+<button id=go hidden></button>
 <div id=radio aria-live=polite aria-label="Team radio"><div><b></b><span></span></div><div><b></b><span></span></div></div>
 <div id=grid></div>
 <nav id=views></nav>
@@ -153,10 +194,10 @@ header strong,#cup{white-space:nowrap}@media(max-width:430px){header strong{font
 <script>
 // A link carries the cup's seed and the score to beat. The score is what the sender's browser said, not a checked result.
 const cupLinks={
- read(href){let m=/^#bwc1-([0-9a-z]{1,7})-(\d{1,2})$/.exec(new URL(href).hash);if(!m)return null;let seed=parseInt(m[1],36),pts=+m[2];return seed<=4294967295&&pts<=78?{seed,pts}:null},
- // Links sent from the earlier race formats still open, on a new cup.
- old:href=>/^#(?:gp|bwr)/.test(new URL(href).hash),
- make(href,seed,pts,lang){let u=new URL(href);if(!/^https?:$/.test(u.protocol)||/^(localhost|127\.|\[)/.test(u.hostname))u=new URL('https://hongdam.net/box-window/');u.pathname='/box-window/';u.search='';if(lang!=='en')u.searchParams.set('lang',lang);u.hash='bwc1-'+seed.toString(36)+'-'+pts;return u.href}
+ read(href){let m=/^#bwc2-([0-9a-z]{1,7})-(\d{1,2})$/.exec(new URL(href).hash);if(!m)return null;let seed=parseInt(m[1],36),pts=+m[2];return seed<=4294967295&&pts<=78?{seed,pts}:null},
+ // Links sent from the earlier races still open, on a new cup.
+ old:href=>/^#(?:gp|bwr|bwc1)/.test(new URL(href).hash),
+ make(href,seed,pts,lang){let u=new URL(href);if(!/^https?:$/.test(u.protocol)||/^(localhost|127\.|\[)/.test(u.hostname))u=new URL('https://hongdam.net/box-window/');u.pathname='/box-window/';u.search='';if(lang!=='en')u.searchParams.set('lang',lang);u.hash='bwc2-'+seed.toString(36)+'-'+pts;return u.href}
 }
 
 // Every word on the page, in English, Thai and Burmese. T('key',{x:1}) fills {x}.
@@ -181,26 +222,31 @@ const W={
  // lineup
  phLine:['R{r} · LINEUP','สนาม {r} · เลือกนักขับ','ပွဲ {r} · ဒရိုင်ဘာ'],phTire:['R{r} · TIRES','สนาม {r} · ยาง','ပွဲ {r} · တာယာ'],phBoost:['R{r} · BOOST','สนาม {r} · บูสต์','ပွဲ {r} · BOOST'],phLive:['R{r} · LIVE','สนาม {r} · สด','ပွဲ {r} · တိုက်ရိုက်'],
  phDone:['R{r} · +{p} PTS','สนาม {r} · +{p} คะแนน','ပွဲ {r} · +{p} မှတ်'],
- lineT:['Who races tonight?','คืนนี้ใครลงแข่ง?','ဒီည ဘယ်သူတွေ ပြိုင်မလဲ။'],lineM:['{r}% rain · {l}% slicks · {f} · Higher form is faster.','ฝน {r}% · ยางแห้ง {l}% · {f} · ฟอร์มสูงเร็วกว่า','မိုး {r}% · လမ်းခြောက်တာယာ {l}% · {f} · form မြင့်လေ မြန်လေ'],
+ lineT:['Who races tonight?','คืนนี้ใครลงแข่ง?','ဒီည ဘယ်သူတွေ ပြိုင်မလဲ။'],lineM:['{r}% rain ({h}) · {a}° · {f} · Higher form is faster.','ฝน {r}% ({h}) · {a}° · {f} · ฟอร์มสูงเร็วกว่า','မိုး {r}% ({h}) · {a}° · {f} · form မြင့်လေ မြန်လေ'],
  fast:['Fast rivals','คู่แข่งเร็ว','ပြိုင်ဘက် မြန်'],slow:['Slower rivals','คู่แข่งช้ากว่า','ပြိုင်ဘက် နှေး'],even:['Even field','สูสีกัน','အားချင်းမျှ'],
- tired:['Fatigue included   {x}','หักความล้าแล้ว   {x}','ပင်ပန်းမှု ထည့်တွက်ပြီး   {x}'],rest:['Rest one driver to recover up to 1.64.','พักนักขับหนึ่งคน ฟื้นได้ถึง 1.64','ဒရိုင်ဘာတစ်ယောက် အနားပေးရင် ၁.၆၄ အထိ ပြန်ကောင်းမယ်။'],six:['Six races. You manage the team. They drive.','หกสนาม คุณคุมทีม พวกเขาขับ','ပြိုင်ပွဲ ၆ ပွဲ။ သင်က စီမံ၊ သူတို့က မောင်း။'],
+ tired:['Fatigue included   {x}','หักความล้าแล้ว   {x}','ပင်ပန်းမှု ထည့်တွက်ပြီး   {x}'],rest:['A race off clears most of it. Tired drivers are slower and run wide.','พักหนึ่งสนามหายเกือบหมด คนเหนื่อยขับช้าลงและหลุดไลน์','တစ်ပွဲနားရင် အများစု ပြန်ကောင်း။ ပင်ပန်းရင် နှေးပြီး လမ်းဘေးထွက်တတ်တယ်။'],six:['Six races. You manage the team. They drive.','หกสนาม คุณคุมทีม พวกเขาขับ','ပြိုင်ပွဲ ၆ ပွဲ။ သင်က စီမံ၊ သူတို့က မောင်း။'],
  traits:['Vega · speed     Mori · tire life     Rin · wet grip','Vega · ความเร็ว     Mori · ถนอมยาง     Rin · เกาะถนนเปียก','Vega · အမြန်     Mori · တာယာခံ     Rin · လမ်းစိုကိုင်'],
  // tires
- tireT:['One bay. Who stops?','มีช่องจอดเดียว ใครเข้าพิท?','pit နေရာ တစ်ခုတည်း။ ဘယ်သူ ဝင်မလဲ။'],tireM:['{r}% rain · {a} · Grip fades below 30%.','ฝน {r}% · {a} · ต่ำกว่า 30% ยางเริ่มลื่น','မိုး {r}% · {a} · ၃၀% အောက်ဆို ချော်မယ်'],
- tireX:['Arrival gap ~{q} s · First service ~{v} s.','ถึงห่างกัน ~{q} วิ · เปลี่ยนยางคันแรก ~{v} วิ','ရောက်ချိန်ကွာ ~{q} s · ပထမ ပြုပြင်ချိန် ~{v} s'],tireY:['Two stops tire the crew. No stops help them recover.','เข้าสองคันทีมจะล้า ไม่เข้าเลยทีมได้พัก','၂ စီးဝင်ရင် အဖွဲ့ ပင်ပန်းမယ်။ မဝင်ရင် အနားရမယ်။'],
+ tireT:['Who stops for tires?','ใครเข้าเปลี่ยนยาง?','ဘယ်သူ တာယာလဲဖို့ ဝင်မလဲ။'],tireM:['{r}% rain ({h}) · {a} · Grip falls away below 34%.','ฝน {r}% ({h}) · {a} · ต่ำกว่า 34% แรงเกาะหายเร็ว','မိုး {r}% ({h}) · {a} · ၃၄% အောက်ဆို အကိုင် အမြန်ကျ'],
+ tireX:['Cars ~{q} s apart · A stop takes ~{v} s · Stuck wheel nut {k}%','ห่างกัน ~{q} วิ · เปลี่ยนยาง ~{v} วิ · น็อตล้อติด {k}%','ကားချင်း ~{q} s ကွာ · တာယာလဲ ~{v} s · ဘီးနတ် ကြပ် {k}%'],tireY:['Two stops tire the crew, and tired hands jam wheel nuts. No stops let them rest.','เข้าสองคันทีมจะล้า มือล้าทำน็อตติดบ่อย ไม่เข้าเลยทีมได้พัก','၂ စီးဝင်ရင် အဖွဲ့ ပင်ပန်းပြီး နတ်တွေ ကြပ်တတ်တယ်။ မဝင်ရင် အနားရမယ်။'],
  p0:['No stop','ไม่เข้าพิท','မဝင်ဘူး'],p1:['Both slicks','ยางแห้งทั้งคู่','နှစ်စီးလုံး လမ်းခြောက်'],p2:['Both wets','ยางฝนทั้งคู่','နှစ်စီးလုံး မိုးတာယာ'],pOnly:['{x} only','{x} คันเดียว','{x} တစ်စီးတည်း'],
  n0:['Keep slicks','ใช้ยางเดิม','တာယာဟောင်း ဆက်သုံး'],n1:['Fresh dry tires','ยางแห้งใหม่','လမ်းခြောက်တာယာ အသစ်'],n2:['Rain tires','ยางฝน','မိုးတာယာ'],nw:['Wet · other stays','ยางฝน · อีกคันวิ่งต่อ','မိုးတာယာ · ကျန်တစ်စီး မဝင်'],nd:['Dry · other stays','ยางแห้ง · อีกคันวิ่งต่อ','လမ်းခြောက် · ကျန်တစ်စီး မဝင်'],
  // boost
- boostT:['Attack or save the charge?','บุกเลย หรือเก็บไว้ก่อน?','အခုတိုက်မလား၊ သိမ်းထားမလား။'],rainCame:['Rain arrived. ','ฝนมาแล้ว ','မိုးရောက်ပြီ။ '],stayDry:['Track stayed dry. ','แทร็กยังแห้ง ','လမ်းခြောက်နေဆဲ။ '],threat:['{x} has power in reserve.','{x} ยังมีแรงเหลือ','{x} မှာ အားကျန်သေးတယ်။'],
+ boostT:['Boost now, or save it?','บูสต์ตอนนี้ หรือเก็บไว้?','boost အခုသုံးမလား၊ သိမ်းထားမလား။'],rainCame:['Rain arrived. ','ฝนมาแล้ว ','မိုးရောက်ပြီ။ '],stayDry:['Track stayed dry. ','แทร็กยังแห้ง ','လမ်းခြောက်နေဆဲ။ '],threat:['Hard engine runs left: Richter’s team {a}, Bee’s team {b}.','คู่แข่งเร่งเครื่องได้อีก: ทีม Richter {a} ครั้ง ทีม Bee {b} ครั้ง','အင်ဂျင်အားကျန်: Richter အဖွဲ့ {a}၊ Bee အဖွဲ့ {b}။'],
  boostX:['Projected finish without boost · {n} left for {k} races.','คาดการณ์ถ้าไม่บูสต์ · เหลือ {n} ครั้ง สำหรับ {k} สนาม','boost မသုံးရင် ခန့်မှန်းနေရာ · ပွဲ {k} ပွဲအတွက် {n} ခုကျန်'],aheadOf:['P{k} · {s}s to {x}','P{k} · ห่าง {x} {s} วิ','P{k} · {x} နဲ့ {s}s'],clearAhead:['P{k} · ahead','P{k} · นำอยู่','P{k} · ရှေ့ဆုံး'],
- save:['Save it','เก็บไว้','သိမ်းထား'],noBoost:['No boost','ไม่บูสต์','boost မသုံး'],keepC:['Keep charge','เก็บบูสต์','boost ချန်'],holdP:['Hold pace','คุมความเร็ว','အရှိန်ထိန်း'],
+ save:['Save it','เก็บไว้','သိမ်းထား'],noBoost:['No boost','ไม่บูสต์','boost မသုံး'],keepC:['{n} left for later','เหลือ {n} ไว้ใช้ทีหลัง','နောက်ပိုင်းအတွက် {n} ခု'],holdP:['Hold pace','คุมความเร็ว','အရှိန်ထိန်း'],
+ soak0:['light','เบา','ဖွဲ'],soak1:['steady','ปานกลาง','အသင့်'],soak2:['heavy','หนัก','သည်း'],tireSC:['Safety car out. A stop costs less right now.','เซฟตี้คาร์ออกมาแล้ว เข้าพิทตอนนี้เสียเวลาน้อยกว่า','Safety car ထွက်နေပြီ။ အခု pit ဝင်ရင် အချိန်ကုန် သက်သာတယ်။'],scLive:['Safety car. Hold your place.','เซฟตี้คาร์ รักษาตำแหน่งไว้','Safety car။ နေရာ ထိန်းထား။'],wetT:['Rain','ฝนตก','မိုးရွာ'],
+ // the Go button, and what it says before there is a choice
+ gTwo:['Tap two drivers','แตะนักขับสองคน','ဒရိုင်ဘာ ၂ ယောက်ကို နှိပ်ပါ'],gOne:['{x} and who else?','{x} กับใครอีก?','{x} နဲ့ ဘယ်သူလဲ။'],gRace:['Race {x}','ส่ง {x} ลงแข่ง','{x} ပြိုင်မယ်'],
+ gCar:['Tap a car to bring it in','แตะรถที่จะให้เข้าพิท','ဝင်မယ့်ကားကို နှိပ်ပါ'],gOut:['Both cars stay out','วิ่งต่อทั้งสองคัน','နှစ်စီးလုံး ဆက်မောင်း'],gBothS:['Both cars: new dry tires','ทั้งสองคัน: ยางแห้งใหม่','နှစ်စီးလုံး: လမ်းခြောက်တာယာ အသစ်'],gBothR:['Both cars: rain tires','ทั้งสองคัน: ยางฝน','နှစ်စီးလုံး: မိုးတာယာ'],gS:['{x}: new dry tires','{x}: ยางแห้งใหม่','{x}: လမ်းခြောက်တာယာ အသစ်'],gR:['{x}: rain tires','{x}: ยางฝน','{x}: မိုးတာယာ'],
+ gBoost:['Tap a car to boost it','แตะรถที่จะบูสต์','boost ပေးမယ့်ကားကို နှိပ်ပါ'],gFire:['Boost {x}','บูสต์ {x}','{x} ကို boost'],gSave:['Save the boost','เก็บบูสต์ไว้','boost သိမ်းထား'],gNone:['No boost','ไม่บูสต์','boost မသုံး'],pitS:['{s} s in the pits','ในพิท {s} วิ','pit ထဲ {s} s'],pit0:['No time lost','ไม่เสียเวลา','အချိန်မကုန်'],
  // running
  holding:['Holding pace','คุมความเร็ว','အရှိန်ထိန်းနေ'],onBoost:['{x} on boost','{x} กำลังบูสต์','{x} boost သုံးနေ'],toFlag:['Race to the flag.','วิ่งสู่ธงหมากรุก','အလံဆီ ပြေးပြီ။'],noneLeft:['No boosts left. Racing to the flag.','บูสต์หมดแล้ว วิ่งสู่ธง','boost ကုန်ပြီ။ အလံဆီ ပြေးပြီ။'],nextCall:['Time stops at the next call.','เวลาจะหยุดเมื่อถึงคำสั่งถัดไป','နောက်ဆုံးဖြတ်ချက်မှာ အချိန်ရပ်မယ်။'],
  pause:['Pause','หยุดชั่วคราว','ခဏရပ်'],resume:['Resume','เล่นต่อ','ဆက်ကစား'],seeEnd:['See finish','ดูผล','အဆုံးကြည့်'],skip:['Skip ahead','ข้ามไป','ကျော်သွား'],last6:['↶ Last 6 s','↶ 6 วิล่าสุด','↶ နောက်ဆုံး ၆ s'],
- queued:['queued','รอคิว','တန်းစီ'],inPit:['in pit','อยู่ในพิท','pit ထဲ'],wets:['wets','ยางฝน','မိုးတာယာ'],slicks:['slicks','ยางแห้ง','လမ်းခြောက်'],watch:['Rain arriving · Watch the grip.','ฝนกำลังมา · ระวังลื่น','မိုးလာနေပြီ · ချော်တာ သတိထား'],dryFlag:['Dry to the flag.','แห้งจนจบ','အဆုံးထိ ခြောက်မယ်။'],
+ queued:['queued','รอคิว','တန်းစီ'],inPit:['in pit','อยู่ในพิท','pit ထဲ'],wets:['wets','ยางฝน','မိုးတာယာ'],slicks:['slicks','ยางแห้ง','လမ်းခြောက်'],watch:['Rain on the road · Watch the grip.','ฝนลงแล้ว · ระวังลื่น','လမ်းပေါ် မိုးရွာနေပြီ · ချော်တာ သတိထား'],dryFlag:['Dry to the flag.','แห้งจนจบ','အဆုံးထိ ခြောက်မယ်။'],
  // results
  won:['Cup won · {p} points','คว้าถ้วย · {p} คะแนน','ဖလားရပြီ · {p} မှတ်'],missed:['Missed by {p} points','ขาดไป {p} คะแนน','{p} မှတ် လိုသေး'],bonus:['Both top four · +2 bonus','ติดท็อปสี่ทั้งคู่ · โบนัส +2','နှစ်စီးလုံး ထိပ် ၄ · +၂ ဆု'],noBonus:['No top-four bonus','ไม่ได้โบนัสท็อปสี่','ထိပ် ၄ ဆုမရ'],
- heavy:['Heavy rain','ฝนหนัก','မိုးသည်း'],dryT:['Dry track','แทร็กแห้ง','လမ်းခြောက်'],queuedS:['{s} s queued','รอคิว {s} วิ','တန်းစီ {s} s'],next:['Next · {r}% rain · {l}% slicks · Crew +{k} s/stop.','สนามหน้า · ฝน {r}% · ยางแห้ง {l}% · ทีมช้าลง {k} วิ/ครั้ง','နောက်ပွဲ · မိုး {r}% · တာယာ {l}% · အဖွဲ့ +{k} s/ကြိမ်'],
+ heavy:['Heavy rain','ฝนหนัก','မိုးသည်း'],dryT:['Dry track','แทร็กแห้ง','လမ်းခြောက်'],queuedS:['{s} s queued','รอคิว {s} วิ','တန်းစီ {s} s'],next:['Next · {r}% rain · {a}° · Stuck wheel nut {k}%','สนามหน้า · ฝน {r}% · {a}° · น็อตล้อติด {k}%','နောက်ပွဲ · မိုး {r}% · {a}° · ဘီးနတ် ကြပ် {k}%'],
  outOf:['Cup out of reach. Finish for points or replay.','ถ้วยไกลเกินไปแล้ว เล่นเก็บคะแนนต่อหรือเริ่มใหม่','ဖလား မမီတော့ပါ။ အမှတ်အတွက် ဆက်ကစား သို့ ပြန်စပါ။'],raceN:['Race {r}','สนาม {r}','ပွဲ {r}'],contCup:['Continue cup','เล่นต่อ','ဆက်ကစား'],replayCup:['Replay cup','เล่นถ้วยเดิมอีกครั้ง','ဖလားတူ ပြန်ကစား'],sameC:['Same conditions','สภาพสนามเดิม','အခြေအနေတူ'],over:['Start over','เริ่มใหม่','အစကပြန်စ'],
  cupWon:['CUP WON','คว้าถ้วยแล้ว','ဖလားရပြီ'],cupOver:['CUP OVER','จบถ้วย','ဖလားပွဲပြီး'],secured:['CUP SECURED','ได้ถ้วยแน่แล้ว','ဖလားသေချာပြီ'],chase:['CHASE BEST SCORE','ลุ้นคะแนนสูงสุด','အမှတ်အမြင့်ဆုံး ကြိုးစား'],toWin:['{p} TO WIN','อีก {p} คะแนน','{p} မှတ်လို'],left:['⚡ {n} left','⚡ เหลือ {n}','⚡ {n} ကျန်'],boosts:['⚡ {n} / 4 boosts','⚡ {n} / 4 บูสต์','⚡ {n} / 4 boost'],session:['Session only','ไม่ได้บันทึก','မသိမ်းနိုင်'],
  season:['Monsoon Cup · {s}','ถ้วยมรสุม · {s}','မုတ်သုံဖလား · {s}'],
@@ -215,24 +261,25 @@ const W={
  chance:['Cup chance {n}%','โอกาสได้ถ้วย {n}%','ဖလားရနိုင်ခြေ {n}%'],chanceM:['From {n} simulated ends of this cup with an average crew.','จากการจำลองตอนจบ {n} แบบด้วยทีมทั่วไป','ပျမ်းမျှအဖွဲ့နဲ့ ဒီဖလားအဆုံး {n} ကြိမ် စမ်းတွက်ထားတယ်။'],crews:['You beat {n} of 100 simulated crews in this cup.','คุณชนะ {n} จาก 100 ทีมจำลองในถ้วยนี้','ဒီဖလားမှာ စမ်းတွက်အဖွဲ့ ၁၀၀ မှာ {n} ဖွဲ့ကို နိုင်တယ်။'],advice:['CREW PICK','ทีมแนะนำ','အဖွဲ့ရွေး'],
  best:['Best {p}','สูงสุด {p}','အမြင့်ဆုံး {p}'],
  // lab
- lab:['Race lab','ห้องวิเคราะห์','ပွဲခွဲခြမ်းစိတ်ဖြာ'],labSame:['With the same lineup and boost, {x} scores {n} more.','ถ้านักขับและบูสต์เหมือนเดิม {x} ได้มากกว่า {n} คะแนน','ဒရိုင်ဘာနဲ့ boost တူရင် {x} က {n} မှတ် ပိုရမယ်။'],labBest:['Your tire call matched the best score for this lineup and boost.','คำสั่งยางของคุณได้คะแนนดีสุดแล้วสำหรับนักขับและบูสต์นี้','ဒီဒရိုင်ဘာ၊ boost အတွက် သင့်တာယာရွေးချယ်မှုက အကောင်းဆုံးပါ။'],labBoost:['Your boost changed the score by {n}.','บูสต์ของคุณเปลี่ยนคะแนน {n}','သင့် boost က အမှတ်ကို {n} ပြောင်းစေတယ်။'],labPit:['Pit delay was {n} s per stop. {x} gained {k} m/s of base pace late.','เข้าพิทช้าลง {n} วิต่อครั้ง ช่วงท้าย {x} เร็วขึ้น {k} ม./วิ','pit နှောင့်နှေး {n} s။ {x} က နောက်ပိုင်း {k} m/s မြန်လာတယ်။'],
+ lab:['Race lab','ห้องวิเคราะห์','ပွဲခွဲခြမ်းစိတ်ဖြာ'],labSame:['With the same lineup and boost, {x} scores {n} more.','ถ้านักขับและบูสต์เหมือนเดิม {x} ได้มากกว่า {n} คะแนน','ဒရိုင်ဘာနဲ့ boost တူရင် {x} က {n} မှတ် ပိုရမယ်။'],labBest:['Your tire call matched the best score for this lineup and boost.','คำสั่งยางของคุณได้คะแนนดีสุดแล้วสำหรับนักขับและบูสต์นี้','ဒီဒရိုင်ဘာ၊ boost အတွက် သင့်တာယာရွေးချယ်မှုက အကောင်းဆုံးပါ။'],labBoost:['Your boost changed the score by {n}.','บูสต์ของคุณเปลี่ยนคะแนน {n}','သင့် boost က အမှတ်ကို {n} ပြောင်းစေတယ်။'],labRain:['Rain started at {t} s ({h}).','ฝนเริ่มที่ {t} วิ ({h})','မိုး {t} s မှာ စရွာတယ် ({h})။'],
  labTire:['Tire call, points','คำสั่งยาง · คะแนน','တာယာ၊ အမှတ်'],labB:['Boost, points','บูสต์ · คะแนน','boost၊ အမှတ်'],labL:['Lineup, points','นักขับ · คะแนน','ဒရိုင်ဘာ၊ အမှတ်'],labYou:['yours','ของคุณ','သင့်ဟာ'],labTime:['Time lost','เวลาที่เสีย','ဆုံးရှုံးချိန်'],labTimeRow:['{x} · tires {a} s · waiting {b} s · spins {c} s','{x} · เปลี่ยนยาง {a} วิ · รอ {b} วิ · หมุน {c} วิ','{x} · တာယာ {a} s · စောင့် {b} s · လည် {c} s'],labNote:['Each row reruns this race with one call changed.','แต่ละแถวคือแข่งใหม่โดยเปลี่ยนคำสั่งเดียว','အတန်းတိုင်းက ဆုံးဖြတ်ချက်တစ်ခုပဲ ပြောင်းပြီး ပြန်ပြိုင်ထားတာ။'],
  labP1:['Retry the tire call','ลองสั่งยางใหม่','တာယာ ပြန်ရွေး'],labP2:['Retry the boost call','ลองสั่งบูสต์ใหม่','boost ပြန်ရွေး'],pracT:['Practice: {a} points','ซ้อม: {a} คะแนน','လေ့ကျင့်: {a} မှတ်'],pracM:['Your cup race scored {b}. Practice does not change the cup.','ในถ้วยคุณได้ {b} การซ้อมไม่เปลี่ยนคะแนนถ้วย','ဖလားပွဲမှာ {b} မှတ်ရတယ်။ လေ့ကျင့်မှုက ဖလားကို မပြောင်းပါ။'],pracBack:['Back to the cup','กลับไปที่ถ้วย','ဖလားပွဲသို့'],pracAgain:['Try again','ลองอีกครั้ง','ပြန်စမ်း'],pracTag:['PRACTICE','ซ้อม','လေ့ကျင့်'],
  fl:['Fastest lap · {x} {s} s','รอบเร็วสุด · {x} {s} วิ','အမြန်ဆုံးပတ် · {x} {s} s'],exportR:['Save race record','บันทึกข้อมูลการแข่ง','ပွဲမှတ်တမ်း သိမ်း'],
+ labDry:['It stayed dry.','ไม่มีฝนเลย','မိုးမရွာခဲ့ဘူး။'],labSC:['Safety car at {t} s.','เซฟตี้คาร์ที่ {t} วิ','Safety car {t} s မှာ။'],labNut:['{x}’s wheel nut stuck: +{n} s.','น็อตล้อของ {x} ติด: +{n} วิ','{x} ရဲ့ ဘီးနတ် ကြပ်: +{n} s။'],labWide:['{x} got tired and ran wide.','{x} ล้าแล้วหลุดไลน์','{x} ပင်ပန်းပြီး လမ်းဘေးထွက်တယ်။'],labEngine:['{x}’s team used a hard engine run.','ทีม {x} เร่งเครื่องไปหนึ่งครั้ง','{x} အဖွဲ့ အင်ဂျင် တစ်ကြိမ် ဖိသုံးတယ်။'],
  // replay
  rpAll:['Whole race','ทั้งสนาม','တစ်ပွဲလုံး'],rpStart:['Start','ออกตัว','စထွက်'],rpPit:['Pit · {x}','พิท · {x}','pit · {x}'],rpSpin:['Spin · {x}','หมุน · {x}','လည် · {x}'],rpFlag:['Flag','ธงหมากรุก','အလံ'],rpBoost:['Boost · {x}','บูสต์ · {x}','boost · {x}'],replay:['REPLAY','รีเพลย์','ပြန်ကြည့်'],rpPlay:['Play or pause the replay','เล่นหรือหยุดรีเพลย์','ပြန်ကြည့် ဖွင့်/ရပ်'],rpSpeed:['Replay speed','ความเร็วรีเพลย์','ပြန်ကြည့် အမြန်နှုန်း'],rpScrub:['Move through the replay','เลื่อนรีเพลย์','ပြန်ကြည့် ရွှေ့'],rpFocus:['Follow','ตาม','လိုက်ကြည့်'],
  // stamps
- overtake:['OVERTAKE','แซง','ကျော်တက်'],stLost:['PLACE LOST','เสียอันดับ','နေရာကျ'],stPhoto:['PHOTO FINISH','เฉือนกันที่เส้น','မျဉ်းပေါ် ကပ်ပြိုင်'],stRain:['RAIN','ฝนตก','မိုးရွာပြီ'],stDry:['STILL DRY','ยังแห้ง','ခြောက်နေဆဲ'],stBoost:['BOOST','บูสต์','BOOST'],stWin:['WIN','ชนะ','နိုင်ပြီ'],stCup:['CUP WON','คว้าถ้วย','ဖလားရပြီ'],stStack:['ONE BAY, TWO CARS','ช่องเดียว สองคัน','နေရာတစ်ခု ကားနှစ်စီး'],stFL:['FASTEST LAP','รอบเร็วสุด','အမြန်ဆုံးပတ်'],
+ overtake:['OVERTAKE','แซง','ကျော်တက်'],stLost:['PLACE LOST','เสียอันดับ','နေရာကျ'],stPhoto:['PHOTO FINISH','เฉือนกันที่เส้น','မျဉ်းပေါ် ကပ်ပြိုင်'],stRain:['RAIN','ฝนตก','မိုးရွာပြီ'],stDry:['STILL DRY','ยังแห้ง','ခြောက်နေဆဲ'],stBoost:['BOOST','บูสต์','BOOST'],stWin:['WIN','ชนะ','နိုင်ပြီ'],stCup:['CUP WON','คว้าถ้วย','ဖလားရပြီ'],stStack:['ONE BAY, TWO CARS','ช่องเดียว สองคัน','နေရာတစ်ခု ကားနှစ်စီး'],stSC:['SAFETY CAR','เซฟตี้คาร์','SAFETY CAR'],stGreen:['GREEN','ไฟเขียว','မီးစိမ်း'],stNut:['STUCK WHEEL NUT','น็อตล้อติด','ဘီးနတ် ကြပ်နေ'],stFL:['FASTEST LAP','รอบเร็วสุด','အမြန်ဆုံးပတ်'],
  // cameras
  c0:['Auto','อัตโนมัติ','အော်တို'],c1:['Overhead','มุมบน','အပေါ်'],c2:['Cockpit','ในรถ','ကားထဲ'],c3:['Trackside','ข้างสนาม','လမ်းဘေး'],c4:['Map','แผนที่','မြေပုံ'],c5:['Pit','พิท','Pit'],bay:['BAY READY','ช่องว่างพร้อม','pit အဆင်သင့်'],waits:['{x} WAITS {s}s','{x} รอ {s} วิ','{x} စောင့် {s}s'],lapN:['LAP {n}/3','รอบ {n}/3','ပတ် {n}/3'],flagW:['FLAG','เข้าเส้น','အလံ'],
  // how
  howT:['How the cup works','ถ้วยนี้เล่นยังไง','ဖလားပွဲ ကစားနည်း'],
  how1:['Six races. Score 51 points to take the cup. P1 earns 6, P2 earns 5, down to 1 for P6. Both in the top four earns 2 extra. The most one race can pay is 13.','หกสนาม ได้ 51 คะแนนคว้าถ้วย P1 ได้ 6 P2 ได้ 5 ลดลงถึง P6 ได้ 1 ติดท็อปสี่ทั้งคู่ได้เพิ่ม 2 สนามเดียวได้มากสุด 13','ပြိုင်ပွဲ ၆ ပွဲ။ ၅၁ မှတ်ရရင် ဖလားရမယ်။ P1 က ၆၊ P2 က ၅၊ P6 က ၁ မှတ်။ နှစ်စီးလုံး ထိပ် ၄ ဝင်ရင် ၂ မှတ်ပို။ တစ်ပွဲ အများဆုံး ၁၃ မှတ်။'],
- how2:['Pick a pair. Form estimates dry pace after fatigue. Every start costs 0.82 pace next round, up to three starts. Rest clears two levels. Vega is fast but wears tires hardest. Mori preserves rubber. Rin excels in rain.','เลือกนักขับสองคน ฟอร์มคือความเร็วบนแทร็กแห้งหลังหักความล้า ลงแข่งหนึ่งครั้งเสีย 0.82 ในสนามถัดไป สะสมได้สามครั้ง พักแล้วลดสองระดับ Vega เร็วแต่กินยาง Mori ถนอมยาง Rin เก่งตอนฝนตก','ဒရိုင်ဘာ ၂ ယောက် ရွေးပါ။ form က ပင်ပန်းမှုနုတ်ပြီး လမ်းခြောက်အမြန်။ ပြိုင်တိုင်း နောက်ပွဲ ၀.၈၂ လျော့၊ ၃ ကြိမ်အထိ။ အနားယူရင် ၂ ဆင့် ပြန်ကောင်း။ Vega မြန်ပေမဲ့ တာယာကုန်မြန်။ Mori တာယာခံ။ Rin မိုးထဲ တော်။'],
- how3:['Rain odds are for a storm after your tire call. Dry slicks lose grip below 30% life. Both cars share one bay. Two stops add 0.36 seconds per service next round, up to 1.08. One stop changes nothing. No stops remove a level. Service time also varies slightly.','โอกาสฝนคือพายุหลังคุณสั่งยาง ยางแห้งต่ำกว่า 30% จะลื่น สองคันใช้ช่องจอดเดียว เข้าสองคันทำให้สนามหน้าช้าลง 0.36 วิต่อครั้ง สูงสุด 1.08 เข้าคันเดียวเท่าเดิม ไม่เข้าเลยลดหนึ่งระดับ เวลาเปลี่ยนยางแกว่งได้เล็กน้อย','မိုးရာခိုင်နှုန်းက တာယာရွေးပြီးနောက် မုန်တိုင်းအတွက်။ ၃၀% အောက်ဆို တာယာချော်။ ကား ၂ စီး pit တစ်ခုတည်း။ ၂ စီးဝင်ရင် နောက်ပွဲ တစ်ကြိမ် ၀.၃၆ s ပိုကြာ၊ ၁.၀၈ အထိ။ တစ်စီးဝင်ရင် မပြောင်း။ မဝင်ရင် တစ်ဆင့်လျော့။'],
- how4:['Four boosts for six races. Each lasts 4.8 seconds. The projection estimates the finish before boost. Rival speed on the final straight is uncertain. If you run out, the cars finish on their own.','มีบูสต์สี่ครั้งสำหรับหกสนาม ครั้งละ 4.8 วิ การคาดการณ์คือผลถ้าไม่บูสต์ ความเร็วคู่แข่งช่วงท้ายไม่แน่นอน ถ้าหมดรถจะวิ่งจบเอง','ပွဲ ၆ ပွဲအတွက် boost ၄ ခု။ တစ်ခု ၄.၈ s။ ခန့်မှန်းချက်က boost မသုံးခင် ရလဒ်။ နောက်ဆုံးမှာ ပြိုင်ဘက်အမြန် မသေချာ။ ကုန်ရင် ကားတွေ ကိုယ်တိုင် ပြီးအောင်မောင်းမယ်။'],
+ how2:['Pick a pair. Form is dry pace in practice, less tiredness. Each race a driver starts takes 0.4 off the next one, up to three times, and makes them likelier to run wide, more so above 31°. A race off clears two levels. Vega is quick and hard on tires. Mori is kind to them. Rin is at home in the rain.','เลือกนักขับสองคน ฟอร์มคือความเร็วบนแทร็กแห้งตอนซ้อม หักความล้าแล้ว ลงแข่งหนึ่งครั้งเสีย 0.4 ในสนามถัดไป สะสมได้สามครั้ง และหลุดไลน์ง่ายขึ้น ยิ่งเกิน 31° ยิ่งบ่อย พักแล้วลดสองระดับ Vega เร็วแต่กินยาง Mori ถนอมยาง Rin ถนัดฝน','ဒရိုင်ဘာ ၂ ယောက် ရွေးပါ။ form က လေ့ကျင့်ချိန် လမ်းခြောက်အမြန်၊ ပင်ပန်းမှု နုတ်ပြီး။ ပြိုင်တိုင်း နောက်ပွဲ ၀.၄ လျော့၊ ၃ ကြိမ်အထိ၊ လမ်းဘေးလည်း ထွက်လွယ်တယ်၊ ၃၁° ကျော်ရင် ပိုဆိုး။ အနားယူရင် ၂ ဆင့် ပြန်ကောင်း။ Vega မြန်ပေမဲ့ တာယာကုန်မြန်။ Mori တာယာခံ။ Rin မိုးထဲ တော်။'],
+ how3:['Everyone starts on new tires and three laps stand in for a full race, so they wear fast, faster on a hot night. The radar’s rain chance is a true one, and it looks again at the tire call. Rain can start any time and may be light or heavy. Dry tires cope with a light shower. Both cars share one bay. A crew that did two stops last race jams more wheel nuts. A safety car slows everyone, so a stop then costs less. If a car has no rubber left at the last lap, or is on dry tires in heavy rain, the driver comes in without asking.','ทุกคนเริ่มด้วยยางใหม่ สามรอบแทนการแข่งเต็มสนาม ยางจึงสึกเร็ว คืนร้อนยิ่งเร็ว โอกาสฝนจากเรดาร์เป็นค่าจริง และดูอีกครั้งตอนสั่งยาง ฝนเริ่มเมื่อไรก็ได้ เบาหรือหนักก็ได้ ยางแห้งพอไหวตอนฝนเบา สองคันใช้ช่องจอดเดียว ทีมที่เพิ่งเปลี่ยนยางสองคันทำน็อตติดบ่อยขึ้น เซฟตี้คาร์ทำให้ทุกคันช้าลง เข้าพิทตอนนั้นจึงเสียเวลาน้อยกว่า ถ้ารอบสุดท้ายยางหมด หรือใช้ยางแห้งกลางฝนหนัก นักขับจะเข้าพิทเอง','အားလုံး တာယာအသစ်နဲ့ စတယ်။ ၃ ပတ်က ပွဲအပြည့်ကို ကိုယ်စားပြုလို့ တာယာ ကုန်မြန်၊ ပူတဲ့ညဆို ပိုမြန်။ radar ရဲ့ မိုးရာခိုင်နှုန်းက အမှန်၊ တာယာရွေးချိန် ထပ်ကြည့်တယ်။ မိုးက ဘယ်အချိန်မဆို စနိုင်၊ ဖွဲဖွဲ သို့ သည်းနိုင်။ မိုးဖွဲမှာ လမ်းခြောက်တာယာ ခံနိုင်တယ်။ ကား ၂ စီး pit တစ်ခုတည်း။ ပြီးခဲ့တဲ့ပွဲ ၂ စီးလုပ်ခဲ့တဲ့အဖွဲ့ နတ်ပိုကြပ်။ safety car ထွက်ရင် အားလုံးနှေးလို့ pit ဝင်တာ အချိန်ကုန်သက်သာ။ နောက်ဆုံးပတ်မှာ ရာဘာကုန်ရင် သို့ မိုးသည်းထဲ လမ်းခြောက်တာယာဆိုရင် ဒရိုင်ဘာ ကိုယ်တိုင်ဝင်မယ်။'],
+ how4:['A boost is a hard engine run. The engines have four in them for six races, 4.8 seconds each, and it heats the tires. Both rival teams have four too, and use one when a place is close. The projection is the finish if nobody does. If you run out, the cars finish on their own.','บูสต์คือการเร่งเครื่องเต็มที่ เครื่องยนต์ทำได้สี่ครั้งในหกสนาม ครั้งละ 4.8 วิ และทำให้ยางร้อน ทีมคู่แข่งทั้งสองก็มีทีมละสี่ครั้ง และใช้เมื่อใกล้แซงได้ การคาดการณ์คือผลถ้าไม่มีใครใช้ ถ้าหมดรถจะวิ่งจบเอง','boost က အင်ဂျင်ကို အပြည့်ဖိတာ။ ပွဲ ၆ ပွဲအတွက် ၄ ကြိမ်၊ တစ်ကြိမ် ၄.၈ s၊ တာယာ ပူစေတယ်။ ပြိုင်ဘက်အဖွဲ့ ၂ ဖွဲ့လည်း ၄ ကြိမ်စီ ရှိပြီး နေရာနီးရင် သုံးတယ်။ ခန့်မှန်းချက်က ဘယ်သူမှ မသုံးရင် ရလဒ်။ ကုန်ရင် ကားတွေ ကိုယ်တိုင် ပြီးအောင်မောင်းမယ်။'],
  how5:['Conditions are set before your calls. Replay the cup to try another strategy under the same conditions. The cup saves on this device after each race.','สภาพสนามถูกกำหนดก่อนคุณสั่ง เล่นถ้วยเดิมซ้ำเพื่อลองแผนอื่นได้ บันทึกในเครื่องนี้หลังจบแต่ละสนาม','အခြေအနေကို သင်မရွေးခင် သတ်မှတ်ပြီးသား။ တခြားဗျူဟာစမ်းဖို့ ဖလားတူ ပြန်ကစားပါ။ ပွဲတိုင်းပြီးရင် ဒီစက်ထဲ သိမ်းတယ်။'],
- how6:['Press and hold any word to see what it means.','กดค้างที่คำเพื่อดูความหมาย','စကားလုံးကို ဖိထားရင် အဓိပ္ပာယ် ပြမယ်။'],
+ how6:['Tap ? on the picture and it points at each gauge. Press and hold any word to see what it means.','แตะ ? บนภาพ แล้วจะชี้ทีละมาตรวัด กดค้างที่คำเพื่อดูความหมาย','ပုံပေါ်က ? ကို နှိပ်ရင် တိုင်းကိရိယာ တစ်ခုချင်း ညွှန်ပြမယ်။ စကားလုံးကို ဖိထားရင် အဓိပ္ပာယ် ပြမယ်။'],
  offer:['Want all twelve laps? Book both cars’ stops, compare the solver’s plan and drive Vega’s lap. ','อยากเล่นครบสิบสองรอบไหม? วางแผนเข้าพิททั้งสองคัน เทียบกับแผนของตัวคำนวณ แล้วขับรอบของ Vega ','၁၂ ပတ်လုံး ကစားချင်လား။ ကားနှစ်စီးလုံးရဲ့ pit ကို စီစဉ်၊ တွက်ချက်ထားတဲ့အစီအစဉ်နဲ့ ယှဉ်၊ Vega ရဲ့အပတ်ကို မောင်းပါ။ '],offerA:['See Studio and price ↗','ดูสตูดิโอและราคา ↗','Studio နှင့် ဈေးနှုန်း ↗'],
 }
 let plainWords=true;try{plainWords=localStorage.bwWords!=='racing'}catch{}
@@ -247,120 +294,154 @@ const css=x=>document.head.insertAdjacentHTML('beforeend','<style>'+x+'</style>'
 // Small message line between the parts: hook('go',fn) hears tell('go',…).
 const ears={},hook=(k,f)=>(ears[k]||=[]).push(f),tell=(k,...x)=>{for(let f of ears[k]||[])try{f(...x)}catch(e){console.error(k,e)}}
 
-// Deterministic 20 Hz simulation. Distances in m, speed m/s, time s.
+// Deterministic 20 Hz simulation. Distances in m, speed m/s, time s. Three laps stand in for a full race, so wear and
+// weather run fast. Every car runs on the same rules, the same forecast and the same clock.
 let names=['Vega','Mori','Richter','Nok','Bee','Arun'], colors=['#ff614b','#ffad33','#e7a4ff','#41dfff','#8ffc71','#efe7ae'];
 const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)), L=1170, end=L*3, dt=.05, copy=o=>JSON.parse(JSON.stringify(o));
-function weather(s,t=s.t){
- return clamp((t-19)/11)*s.obs.rain
-}
-function init(id=0,obs=null){
- let s={id,obs,t:0,tick:0,gate:0,guided:true,status:'call',crew:0,log:[],calls:[],base:null,cars:names.map((n,i)=>({
- i,d:[0,-21,15,-10,-34,-51][i],v:42,tire:'S',life:id===1&&i===1?59:93,heat:86,batt:100,pace:1,boost:0,box:'',pit:0,wait:0,spin:0,finish:0,stops:0,loss:0,last:0,slide:0
- }))};return s
-}
+const CALL=14,LATE=54,SC=9,team=i=>i>>1;
+function weather(s,t=s.t){return s.obs.rain?clamp((t-s.obs.rainAt)/9)*s.obs.rain:0}
+const safety=(s,t=s.t)=>s.obs.scAt>0&&t>=s.obs.scAt&&t<s.obs.scAt+SC
 function order(s){return s.cars.slice().sort((a,b)=>a.finish&&b.finish?a.finish-b.finish:b.d-a.d)}
-function score(s){return order(s).reduce((r,c,j)=>r+(c.i<2?j+1:0),0)}
 function log(s,msg){s.log.unshift([+s.t.toFixed(1),msg]);s.log.length=Math.min(s.log.length,40)}
-function grip(c,w){return clamp((c.tire==='S'?1-.59*w:.78+.19*w)*(.55+.45*clamp(c.life/30))*(1-clamp((c.heat-106)/60,0,.35)),.25,1)}
+// Rubber loses a little all the way down, then falls off the cliff.
+const rubber=l=>1-.1*(1-l/100)-.42*clamp((34-l)/34)
+function grip(c,w){return clamp((c.tire==='S'?1-.59*w:.78+.19*w)*rubber(c.life)*(1-clamp((c.heat-106)/60,0,.35)),.2,1)}
+// Heat in the road takes rubber off everyone.
+const abrasion=air=>1+(air-28)*.045
+// A stop: the wheels, then sometimes a nut that will not go on. A tired crew drops more of them.
+const service=(s,c)=>3.2+s.obs.nut[c.i][Math.min(1,c.stops)]
 function eta(c){return (L-(Math.max(0,c.d)%L))/Math.max(22,c.v)}
 function step(s){
  if(s.status!=='run')return;
- s.t=++s.tick*dt;let w=weather(s),t=s.t,air=s.obs?.air??28;
- if(!s.guided&&s.tick===100)log(s,s.id===1?'Mori · These tires have one good lap. Prepare my set.':weather(s,t+20)>.4?'Mori · I like the wet. Give Vega the fast stop.':'Vega · Clear ahead. Save the battery for traffic.');
- if(!s.guided&&s.tick===300&&s.id===0)log(s,'Vega · Rain on my visor. Confirm the tire calls.');
- if(!s.guided&&s.tick===700&&s.id===2)log(s,'Mori · Shower coming. One more pit entry.');
- let busy=s.cars.slice(0,2).some(c=>c.pit>0);
- if(!busy){
-  let a=[s.cars[s.crew],s.cars[1-s.crew]].find(c=>c.pit===-1);
-  if(a){a.pit=(a.i===s.crew?3.2:4.35)+s.obs.delay;a.served=false;log(s,names[a.i]+' · service started')}
+ s.t=++s.tick*dt;let w=weather(s),t=s.t,o=s.obs,air=o.air,sc=safety(s),hot=abrasion(air)
+ if(s.tick===CALL*20+1)rivals(s)
+ if(s.tick===LATE*20+20)answer(s)
+ for(let k=0;k<3;k++){
+  let x=s.cars[2*k],y=s.cars[2*k+1];if(x.pit>0||y.pit>0)continue
+  let a=x.pit<0&&(y.pit>=0||x.came<=y.came)?x:y.pit<0?y:null
+  if(a){a.pit=service(s,a);if(k===0)s.crew=a.i;log(s,names[a.i]+' · service started')}
  }
  for(let c of s.cars){
- let i=c.i,n=names[i],player=i<2;
- if(c.finish)continue;
- if(c.pit){
- c.v=0;c.boost=0;
- if(c.pit<0){c.wait+=dt;continue}
- c.pit-=dt;
- if(c.pit<=0){c.tire=c.box;c.pit=0;c.box='';c.heat=75;c.life=100;c.stops++;c.v=30;if(c.stagger){c.pace=1;c.stagger=false}
- if(player)log(s,n+' · fresh '+(c.tire==='R'?'rain tires':'slicks')+(c.wait>.1?' after '+c.wait.toFixed(1)+'s queue':''))}
- continue
+  let i=c.i;if(c.finish)continue
+  if(c.pit){
+   c.v=0;c.boost=0;if(c.pit<0){c.wait+=dt;continue}
+   c.pit-=dt;if(c.pit<=0){c.tire=c.box;c.pit=0;c.box='';c.heat=75;c.life=100;c.stops++;c.v=30;log(s,names[i]+' · out on '+(c.tire==='R'?'rain tires':'dry tires')+(c.wait>.1?' after '+c.wait.toFixed(1)+'s queue':''))}
+   continue
+  }
+  if(c.spin>0){c.spin=Math.max(0,c.spin-dt);c.v=9;if(!c.spin)c.heat=91;continue}
+  let x=Math.max(0,c.d)%L,bend=Math.max(0,Math.cos((x-256)/L*Math.PI*6)),g=grip(c,w),boost=c.boost>0&&!sc
+  let ahead=null,gap=1e9;for(let e of s.cars)if(e!==c&&!e.finish&&!e.pit){let q=e.d-c.d;if((q>0||q===0&&e.i<i)&&q<gap){gap=q;ahead=e}}
+  let close=gap<24
+  let limit=(o.speed[i]+(boost?17:0))*(1-.33*bend)*Math.sqrt(g)*(1+o.wet[i]*w)
+  // A tired or overheated driver runs wide once in a while.
+  if(o.slip[i]&&t>=o.slip[i]&&t<o.slip[i]+1.6&&!sc)limit*=.62
+  // Behind another car: a tow on the straight, dirty air and no way through in the corners.
+  c.tow=close&&gap>2&&bend<.25&&!sc;if(c.tow)limit+=2.4
+  if(close&&bend>.35&&!sc){limit*=.99;if(gap<8&&limit<ahead.v+5)limit=Math.min(limit,ahead.v)}
+  if(sc)limit=Math.min(limit,!ahead?26:gap>13?46:Math.min(46,ahead.v))
+  let acc=clamp((limit-c.v)*2.5,-16*g,(boost?17:10)*g)
+  c.v+=dt*acc;if(!sc)c.boost=Math.max(0,c.boost-dt)
+  c.heat+=dt*((air+62+(boost?24:0)+bend*9-12*w+(close&&bend>.35?7:0)+(c.tire==='R'&&w<.2?17:0)-(sc?16:0))-c.heat)*.22
+  c.life=Math.max(0,c.life-dt*(.75+.65*boost+.45*bend+(c.tire==='R'&&w<.22?1.1:0))*o.wear[i]*hot*1.42*(1-.3*w)*(sc?.35:1))
+  let prev=c.d;c.d+=c.v*dt
+  if(c.d>=end){c.finish=t-(c.d-end)/c.v;c.d=end;c.v=0;log(s,names[i]+' finished · '+c.finish.toFixed(2)+'s');continue}
+  let lap=Math.floor(c.d/L)
+  if(Math.floor(Math.max(prev,0)/L)<lap){
+   // One lap from home every crew looks at the road once more: slicks in standing water, or rubber down to the cords, come in.
+   if(lap===2&&!c.box&&!o.hold){if(c.tire==='S'&&w>.4)c.box='R';else if(c.life<9)c.box=w>.28?'R':'S'}
+   if(c.box){c.pit=-1;c.came=t;c.v=0;continue}
+  }
+  let hazard=boost&&(c.heat>110||g<.6)&&bend>.4
+  c.slide=hazard?c.slide+dt:Math.max(0,c.slide-dt*.7)
+  if(c.slide>.72){c.spin=2.25;c.slide=0;c.boost=0;c.loss++;log(s,names[i]+' spun · '+(g<.6?'low grip':'hot tires'))}
  }
- if(c.spin>0){c.spin=Math.max(0,c.spin-dt);c.v=9;if(!c.spin){c.heat=91;c.pace=1}continue}
- let x=Math.max(0,c.d)%L, bend=Math.max(0,Math.cos((x-256)/L*Math.PI*6)),g=grip(c,w);
- let push=c.pace-1,boost=c.boost>0;
- let limit=(s.obs.speed[i]+(t>54?s.obs.kick[i]:0)+push*4+(boost?17:0))*(1-.33*bend)*Math.sqrt(g)*(s.id===1?1.1:1);
- if(i===1&&s.id===1)limit*=1.04; limit*=1+(player?s.obs.wet[i]:i===3?.07:0)*w;
- if(!player&&s.tick%20===0&&c.d<L*2){
- let ahead=t<21?s.obs.radar:weather(s,t+eta(c)+[0,0,9,14,3,6][i]);
- c.box=c.tire==='S'&&ahead>.4?'R':''
- }
- let tow=s.cars.some(o=>o!==c&&!o.pit&&!o.finish&&o.d-c.d>2&&o.d-c.d<24);c.tow=tow;if(tow)limit+=1.6*(1-bend);let acc=clamp((limit-c.v)*2.5,-16*g,(boost?17:10)*g);
- c.v+=dt*acc;c.boost=Math.max(0,c.boost-dt);
- c.batt=clamp(c.batt+dt*(Math.max(0,-acc)*(s.guided&&player?.33:.38)+(push<0?1.4:(s.guided&&player?.34:.12))),0,100);
- c.heat+=dt*((air+62+push*18+(boost?24:0)+bend*9-12*w+(c.tire==='R'&&w<.2?17:0))-c.heat)*.22;
- c.life=Math.max(0,c.life-dt*(.75+.36*push+.65*boost+.45*bend+(c.tire==='R'&&w<.22?1.3:0))*(player?s.obs.wear[i]:.93));
- let prev=c.d;c.d+=c.v*dt;
- if(c.d>=end){c.finish=t-(c.d-end)/c.v;c.d=end;c.v=0;log(s,n+' finished · '+c.finish.toFixed(2)+'s');continue}
- if(Math.floor(Math.max(prev,0)/L)<Math.floor(c.d/L)&&c.box){c.pit=player?-1:3.95;c.v=0;continue}
- let hazard=(push>0||(s.guided&&boost&&c.heat>110))&&(c.heat>110||g<.65)&&bend>.4;
- c.slide=hazard?c.slide+dt:Math.max(0,c.slide-dt*.7);
- if(c.slide>.72){c.spin=2.25;c.slide=0;c.boost=0;c.loss++;log(s,n+' spun · pushed on '+(g<.65?'low grip':'hot tires')+'. Pace reset.')}
- }
- 
- if(s.cars.every(c=>c.finish)){s.status='done';log(s,'Finish · position sum '+score(s))}
+ if(s.cars.every(c=>c.finish)){s.status='done';log(s,'Finish')}
 }
-const roster=['Vega','Mori','Rin'],pairs=[[0,1],[0,2],[1,2]],tires=['Stay out','Fresh slicks','Rain tires'];
-const wear=[1.16,.8,.99],wet=[0,.055,.12];
-const points=[6,5,4,3,2,1],target=51
-function fresh(seed){return {seed,r:0,load:[0,0,0],crew:0,charge:4,total:0,history:[]}}
-function setup(z,dry=false){
- let n=(z.seed+Math.imul(z.r+1,2654435761))>>>0
- function rand(){n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296}
- let r=z.r,radar=dry?0:[5,85,15,70,30,60][r]+(r?10*Math.floor(3*rand())-10:0)
- let rain=rand()<radar/100?.86:0
- let life=[99,86,58,96,68,88][r],gap=Math.floor(16+rand()*45)
- let form=[61,60,59].map((v,i)=>+(v+Math.round((rand()-.5)*22)/10-.82*z.load[i]).toFixed(1))
- let field=(rand()-.5)*(1.2+r*.4);let ai=1.25+r*.23-(life<75?3.45:0)-radar*.036+field
- let speed=form.map(v=>v+(rand()-.5)*.85)
- let threat=2+Math.floor(rand()*4),kick=Array.from({length:6},(_,i)=>i<2?0:i===threat?2+rand()*3:rand()*1.6)
- life=clamp(life+Math.round((rand()-.5)*16),40,100);let delay=.36*z.crew+.15+rand()*.45
- return {r,field,radar,rain,life,gap,form,speed,ai,threat,kick,delay,back:rand()<.5?0:1}
+const roster=['Vega','Mori','Rin'],pairs=[[0,1],[0,2],[1,2]]
+const wear=[1.14,.8,.99,1.05,.96,1.12,.92],wet=[0,.05,.12,.03,.07,0,.05] // your three, then Richter, Nok, Bee, Arun
+const points=[6,5,4,3,2,1],target=51,PUSH=4,TIRED=.4
+function dice(n){return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296}}
+function fresh(seed){return {seed,r:0,load:[0,0,0],crew:0,charge:PUSH,rival:[PUSH,PUSH],total:0,history:[]}}
+// What the pit wall cannot see yet. A race draws it from its seed; the crew's estimates draw their own.
+// from: the time on the clock, for a race under way that is still dry and has had no safety car.
+function unseen(k,R,chance,from=0){
+ let rain=R()<chance/100,rainAt=0,peak=0
+ if(rain){rainAt=from?from+R()*(44-from):8+R()*36;peak=clamp(k.soak+(R()-.5)*.36,.2,1)}
+ let scAt=R()<(from?.3:.36)?(from||4)+R()*(44-(from||4)):0
+ return {rain:peak,rainAt,scAt,mind:[R(),R(),R(),R()],
+  luck:Array.from({length:7},()=>(R()-.5)*.9),
+  nuts:Array.from({length:7},(_,i)=>[0,1].map(()=>{let base=R()*.35;return base+(R()<stuck(i<3?k.crew:1)?1.4+R()*1.8:0)})),
+  slips:Array.from({length:7},(_,i)=>{let q=R(),at=18+R()*34;return q<runWide(i<3?k.load[i]:1,k.air)?at:0})}
+}
+// The odds of a wheel nut that will not go on, and of a tired driver running wide in the heat.
+const stuck=crew=>.06+.06*crew,runWide=(load,air)=>.03+.055*load*(air>31?1.6:1)
+// By the tire call the radar has a second, sharper look at the same sky. It reads right about four times in five.
+function radarNow(u,radar,coin){
+ if(u.rain&&u.rainAt<=CALL)return 100
+ let q=radar*.83/(radar*.83+100-radar),yes=u.rain?coin<.78:coin>=.78
+ return 5*Math.round(20*(yes?q*.78/(q*.78+(1-q)*.22):q*.22/(q*.22+(1-q)*.78)))
+}
+function setup(z){
+ let R=dice((z.seed+Math.imul(z.r+1,2654435761))>>>0),C=dice((z.seed^0x5bd1e995)>>>0);C();C()
+ // The two rival teams bring the same cars all cup.
+ let cars=[60.3+C()*1.1,59.6+C()*1.1,59.7+C()*1.1,59.1+C()*1.1]
+ let air=Math.round(22+R()*14),radar=5+5*Math.floor(R()*18),soak=.25+.7*R()
+ let form=[61.4,60.2,59.8].map((v,i)=>+(v+(R()-.5)*3.2-TIRED*z.load[i]).toFixed(1)),rivals=cars.map(v=>+(v+(R()-.5)*1.4).toFixed(1))
+ let k={r:z.r,air,radar,soak,form,rivals,load:z.load,crew:z.crew,rival:z.rival,tag:Math.floor(R()*1e9)},u=unseen(k,R,radar)
+ // Qualifying sets the grid.
+ k.quali=[...form,...rivals].map(v=>v+(R()-.5)*1.2);k.radar2=radarNow(u,radar,R())
+ return {...k,...u}
 }
 function start(c,p){
- let ids=pairs[p],s=init(0,{...c,speed:[...ids.map(i=>c.speed[i]),58+c.ai,57+c.ai,56+c.ai,55+c.ai],wear:ids.map(i=>wear[i]),wet:ids.map(i=>wet[i])});
- s.status='run';s.cars[c.back].d=-c.gap;s.cars[0].life=s.cars[1].life=c.life;return s
+ let ids=[...pairs[p],3,4,5,6],pick=a=>ids.map(i=>a[i]),speed=pick([...c.form,...c.rivals].map((v,i)=>v+c.luck[i])),q=pick(c.quali)
+ let s={id:0,t:0,tick:0,status:'run',crew:0,log:[],obs:{...c,speed,wear:pick(wear),wet:pick(wet),nut:pick(c.nuts),slip:pick(c.slips),form:pick([...c.form,...c.rivals])},cars:names.map((n,i)=>({i,d:20-11*q.filter(v=>v>q[i]).length,v:42,tire:'S',life:100,heat:86,boost:0,box:'',pit:0,came:0,wait:0,spin:0,finish:0,stops:0,loss:0,slide:0}))}
+ return s
 }
-const plans=['No stop','Both slicks','Both wets','Wet / stay','Stay / wet','Slick / stay','Stay / slick']
-function tire(s,t){
- let [a,b]=s.cars;s.crew=a.d>b.d?0:1
- let plan=['--','SS','RR','R-','-R','S-','-S'][t]
- for(let i=0;i<2;i++)s.cars[i].box=plan[i]==='-'?'':plan[i]
- if(!a.box||!b.box)s.crew=a.box?0:1
+const plans=['Stay out','Both dry','Both rain','Wet / stay','Stay / wet','Dry / stay','Stay / dry'],PLAN=['--','SS','RR','R-','-R','S-','-S']
+function tire(s,t){for(let i=0;i<2;i++)s.cars[i].box=PLAN[t][i]==='-'?'':PLAN[t][i];let [a,b]=s.cars;s.crew=!a.box?1:!b.box?0:a.d>b.d?0:1}
+function boost(s,b){if(b<2){s.cars[b].boost=4.8;s.mine=b}}
+// The other two walls read the same radar at the same moment. Richter's plays the odds; Bee's gambles.
+function rivals(s){
+ let o=s.obs,w=weather(s),cheap=safety(s)
+ for(let k of [1,2]){
+  let two=s.cars.filter(c=>team(c.i)===k).sort((a,b)=>b.d-a.d),x=o.radar2*(o.soak<.42?.62:1)+(o.mind[k]-.5)*(k===1?18:46),near=(two[0].d-two[1].d)/55<2.6
+  if(w>.3||x>=58){two[0].box='R';if(!near||x>80)two[1].box='R'}
+  else if(x>=42)two[o.wet[two[0].i]>o.wet[two[1].i]?0:1].box='R'
+  else if(o.air+(o.mind[k]-.5)*5>(cheap?25:32)){two[0].box='S';if(!near||cheap)two[1].box='S'}
+ }
 }
-function boost(s,b){if(b<2)s.cars[b].boost=4.8}
-function advance(s,t=160){while(s.tick<t*20&&s.status==='run')step(s);return s}
+// Each rival team also has four hard engine runs for six nights, and spends one when a place is in reach.
+function reach(s){
+ let all=order(s),out=[]
+ for(let k of [1,2])if(s.obs.rival[k-1]>0)for(let c of s.cars)if(team(c.i)===k&&!c.pit&&!c.spin&&!c.finish){let a=all[all.indexOf(c)-1],q=a?(a.d-c.d)/55:9;if(q<1.7&&c.heat<106)out.push({i:c.i,k,q})}
+ return out.sort((a,b)=>a.q-b.q)
+}
+function answer(s){
+ let used=[0,0];s.spent=used
+ for(let e of reach(s)){let left=s.obs.rival[e.k-1],eager=clamp(left/(6-s.obs.r))+.15;if(!used[e.k-1]&&s.obs.mind[e.k+1]<eager){used[e.k-1]=1;s.cars[e.i].boost=4.8;log(s,names[e.i]+' · engine up')}}
+}
+function advance(s,t=200){while(s.tick<t*20&&s.status==='run')step(s);return s}
 function outcome(s){
  let o=order(s),r=s.cars.slice(0,2).map(x=>o.indexOf(x)+1)
  return {places:r,win:Math.max(...r)<=4,pts:points[r[0]-1]+points[r[1]-1]+(Math.max(...r)<=4?2:0)}
 }
 function update(z,c,p,t,b,s){
- let a=outcome(s),ids=pairs[p],stops=s.cars[0].stops+s.cars[1].stops
- return {...z,r:z.r+1,total:z.total+a.pts,charge:z.charge-(b<2?1:0),crew:clamp(z.crew+stops-1,0,3),load:z.load.map((v,i)=>clamp(v+(ids.includes(i)?1:-2),0,3)),history:[...z.history,{p,t,b,...a,rain:c.rain}]}
+ let a=outcome(s),ids=pairs[p],stops=s.cars[0].stops+s.cars[1].stops,used=s.spent||[0,0]
+ return {...z,r:z.r+1,total:z.total+a.pts,charge:z.charge-(b<2?1:0),rival:z.rival.map((v,i)=>v-used[i]),crew:clamp(z.crew+stops-1,0,3),load:z.load.map((v,i)=>clamp(v+(ids.includes(i)?1:-2),0,3)),history:[...z.history,{p,t,b,...a,rain:c.rain}]}
 }
-function option(c){return c.life<75?[0,1,2,5,6]:[0,1,2,3,4]}
-function predict(s){
- let m=copy(s);m.obs.kick=m.obs.kick.map((v,i)=>i===m.obs.threat?2:0)
- return advance(m)
-}
+function option(c){return c.radar2>=45?[0,1,2,3,4]:[0,1,2,5,6]}
+function predict(s){let m=copy(s);m.obs.rival=[0,0];return advance(m)}
 
 // ---- The cup: calls, clock, results, and who is playing ----
-// The race model above is untouched. Everything here asks it questions, shows the answers, and records each tick.
+// The race model is sim.js. Everything here asks it questions, shows the answers, and records each tick.
 const paint=['#ff614b','#ffad33','#ff9ce0'],calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 colors=['#ff614b','#ffad33','#e7a4ff','#41dfff','#8ffc71','#efe7ae']
 let focus=0,cam=0,s,c,p,t,b,z,before,stage=0,running=false,paused=false,frozen=false,then=0,carry=0,cache='',storage=true
 let play={kind:'cup'},practice=null,choices=[],shownRadar=null,livery=null,skipping=false,settled=false,scene3d=null
-const SAVE='nc.cup.1',DAY='nc.daily.1',newSeed=()=>Math.floor(Math.random()*4294967296)
+const SAVE='nc.cup.2',DAY='nc.daily.2',BEST='nc.best.2',newSeed=()=>Math.floor(Math.random()*4294967296)
 const counts=()=>['cup','daily','link'].includes(play.kind)&&!practice
+// The rain chance on show: the early look at the lineup, the sharper one at the tire call.
+const sky=()=>shownRadar??(stage===1?c.radar2:c.radar)
 function save(){if(play.kind==='cup')storage=store.set(SAVE,z);if(play.kind==='daily')storage=store.set(DAY,{date:play.date,z})}
 
 // ---- the tape: one light copy of the field per tick, for replays, crashes and lap times ----
@@ -390,16 +471,26 @@ step=x=>{
 // ---- the panel ----
 function button(title,note,fn,tone='#ffd266',main=false,cls=''){
  let e=el('button',main?'primary':cls,title);e.style.setProperty('--tone',tone);if(note)e.append(el('small','',note))
- let act=()=>{if(performance.now()-opened<90&&!choices.test)return;fn()}
- e.onclick=act;$('choices').append(e);choices.push({e,fn:act,title});return e
+ let act=()=>{if(performance.now()-opened<90&&!choices.test)return;if(document.body.dataset.phase!=='call'){fn();return}let i=choices.findIndex(x=>x.e===e);chosen?.i===i&&!chosen.auto&&performance.now()-chosen.at>350?commit():pickCard(i)}
+ e.onclick=act;$('choices').append(e);choices.push({e,fn,title});return e
 }
-let opened=0
+let opened=0,chosen=null
+// At a call, a tap chooses and shows what it does; Go, or a second tap on the same card, plays it.
+function choose(o){chosen=o;if(o)o.at??=performance.now();choices.forEach((x,i)=>{x.e.classList.toggle('chosen',o?.i===i);x.e.setAttribute('aria-pressed',o?.i===i)});tell('chosen',o);goLabel()}
+const pickCard=(i,auto=false)=>{let x=choices[i];if(x)choose({i,fn:x.fn,go:x.go,auto})}
+function commit(){if(!chosen||performance.now()-opened<90&&!choices.test)return;let f=chosen.fn;chosen=null;$('go').hidden=true;f()}
+function goLabel(text){let e=$('go'),on=document.body.dataset.phase==='call'&&!$('choices').inert;e.hidden=!on;if(!on)return;e.classList.toggle('ready',!!chosen);e.textContent=chosen?chosen.go+'  ▶':text||T('gTwo');e.setAttribute('aria-disabled',!chosen)}
+$('go').onclick=()=>chosen?commit():tell('nudge')
+hook('call',()=>{choices.forEach((x,i)=>x.go=callText(stage===1?option(c)[i]:i));put('ask',$('title').textContent);if(stage)pickCard(stage===1?0:2,true);else choose(null)})
+for(let k of ['go','home','results','pass','reel','duel'])hook(k,()=>{chosen=null;$('go').hidden=true;put('ask','')})
+// What a choice does, in the words on the Go button.
+const callText=i=>stage===0?T('gRace',{x:lineup(i)}):stage===2?i<2?T('gFire',{x:names[i]}):T(c.r===5?'gNone':'gSave'):i===0?T('gOut'):i<3?T(i===1?'gBothS':'gBothR'):T(i<5?'gR':'gS',{x:names[i%2?0:1]})
 function panel(a,h,m,extra=''){put('phase',a);put('title',h);put('hint',m);put('extra',extra);$('choices').replaceChildren();$('choices').className='';choices=[];opened=performance.now();$('notes').replaceChildren()}
 // One line under the result, by name, so a late estimate updates its own line.
 function noteLine(id,text,hue){let n=$('notes'),e=n.querySelector('[data-k="'+id+'"]');if(!text){e?.remove();return}if(!e){e=el('div');e.dataset.k=id;n.append(e)}e.textContent=text;if(hue)e.style.color=hue}
 const phase=(name)=>{document.body.dataset.phase=name}
 function seat(j){
- p=j;s=start(c,p);pairs[p].forEach((k,i)=>{names[i]=roster[k];colors[i]=paint[k]});if(livery)colors[0]=livery;focus=c.back;record(s)
+ p=j;s=start(c,p);pairs[p].forEach((k,i)=>{names[i]=roster[k];colors[i]=paint[k]});if(livery)colors[0]=livery;focus=s.cars[0].d<s.cars[1].d?0:1;record(s)
 }
 const playerName=i=>play.kind==='chat'?T(i?'chatN':'youN'):T(i?'pl2':'pl1')
 function header(){
@@ -408,9 +499,11 @@ function header(){
  put('charge',T('left',{n:z.charge}))
  put('goal',practice?T('pracTag'):goal!=null&&z.r<6?T('beat',{p:goal}):z.r===6?T(z.total>=target?'cupWon':'cupOver'):z.total>=target?T('secured'):target-z.total>13*(6-z.r)?T('chase'):T('toWin',{p:target-z.total}))
  $('strip').replaceChildren(...Array.from({length:6},(_,i)=>el('span',i<z.r?'past':i===z.r?'current':'',i<z.r?'+'+z.history[i].pts:'R'+(i+1))))
- let top=store.get('nc.best',null);put('record',T('boosts',{n:z.charge})+(top!=null?' · '+T('best',{p:top}):''))
+ let top=store.get(BEST,null);put('record',T('boosts',{n:z.charge})+(top!=null?' · '+T('best',{p:top}):''))
  put('season',(play.kind==='daily'?T('daily',{d:play.date.slice(5)}):play.duel?playerName(play.who):T('season',{s:z.seed.toString(36).toUpperCase()}))+(storage?'':' · '+T('session')))
 }
+// 0 usual, 1 slower, 2 faster. And how hard it will rain, if it does.
+const rivalPace=()=>{let v=c.rivals.reduce((a,x)=>a+x)/4-60.2;return v>.25?2:v<-.25?1:0},soaked=()=>c.soak<.42?0:c.soak<.7?1:2,heavy=()=>T('soak'+soaked())
 const lineup=j=>pairs[j].map(i=>roster[i]).join(' + ')
 const plan=i=>i<3?T('p'+i):T('pOnly',{x:names[(i===3||i===5)?0:1]})
 const planNote=i=>i<3?T('n'+i):T(i<5?'nw':'nd')
@@ -429,37 +522,38 @@ function rebuild(){
 }
 function ask(){
  running=paused=frozen=false;header();$('lab').hidden=true;$('film').hidden=true;tell('quiet')
- let radar=shownRadar??c.radar
+ let radar=sky()
  if(!stage){
   phase('call')
-  let tired=z.load.map((v,i)=>v?roster[i]+' −'+(.82*v).toFixed(2):'').filter(Boolean)
-  panel(T('phLine',{r:z.r+1}),T('lineT'),T('lineM',{r:radar,l:c.life,f:T(c.field>.45?'fast':c.field<-.45?'slow':'even')}),(tired.length?T('tired',{x:tired.join('   /   ')})+(z.r<5?'\n'+T('rest'):''):T('six'))+'\n'+T('traits'))
+  let tired=z.load.map((v,i)=>v?roster[i]+' −'+(TIRED*v).toFixed(1):'').filter(Boolean)
+  panel(T('phLine',{r:z.r+1}),T('lineT'),T('lineM',{r:radar,h:heavy(),a:c.air,f:T(['even','slow','fast'][rivalPace()])}),(tired.length?T('tired',{x:tired.join('   /   ')})+(z.r<5?'\n'+T('rest'):''):T('six'))+'\n'+T('traits'))
   $('choices').className='pairs'
   pairs.forEach((ids,j)=>button(lineup(j),ids.map(i=>c.form[i].toFixed(1)).join(' / '),()=>{seat(j);go()},paint[ids[1]]))
  }else if(stage===1){
   phase('call')
   let a=s.cars.slice(0,2),q=Math.abs(a[0].d-a[1].d)/Math.max(20,(a[0].v+a[1].v)/2)
-  panel(T('phTire',{r:c.r+1}),T('tireT'),T('tireM',{r:radar,a:a.map((x,i)=>names[i]+' '+Math.round(x.life)+'%').join(' / ')}),T('tireX',{q:q.toFixed(1),v:(3.55+z.crew*.36).toFixed(1)})+(z.r<5?'\n'+T('tireY'):''))
-  option(c).forEach(i=>button(plan(i),planNote(i),()=>{t=i;tire(s,t);go()},undefined,false,i>2?'pitpick':''))
+  panel(T('phTire',{r:c.r+1}),T('tireT'),T('tireM',{r:radar,h:heavy(),a:a.map((x,i)=>names[i]+' '+Math.round(x.life)+'%').join(' / ')}),(safety(s)?T('tireSC')+'\n':'')+T('tireX',{q:q.toFixed(1),v:'3.4',k:Math.round(100*stuck(z.crew))})+(z.r<5?'\n'+T('tireY'):''))
+  option(c).forEach(i=>button(plan(i),planNote(i),()=>callTire(i),undefined,false,i>2?'pitpick':''))
  }else if(stage===2){
   if(!z.charge){b=2;go();return}
   phase('call')
   let q=predict(s),o=order(q)
-  panel(T('phBoost',{r:c.r+1}),T('boostT'),T(c.rain?'rainCame':'stayDry')+T('threat',{x:names[c.threat]}),T('boostX',{n:z.charge,k:6-c.r}))
+  panel(T('phBoost',{r:c.r+1}),T('boostT'),T(weather(s)>.05?'rainCame':'stayDry')+T('threat',{a:c.rival[0],b:c.rival[1]}),T('boostX',{n:z.charge,k:6-c.r}))
   q.cars.slice(0,2).forEach((a,i)=>{
    let k=o.indexOf(a),r=o.slice(0,k).reverse().find(x=>x.i>1)
    button(names[i],r?T('aheadOf',{k:k+1,s:(a.finish-r.finish).toFixed(1),x:names[r.i]}):T('clearAhead',{k:k+1}),()=>{b=i;focus=i;boost(s,b);go()},colors[i])
   })
-  button(T(c.r===5?'noBoost':'save'),T(c.r===5?'holdP':'keepC'),()=>{b=2;go()})
+  button(T(c.r===5?'noBoost':'save'),T(c.r===5?'holdP':'keepC',{n:z.charge}),()=>{b=2;go()})
  }else{finish();return}
  tell('call',stage)
 }
+const callTire=i=>{t=i;tire(s,t);go()}
 function go(){
  stage++;running=true;paused=false;carry=0;then=performance.now();shownRadar=null;phase('race')
  panel(T('phLive',{r:c.r+1}),stage===1?lineup(p):stage===2?plan(t)+' · '+planNote(t):b===2?T('holding'):T('onBoost',{x:names[b]}),stage===3?T('toFlag'):stage===2&&!z.charge?T('noneLeft'):T('nextCall'))
  if(stage===3&&b<2){put('charge',T('left',{n:z.charge-1}));put('record',T('boosts',{n:z.charge-1}))}
  let e=button(T('pause'),'',()=>pause());e.id='pauseBtn'
- button(T(stage===3?'seeEnd':'skip'),'',()=>{if(paused)pause();skipping=true;advance(s,[0,14,54,160][stage]);skipping=false;ask()})
+ button(T(stage===3?'seeEnd':'skip'),'',()=>{if(paused)pause();skipping=true;advance(s,[0,CALL,LATE,200][stage]);skipping=false;ask()})
  tell('go',stage)
 }
 function pause(on=!paused){
@@ -475,7 +569,7 @@ function finish(){
   if(play.duel)play.zs[play.who]=z
   let a=z.history.at(-1),info={z,before,c,s,p,t,b,a,tape:tapeOf(s)}
   // XP, boards and records settle first, so the results page shows them.
-  if(counts()){tell('race',info);if(z.r===6){let top=store.get('nc.best',null);if(top==null||z.total>top)store.set('nc.best',z.total);tell('cup',info)}}
+  if(counts()){tell('race',info);if(z.r===6){let top=store.get(BEST,null);if(top==null||z.total>top)store.set(BEST,z.total);tell('cup',info)}}
   results(true)
   tell('settled',info)
  }else results()
@@ -483,10 +577,10 @@ function finish(){
 function results(fresh1=false){
  phase(z.r===6?'end':'report');header()
  let a=z.history.at(-1),last=z.r===6,won=z.total>=target,places=a.places.map((v,i)=>names[i]+' P'+v)
- let after=last?'':T('next',{r:setup(z).radar,l:setup(z).life,k:(z.crew*.36).toFixed(2)})
+ let after=last?'':T('next',{r:setup(z).radar,a:setup(z).air,k:Math.round(100*stuck(z.crew))})
  if(!last&&out())after=T('outOf')+'\n'+after
  let wait=s.cars[0].wait+s.cars[1].wait
- panel(T('phDone',{r:z.r,p:a.pts}),last?T(won?'won':'missed',{p:won?z.total:target-z.total}):places.join('  /  '),(last?places.join(' / ')+' · ':'')+T(a.win?'bonus':'noBonus'),T(c.rain?'heavy':'dryT')+' · '+plan(t)+' · '+T('queuedS',{s:wait.toFixed(1)})+(after?'\n'+after:''))
+ panel(T('phDone',{r:z.r,p:a.pts}),last?T(won?'won':'missed',{p:won?z.total:target-z.total}):places.join('  /  '),(last?places.join(' / ')+' · ':'')+T(a.win?'bonus':'noBonus'),T(c.rain>.6?'heavy':c.rain?'wetT':'dryT')+' · '+plan(t)+' · '+T('queuedS',{s:wait.toFixed(1)})+(after?'\n'+after:''))
  if(play.duel)duelButtons()
  else if(last){
   button(T('newCup'),T('newCupS'),()=>newGame('cup'),undefined,true)
@@ -512,7 +606,7 @@ const dayNow=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10) // Chia
 const hash=x=>{let h=2166136261;for(let q of x)h=Math.imul(h^q.charCodeAt(0),16777619)>>>0;return h||1}
 function newGame(kind,o={}){
  play={kind,...o};tell('new',kind)
- if(kind==='daily'){let d=dayNow(),old=store.get(DAY,null);play.date=d;reset(old&&old.date===d&&old.z.r<6?old.z:fresh(hash('BWCUP'+d)));return}
+ if(kind==='daily'){let d=dayNow(),old=store.get(DAY,null);play.date=d;reset(old&&old.date===d&&old.z.r<6?old.z:fresh(hash('BWCUP2'+d)));return}
  if(kind==='duel'||kind==='chat'){let seed=o.seed??newSeed();play={kind,duel:true,who:0,seed,zs:[fresh(seed),fresh(seed)]};reset(play.zs[0]);return}
  reset(fresh(o.seed??newSeed()))
 }
@@ -565,7 +659,7 @@ function animate(now){
   let cars=s.cars.slice(0,2),idx=cars.findIndex(a=>a.pit>0);if(idx>=0)focus=idx
   let spun=cars.findIndex(a=>a.spin);if(spun>=0)focus=spun
   put('extra',cars.map((a,i)=>names[i]+' '+(a.pit<0?T('queued'):a.pit>0?T('inPit'):Math.round(a.life)+'% '+T(a.tire==='R'?'wets':'slicks'))).join('  /  '))
-  if(s.t>21)put('hint',T(c.rain?'watch':'dryFlag'))
+  put('hint',safety(s)?T('scLive'):weather(s)>.05?T('watch'):s.t>46?T('dryFlag'):T('nextCall'))
  }
  tell('frame',now,gap)
  let html=order(s).map((a,i)=>'<div data-i='+a.i+(a.i<2?' class=mine':'')+' style="color:'+colors[a.i]+'">'+names[a.i]+'<span>'+(a.pit?'PIT':'P'+(i+1))+'</span></div>').join('')
@@ -1713,7 +1807,7 @@ function sync(s,f,dt,run,lead){
  let mf=metres(s,s.cars[f],lead),S=loopLength+mf*PXM*SLOW,w=weather(s)
  for(let c of s.cars){
   let v=mem.v[c.i],now=c.finish?55:c.v
-  if(mem.pits[c.i]>0&&!c.pit)mem.exit={id:c.i,t:s.t,rel:service(s,c)};mem.pits[c.i]=c.pit
+  if(mem.pits[c.i]>0&&!c.pit)mem.exit={id:c.i,t:s.t,rel:service(s,{i:c.i,stops:c.stops-1})};mem.pits[c.i]=c.pit
   v.x=S+(metres(s,c,lead)-mf)*PXM;v.gone=!!c.pit;v.vx=now*U
   if(run&&dt>0){
    v.braking+=(clamp((v.was-now)/dt/30)-v.braking)*Math.min(1,dt*10);v.was=now
@@ -1743,8 +1837,9 @@ function crashes(s,now){
   let h=actOf(s,e),dir=h%2?1:-1,y=mem.v[e.id].y;return {t0:e.at,id:e.id,kind:bwWreck.STAY[h%10],side:y>=0?1:-1,dir,seed:h%900,y,path:q=>({...mem.v[e.id],x:roadSpot(e.id,Math.min(e.at+q,wt))??mem.v[e.id].x,vx:95*Math.exp(-q),vy:0,a:dir*T})}}))}
  return crash.hits
 }
-const actOf=(s,e)=>(Math.imul(Math.round(s.obs.gap*1000+s.obs.delay*1e6)+e.id*7919+e.tick*104729,2654435761)>>>7)
-const service=(s,c)=>(c.i===s.crew?3.2:4.35)+s.obs.delay
+const actOf=(s,e)=>(Math.imul(s.obs.tag+e.id*7919+e.tick*104729,2654435761)>>>7)
+// Three wheels go on; a stuck nut holds the fourth.
+const wheels=q=>q>4.4?[2.5,2.3,q-.3,2.6]:[q-.42,q-.6,q-.3,q-.5]
 // Which car the pit camera follows, and how far through its stop it is. u=0 is the moment it stops.
 function pitMoment(s,f,cam,lead){
  let team=s.cars.slice(0,2),c=s.cars[f],q=team.find(a=>a.pit>0)||team.find(a=>a.pit<0)
@@ -1755,9 +1850,9 @@ function pitMoment(s,f,cam,lead){
  return cam===5?{q:null,rel:3.5,u:-3}:null
 }
 function pitView(s,m,lead){
- let q=m.q||s.cars[s.crew||0],last=m.rel-.3,here=m.q?metres(s,q,lead):0
+ let q=m.q||s.cars[s.crew||0],here=m.q?metres(s,q,lead):0
  let passing=m.q?s.cars.filter(o=>!o.pit&&o!==q&&!o.finish).map(o=>({z:240+(metres(s,o,lead)-here)*9,c:o})).filter(o=>abs(o.z-240)<420):[]
- pitScene({u:m.u,rel:m.rel,ds:[last-.12,last-.3,last,last-.2],water:wet,rain:(m.left?q.tire:q.box)==='R',paint:colors[q.i],number:NUM[names[q.i]]||'14',time:mem.clock+12,passing,empty:!m.q,wait:m.wait})
+ pitScene({u:m.u,rel:m.rel,ds:wheels(m.rel),water:wet,rain:(m.left?q.tire:q.box)==='R',paint:colors[q.i],number:NUM[names[q.i]]||'14',time:mem.clock+12,passing,empty:!m.q,wait:m.wait})
 }
 function director(s,f,cars,run){
  let c=s.cars[f],near=min(...cars.filter(o=>o.id!==f&&!o.gone).map(o=>abs(o.x-cars[f].x)))
@@ -1827,6 +1922,7 @@ const show=function(s,time,f,cam,o={}){
  if(w>0&&shot!==2)storm(w,time,shot)
  lights(shot,w,time,f)
  if(c.boost>0)sparks(c,me,shot)
+ if(safety(s))paceCar(s,cars,me,shot,time)
  if(c.finish)for(let i=0;i<60;i++)for(let y of [0,152])for(let j of [0,1])r(i*8,y+j*4,8,4,(i+j)%2?W:K)
  if(shot!==2&&!c.spin&&!done){
   let a=order(s)[place-2]
@@ -1844,6 +1940,12 @@ function storm(w,time,shot){
  let n=Math.round(170*w);for(let i=0;i<n;i++){let v=(noise(i)+time*(1.7+noise(i+9)))%1,x=(noise(i+30)*560-time*90%560+560)%560-30-v*14,y=v*166,l=6+7*noise(i+3);g.globalAlpha=w*(.25+.45*noise(i+7));for(let k=0;k<l;k+=2)r(Math.round(x-k*.35),Math.round(y+k),1,2,'#bfe3ff')}
  for(let i=0;i<n/5;i++){let v=(noise(i+70)+time*4)%1;g.globalAlpha=w*(1-v)*.7;let x=noise(i+Math.floor(noise(i+70)+time*4)*17)*480,y=(side?92:24)+noise(i+80)*(side?62:120);r(x-1-v*2,y,1,1,W);r(x+1+v*2,y,1,1,W)}
  g.globalAlpha=1
+}
+// Safety car: an amber-lit saloon in front of the leader, and boards both sides.
+function paceCar(s,cars,me,shot,time){
+ let on=calm||time%.6<.35,lead=order(s).find(a=>!a.finish&&!a.pit)
+ if(lead&&shot!==2){let [x,y]=where({...cars[lead.i],x:cars[lead.i].x+(shot===4?28:95)},me,shot);if(x>-60&&x<540){if(shot===4){g.save();g.translate(x,y+44);g.scale(2.3,2.3);x=0;y=0;r(x-22,y-9,44,7,'#cfd6e6');r(x-14,y-11,26,3,'#9aa6c4');r(x-11,y-13,21,2,'#9aa6c4');r(x-9,y-15,16,2,'#9aa6c4');r(x-10,y-13,8,4,'#141a30');r(x,y-13,9,4,'#141a30');for(let q of [-13,14]){g.fillStyle='#090d21';g.beginPath();g.arc(x+q,y-1,4.6,0,7);g.fill();g.fillStyle='#8791b8';g.beginPath();g.arc(x+q,y-1,2,0,7);g.fill()}r(x-22,y-6,44,2,'#ff8a2c');r(x-6,y-18,11,3,on?'#ffc23a':'#6b4a10');if(on){for(let [q,al] of [[13,.14],[8,.22]]){g.globalAlpha=al;g.fillStyle='#ffc23a';g.beginPath();g.arc(x,y-17,q,0,7);g.fill()}g.globalAlpha=1}g.restore()}else{r(x-13,y-6,26,12,'#cfd6e6');r(x-5,y-5,11,10,'#141a30');r(x-3,y-6,3,12,on?'#ffc23a':'#6b4a10')}}}
+ for(let x of [6,446]){r(x,34,28,20,'#090d21');r(x,34,28,2,'#ffc23a');r(x,52,28,2,'#ffc23a');r(x,34,2,20,'#ffc23a');r(x+26,34,2,20,'#ffc23a');if(on){g.fillStyle='#ffc23a';g.font='bold 13px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('SC',x+14,44.5)}}
 }
 // The crash reel: one car, one act, no race.
 function reel(kind,q,time){
@@ -1909,6 +2011,10 @@ const V={
  fresh:{Vega:[['These feel PERFECT!','ยางนี้สุดยอด!','ဒါတွေ အရမ်းကောင်းတယ်!'],['Oh, that is GRIP!','โอ้ เกาะแบบนี้สิ!','ဟာ၊ ဒါမှ ကိုင်တာ!']],Mori:[['Good stop. Thank you.','เปลี่ยนยางได้ดี ขอบคุณ','ကောင်းတဲ့ stop။ ကျေးဇူး။'],['Tires are fine. Continuing.','ยางโอเค ไปต่อ','တာယာ အဆင်ပြေ။ ဆက်မယ်။']],Rin:[['Lovely work, crew!','เยี่ยมมาก ทีมงาน!','တော်လိုက်ကြတာ!'],['That feels so much better.','ดีขึ้นเยอะเลย','အများကြီး ပိုကောင်းသွားပြီ။']]},
  slip:{Vega:[['Are we racing on ice skates?!','เราแข่งด้วยรองเท้าสเก็ตเหรอ?!','ရေခဲ စကိတ်နဲ့ ပြိုင်နေတာလား?!'],['NO GRIP! None!','ไม่เกาะเลย! ไม่มีเลย!','မကိုင်ဘူး! လုံးဝ!']],Mori:[['Wrong tires for this. I will manage.','ยางผิดสำหรับฝนนี้ เดี๋ยวจัดการ','ဒီအတွက် တာယာမှားတယ်။ စီမံမယ်။'],['Very low grip.','เกาะน้อยมาก','အကိုင် အရမ်းနည်းတယ်။']],Rin:[['Slicks in the rain. My mother is watching this.','ยางแห้งกลางฝน แม่ฉันดูอยู่นะ','မိုးထဲ လမ်းခြောက်တာယာ။ အမေ ကြည့်နေတယ်။'],['Sliding, sliding, still here!','ลื่น ลื่น ยังอยู่!','ချော်တယ်၊ ချော်တယ်၊ ရှိသေးတယ်!']]},
  wetgood:{Vega:[['It is pouring and I LOVE it!','ฝนเทลงมาแล้ว ชอบมาก!','မိုးသည်းနေပြီ၊ ကြိုက်လိုက်တာ!'],['Rain tires! Genius! My idea!','ยางฝน! อัจฉริยะ! ไอเดียฉันเอง!','မိုးတာယာ! ဉာဏ်ကောင်းတယ်! ငါ့အကြံ!']],Mori:[['Correct tires.','ยางถูกแล้ว','တာယာ မှန်တယ်။'],['Grip is good. Good call.','เกาะดี สั่งได้ดี','ကောင်းကောင်းကိုင်တယ်။ ဆုံးဖြတ်ချက်ကောင်း။']],Rin:[['This is home. Pushing now.','เหมือนอยู่บ้านเลย เร่งละนะ','ဒါ အိမ်ပဲ။ အခု ဖိမောင်းမယ်။'],['Rain! I told you! I told you!','ฝนมาแล้ว! บอกแล้วไง! บอกแล้ว!','မိုး! ပြောသားပဲ! ပြောသားပဲ!']]},
+ wide:{Vega:[['I ran wide! My arms are done!','หลุดไลน์! แขนฉันหมดแรงแล้ว!','လမ်းဘေး ထွက်သွားတယ်! လက်တွေ ကုန်ပြီ!'],['That corner moved. I am sure it moved.','โค้งนั้นมันขยับ ฉันแน่ใจ','အဲဒီအကွေ့ ရွေ့သွားတာ။ သေချာတယ်။']],Mori:[['I missed the corner. I am tired.','ฉันพลาดโค้ง ฉันเหนื่อย','အကွေ့ လွဲသွားတယ်။ ပင်ပန်းနေပြီ။']],Rin:[['Sorry, wide! It is so hot in here.','ขอโทษ หลุดไลน์! ในนี้ร้อนมาก','ဆောရီး၊ ထွက်သွားတယ်! ဒီထဲ ပူလွန်းတယ်။']]},
+ called:{Vega:[['These are DONE. I am coming in!','ยางหมดแล้ว! ฉันเข้าพิทละ!','ဒါတွေ ကုန်ပြီ! ဝင်လာပြီ!']],Mori:[['Wrong tires for this lap. Coming in.','ยางนี้ไปต่อไม่ได้ เข้าพิท','ဒီပတ် ဒီတာယာနဲ့ မရဘူး။ ဝင်ပြီ။']],Rin:[['I cannot hold it on these. Boxing!','ยางนี้เอาไม่อยู่แล้ว เข้าพิทนะ!','ဒါတွေနဲ့ မထိန်းနိုင်တော့ဘူး။ ဝင်ပြီ!']]},
+ nut:{Vega:[['Why is that wheel still off?!','ทำไมล้อนั้นยังไม่เสร็จ?!','အဲဒီဘီး ဘာလို့ မပြီးသေးတာလဲ?!']],Mori:[['Three wheels are on. I need four.','เสร็จสามล้อแล้ว ฉันต้องการสี่','၃ ဘီး ပြီးပြီ။ ၄ ဘီး လိုတယ်။']],Rin:[['Take your time. Not too much of it!','ค่อยๆ ก็ได้ แต่อย่านานนะ!','ဖြည်းဖြည်းလုပ်။ သိပ်တော့ မကြာနဲ့နော်!']]},
+ sc:{Vega:[['Safety car?! I was flying!','เซฟตี้คาร์?! ฉันกำลังแรงเลย!','Safety car?! ငါ ပျံနေတာကို!']],Mori:[['Holding my place. Tires are cooling.','รักษาตำแหน่งไว้ ยางกำลังเย็นลง','နေရာ ထိန်းထားတယ်။ တာယာ အေးလာပြီ။']],Rin:[['Slowing down. Hello, everyone behind me.','ชะลอแล้ว สวัสดีทุกคนข้างหลัง','အရှိန်လျှော့ပြီ။ နောက်ကလူတွေ ဟိုင်း။']]},
  cook:{Vega:[['It is DRY! These tires are a joke!','มันแห้ง! ยางนี้ล้อเล่นหรือเปล่า!','ခြောက်နေတယ်! ဒီတာယာ ရယ်စရာပဲ!'],['Where is my rain?!','ฝนฉันอยู่ไหน?!','ငါ့မိုး ဘယ်မှာလဲ?!']],Mori:[['Dry road, rain tires. They are overheating.','ถนนแห้ง ยางฝน ร้อนเกินไปแล้ว','လမ်းခြောက်၊ မိုးတာယာ။ ပူလွန်းနေပြီ။'],['No rain. I will be gentle.','ไม่มีฝน ฉันจะเบามือ','မိုးမရှိ။ ညင်ညင်သာသာ မောင်းမယ်။']],Rin:[['It did not rain. I am sorry.','ฝนไม่ตก ขอโทษนะ','မိုးမရွာဘူး။ ဆောရီး။'],['Rain tires, no rain. Awkward.','ยางฝน แต่ไม่มีฝน เก้อเลย','မိုးတာယာ၊ မိုးမရှိ။ ရှက်စရာ။']]},
  pass:{Vega:[['Got them! GOT THEM!','ได้แล้ว! ได้แล้ว!','ကျော်ပြီ! ကျော်ပြီ!'],['Late on the brakes, as always.','เบรกช้าเหมือนเดิม','ဘရိတ် နောက်ကျပြီး ကျော်တယ်။']],Mori:[['Position gained.','ได้ตำแหน่ง','နေရာ တက်ပြီ။'],['Clean. Moving on.','สะอาด ไปต่อ','သန့်တယ်။ ဆက်မယ်။']],Rin:[['I am through!','ผ่านแล้ว!','ကျော်ပြီ!'],['Excuse me, coming past!','ขอทางหน่อยค่ะ!','ခွင့်ပြုပါ၊ ကျော်မယ်!']]},
  lost:{Vega:[['They dived right in! Are you watching this?','มันพุ่งเข้ามาเฉยเลย! เห็นไหม?','ထိုးဝင်လာတယ်! မြင်လား?'],['No no no no!','ไม่ ไม่ ไม่!','မဟုတ်ဘူး မဟုတ်ဘူး!']],Mori:[['Lost one. I will get it back.','เสียหนึ่ง เดี๋ยวเอาคืน','တစ်နေရာ ကျသွားတယ်။ ပြန်ယူမယ်။'],['Noted.','รับทราบ','မှတ်ထားတယ်။']],Rin:[['Ah, they got me.','โดนแซงซะแล้ว','အာ၊ ကျော်သွားပြီ။'],['I left the door open. Sorry!','ฉันเปิดช่องไว้เอง ขอโทษ!','ငါ လမ်းဖွင့်ပေးမိတယ်။ ဆောရီး!']]},
@@ -1924,7 +2030,16 @@ const V={
 const RIVAL={Richter:[['Send my regards to the pit wall.','ฝากทักทายพิทวอลล์ด้วย','pit wall ကို နှုတ်ဆက်ပေး။'],['As expected.','ตามคาด','မျှော်လင့်ထားတဲ့အတိုင်း။'],['My track. My line.','สนามของฉัน ไลน์ของฉัน','ငါ့လမ်း ငါ့လိုင်း။']],Nok:[['This is my home town. Come back tomorrow.','นี่บ้านเกิดฉัน พรุ่งนี้ค่อยมาใหม่','ဒါ ငါ့ဇာတိမြို့။ မနက်ဖြန် ပြန်လာခဲ့။'],['Too easy in my own streets.','ถนนบ้านฉันเอง ง่ายไป','ကိုယ့်လမ်းမှာ လွယ်လွန်းတယ်။']],Bee:[['I won? I WON! Sorry! Thank you!','ฉันชนะเหรอ? ชนะแล้ว! ขอโทษ! ขอบคุณ!','ငါ နိုင်တာလား? နိုင်ပြီ! ဆောရီး! ကျေးဇူး!']],Arun:[['Quiet night. Good night.','คืนเงียบๆ ราตรีสวัสดิ์','တိတ်ဆိတ်တဲ့ည။ ကောင်းသောညပါ။']],
  block:[['I do not lift for anybody.','ฉันไม่ยกคันเร่งให้ใคร','ငါ ဘယ်သူ့ကိုမှ မဖြည်ဘူး။'],['Tell them to try the outside.','บอกให้ลองวงนอก','အပြင်ဘက်က ကြိုးစားခိုင်း။']],rain:[['Rain is home for me.','ฝนคือบ้านของฉัน','မိုးက ငါ့အိမ်ပဲ။'],['This is Chiang Mai weather. I grew up in it.','อากาศเชียงใหม่ ฉันโตมากับมัน','ဒါ ချင်းမိုင် ရာသီဥတု။ ငါ ဒီမှာ ကြီးလာတာ။']],oops:[['Sorry! Sorry! My bad!','ขอโทษ! ขอโทษ! ผิดเอง!','ဆောရီး! ဆောရီး! ငါ့အမှား!'],['I am okay! I think!','ไม่เป็นไร! มั้ง!','ငါ အဆင်ပြေတယ်! ထင်တယ်!']]}
 const X={
- lifeS:['Slicks start at {l}%. Mori wears them slowest, Vega fastest.','ยางแห้งเริ่มที่ {l}% Mori กินยางช้าสุด Vega เร็วสุด','လမ်းခြောက်တာယာ {l}% က စမယ်။ Mori အကုန်နှေးဆုံး၊ Vega အမြန်ဆုံး။'],
+ heatN:['{a}° tonight. Tires go off quickly, and tired drivers run wide. Mori is kindest to rubber.','คืนนี้ {a}° ยางหมดเร็ว คนเหนื่อยหลุดไลน์ง่าย Mori ถนอมยางที่สุด','ဒီည {a}°။ တာယာ ကုန်မြန်၊ ပင်ပန်းသူ လမ်းဘေးထွက်လွယ်။ Mori က တာယာ အသက်သာဆုံး။'],
+ lightS:['{r}% rain, but only light if it comes. Dry tires could cope.','ฝน {r}% แต่ถ้ามาก็แค่เบาๆ ยางแห้งน่าจะไหว','မိုး {r}%၊ ရွာရင်လည်း ဖွဲဖွဲပဲ။ လမ်းခြောက်တာယာ ခံနိုင်လောက်တယ်။'],
+ scCall:['Safety car is out. Everyone is slow, so a stop costs us less now.','เซฟตี้คาร์ออกแล้ว ทุกคันช้า เข้าพิทตอนนี้เสียน้อยกว่า','Safety car ထွက်ပြီ။ အားလုံး နှေးနေလို့ အခုဝင်ရင် သက်သာတယ်။'],
+ wetNow:['It is raining now, and it looks {h}.','ฝนตกแล้ว ดูท่า{h}','အခု မိုးရွာနေပြီ၊ {h} ပုံပဲ။'],
+ scS:['Debris on the road. Safety car. Hold your place.','มีเศษชิ้นส่วนบนถนน เซฟตี้คาร์ รักษาตำแหน่งไว้','လမ်းပေါ် အပိုင်းအစတွေ ရှိတယ်။ Safety car။ နေရာ ထိန်းထား။'],
+ goS:['Safety car in. Green, green!','เซฟตี้คาร์เข้าแล้ว ไฟเขียว!','Safety car ဝင်သွားပြီ။ မီးစိမ်း၊ မီးစိမ်း!'],
+ nutS:['The nut is stuck! Come on, come on!','น็อตติด! เร็วเข้า เร็วเข้า!','နတ် ကြပ်နေတယ်! မြန်မြန်၊ မြန်မြန်!'],
+ wideS:['{x}, breathe. Drink some water.','{x} หายใจลึกๆ จิบน้ำหน่อย','{x}၊ အသက်ရှူ။ ရေသောက်။'],
+ calledS:['Copy, {x}. Crew, out now!','รับทราบ {x} ทีมพิท ออกมาเลย!','ကြားတယ် {x}။ အဖွဲ့၊ အခု ထွက်!'],
+ rivalS:['{x} has the engine turned up.','{x} เร่งเครื่องเต็มที่แล้ว','{x} အင်ဂျင် အပြည့်ဖွင့်ထားပြီ။'],
  rainS:['{r}% rain. Rin gains the most in the wet, then Mori.','ฝน {r}% บนถนนเปียก Rin ได้เปรียบสุด รองลงมา Mori','မိုး {r}%။ လမ်းစိုမှာ Rin အသာဆုံး၊ ပြီးရင် Mori။'],
  dryS:['Probably dry. {x} has the best form tonight.','น่าจะแห้ง คืนนี้ {x} ฟอร์มดีสุด','ခြောက်လောက်တယ်။ ဒီည {x} form အကောင်းဆုံး။'],
  midS:['{r}% rain, so it could go either way. {x} has the best form.','ฝน {r}% ออกได้ทั้งสองทาง {x} ฟอร์มดีสุด','မိုး {r}%၊ ဘယ်လိုမဆို ဖြစ်နိုင်တယ်။ {x} form အကောင်းဆုံး။'],
@@ -1949,13 +2064,13 @@ const sec=v=>v.toFixed(1),gap=(o,x)=>{let v=Math.max(0,o.d-x.d)/Math.max(22,x.v)
 
 function lineupTalk(){
  let r=shownRadar??c.radar,top=roster[c.form.indexOf(Math.max(...c.form))],tired=z.load.indexOf(Math.max(...z.load)),rested=z.load.indexOf(Math.min(...z.load))
- let e=c.life<70?E('lifeS',{l:c.life}):r>=55?E('rainS',{r}):r<=20?E('dryS',{x:top}):E('midS',{r,x:top})
+ let e=c.air>=32&&r<55?E('heatN',{a:c.air}):r>=40&&c.soak<.42?E('lightS',{r}):r>=55?E('rainS',{r}):r<=20?E('dryS',{x:top}):E('midS',{r,x:top})
  still([ENG,e],z.load[tired]>1?line(roster[tired],'tired'):line(r>=55?'Rin':roster[rested],'keen'))
 }
-function tireTalk(){
- let [a,d]=team(),q=Math.abs(a.d-d.d)/Math.max(20,(a.v+d.v)/2),w=3.55+z.crew*.36-q,r=shownRadar??c.radar,low=Math.min(a.life,d.life)
- let e=w>.4?E(q<.15?'noseS':'apartS',{q:sec(q),w:sec(w)}):E('farS',{q:sec(q)})
- still([CREW,e],line(names[pick([0,1],'who')],r>=55?'storm':low<48?'worn':r>=30?'maybe':'dry'))
+function tireTalk(){ // after the picture, which works out the tire life this uses
+ let [a,d]=team(),q=Math.abs(a.d-d.d)/Math.max(20,(a.v+d.v)/2),w=3.4-q,r=c.radar2,low=Math.min(...weigh.facts().flag)
+ let e=safety(s)?E('scCall'):weather(s)>.05?E('wetNow',{h:heavy()}):r>=40&&c.soak<.42?E('lightS',{r}):w>.4?E(q<.15?'noseS':'apartS',{q:sec(q),w:sec(w)}):E('farS',{q:sec(q)})
+ still([CREW,e],line(names[pick([0,1],'who')],r>=55&&c.soak>=.42?'storm':low<24?'worn':r>=30?'maybe':'dry'))
 }
 function boostTalk(){
  let hot=team().slice().sort((a,d)=>d.heat-a.heat)[0],all=order(predict(s)),e
@@ -1979,7 +2094,7 @@ function goTalk(k){
  }
  if(k===3)show(b<2?[[ENG,E('boostS',{x:names[b]})],line(names[b],'fire')]:[[ENG,E(z.charge?'holdS':'noneS')],line(names[pick([0,1],'who')],z.charge?'hold':'go')],now)
 }
-hook('call',k=>[lineupTalk,tireTalk,boostTalk][k]())
+hook('call',k=>k===1?setTimeout(()=>stage===1&&!running&&tireTalk(),0):[lineupTalk,tireTalk,boostTalk][k]())
 hook('go',goTalk);hook('results',endTalk)
 hook('mark',m=>{
  let who=names[m.id]
@@ -1989,16 +2104,24 @@ hook('mark',m=>{
  if(m.kind==='lost')say(4,line(who,'lost'),names[m.other]==='Richter'?rival('Richter','block'):[ENG,E('posS',{x:who,k:m.to})])
 })
 // Things that build up over time: a queue, the sky, the last corners.
-let stops=[0,0]
+let stops=[0,0],sky1=0,slow1=false
+hook('go',k=>{if(k===1){sky1=0;slow1=false}})
 function follow(){
  if(!s||!running||paused)return
  for(let x of team()){if(x.stops>stops[x.i]&&stage===2){let q=x.wait;say(q>1?6:5,[CREW,q>1?E('waitedS',{x:names[x.i],s:sec(q)}):E('allonS')],line(names[x.i],'fresh'))}stops[x.i]=x.stops}
  let held=team().find(x=>x.pit<0&&x.wait>.6);if(held&&!once.q){once.q=1;tell('stack',held.i);say(7,line(names[held.i],'queue'),[CREW,E('bayS')])}
  let w=weather(s)
- if(stage===2&&!once.sky&&!team().some(x=>x.pit||x.box)&&(w>.4||s.t>31&&!c.rain&&(c.radar>=30||team().some(x=>x.tire==='R')))){
-  once.sky=1;tell('sky',!!c.rain);let bad=team().find(x=>x.tire===(c.rain?'S':'R')),x=bad||team()[0]
-  say(8,[ENG,E(c.rain?'rainHere':'missedS')],c.rain&&!bad&&pick([0,1,2],'nok')===0?rival('Nok','rain'):line(names[x.i],c.rain?bad?'slip':'wetgood':bad?'cook':'stay'))
+ if(stage<3&&!sky1&&!team().some(x=>x.pit||x.box)&&(w>.2||s.t>46&&!w&&(c.radar2>=30||team().some(x=>x.tire==='R')))){
+  let rain=w>0,heavy1=c.rain>.35,bad=team().find(x=>x.tire===(rain?'S':'R')),x=bad||team()[0];sky1=1;tell('sky',rain)
+  say(8,[ENG,E(rain?'rainHere':'missedS')],rain&&!bad&&pick([0,1,2],'nok')===0?rival('Nok','rain'):line(names[x.i],rain?bad?heavy1?'slip':'stay':'wetgood':bad?'cook':'stay'))
  }
+ let sc=safety(s);if(sc!==slow1){slow1=sc;tell('safety',sc);if(sc)say(9,[ENG,E('scS')],line(names[pick([0,1],'sc')],'sc'));else say(6,[ENG,E('goS')])}
+ for(let x of team()){
+  if(x.pit>0&&x.pit<service(s,x)-2.7&&service(s,x)>4.4&&once.nut!==x.i+'/'+x.stops){once.nut=x.i+'/'+x.stops;tell('stuck',x.i);say(9,[CREW,E('nutS')],line(names[x.i],'nut'))}
+  if(s.obs.slip[x.i]&&s.t>s.obs.slip[x.i]&&s.t<s.obs.slip[x.i]+1.6&&!x.pit&&!sc&&!once['w'+x.i]){once['w'+x.i]=1;say(8,line(names[x.i],'wide'),[ENG,E('wideS',{x:names[x.i]})])}
+  if(x.pit&&x.d>2*L-60&&!once['c'+x.i]){once['c'+x.i]=1;say(8,line(names[x.i],'called'),[ENG,E('calledS',{x:names[x.i]})])}
+ }
+ if(stage===3&&!once.engine){let x=s.cars.find(y=>y.i>1&&y.boost>0);if(x){once.engine=1;say(7,[ENG,E('rivalS',{x:names[x.i]})])}}
  let all=order(s)
  if(stage===3&&!once.last){let x=all.find(y=>y.i<2);if(x&&!x.finish&&end-x.d<650){once.last=1;let k=all.indexOf(x),o=k?all[k-1]:all[1];say(5,[ENG,k?E('lastS')+gap(o,x):E('backS',{x:names[x.i],y:names[o.i],s:sec(Math.max(0,x.d-o.d)/Math.max(22,o.v))})])}}
  if(extra.length&&performance.now()-shown>2700)show(extra.shift(),performance.now())
@@ -2086,15 +2209,58 @@ return {state,open,close,recent,pick,cuts:()=>cuts,tape:()=>q,focus:()=>who,on:(
 })()
 
 // ---- what each call weighs, drawn: people, weather, tires, the one bay, the boost, the score ----
-// Everything here comes from numbers the player is allowed to know. Tonight's weather and the rivals' late pace stay hidden.
+// Everything here comes from numbers the player is allowed to know. What the race has in store stays hidden.
 const weigh=(()=>{
 const D={
  rest:['rests','พัก','နား'],wait:['waits','รอ','စောင့်'],dry:['dry','แห้ง','ခြောက်'],rain:['rain','ฝน','မိုး'],rivals:['Rivals','คู่แข่ง','ပြိုင်ဘက်'],crew:['Crew','ทีมช่าง','အဖွဲ့'],bay:['Pit bay','ช่องพิท','pit'],stays:['stays out','วิ่งต่อ','ဆက်ပြေး'],
  boost:['boost','บูสต์','boost'],hot:['TOO HOT','ร้อนไป','ပူလွန်း'],lost:['Time lost','เวลาที่เสีย','ဆုံးရှုံးချိန်'],both:['both in top 4','ท็อป 4 ทั้งคู่','နှစ်စီးလုံး ထိပ် ၄'],s:['s','วิ','s'],race:['R','R','R'],left:['Boosts left','บูสต์เหลือ','boost ကျန်'],used:['spent','ใช้แล้ว','သုံးပြီး'],
+ rainC:['RAIN CHANCE','โอกาสฝน','မိုးရာခိုင်နှုန်း'],heatC:['HEAT','ความร้อน','အပူ'],jamC:['STUCK NUT','น็อตติด','နတ်ကြပ်'],speed:['SPEED','ความเร็ว','အမြန်'],tiresC:['TIRES LEFT','ยางเหลือ','တာယာကျန်'],
+ pick:['Pick','เลือก','ရွေး'],racing:['✓ Racing','✓ ลงแข่ง','✓ ပြိုင်မယ်'],resting:['Rests','พัก','နားမယ်'],inn:['✓ Stops','✓ เข้าพิท','✓ pit ဝင်'],outt:['Stays out','วิ่งต่อ','ဆက်မောင်း'],dryB:['Dry','แห้ง','ခြောက်'],rainB:['Rain','ฝน','မိုး'],fire:['⚡ Boost','⚡ บูสต์','⚡ boost'],
 }
 const T1=k=>say3(D[k]),GO='#64ffda',WARN='#ffd266',BAD='#ff5a47',BLUE='#4db4ff',INK='#070918',PANEL='#1b2446',DIM='#8791b8',MID=60
 const cv=el('canvas');cv.id='callPic';cv.hidden=true;cv.setAttribute('role','img');$('screen').after(cv)
 const rib=el('canvas');rib.id='ribbon';rib.setAttribute('role','img');$('grid').before(rib)
+// ---- the player's hand in the picture: drivers, cars and tires are buttons ----
+// spots are the gauges drawn this frame, so a tap can say what one means and the guide can point at it.
+let sel={who:[],cars:[false,false],type:'S',car:2},spots=[],ribs=[],tapKey=''
+const spot=(key,x,y,w,h)=>spots.push({key,x,y,w,h}),taps=el('div');taps.id='taps';taps.hidden=true;cv.after(taps)
+const pickedOpt=()=>BOXES.indexOf([0,1].map(i=>sel.cars[i]?sel.type:'-').join('')),picked=()=>chosen&&!chosen.auto
+function tapDriver(i){let a=sel.who;hover=null;if(a.includes(i))a=a.filter(x=>x!==i);else a=[...a.slice(-1),i];sel.who=a;if(a.length===2)pickCard(pairs.findIndex(q=>q.every(k=>a.includes(k))));else{choose(null);if(a.length)goLabel(T('gOne',{x:roster[a[0]]}))}face()}
+function tapCar(i){hover=null;sel.cars[i]=!sel.cars[i];setTires()}
+function tapType(v){hover=null;sel.type=v;if(sel.cars.some(x=>x))setTires();else{face();nudge()}}
+function setTires(){let o=pickedOpt();choose({i:choices.findIndex(x=>x.opt===o),fn:()=>callTire(o),go:callText(o),opt:o})}
+function nudge(){taps.classList.remove('nudge');void taps.offsetWidth;taps.classList.add('nudge')}
+const plate=i=>small?[6,186+i*50,154,46]:[20,98+i*52,196,46],rack=j=>small?[W-98,190+j*56,92,50]:[W-166,196+j*62,150,56]
+function layTaps(){
+ let put1=(cls,[x,y,w,h],fn)=>{let e=el('button','tap '+cls);e.type='button';e.style.cssText='left:'+100*x/W+'%;top:'+100*y/H+'%;width:'+100*w/W+'%;height:'+100*h/H+'%';e.append(el('b'),el('span'));e.onclick=()=>{if(performance.now()-opened<90&&!choices.test)return;fn()};taps.append(e)}
+ taps.replaceChildren()
+ if(mode==='line')for(let i=0;i<3;i++){let w=small?W*.3:196;put1('who',[W*[.18,.5,.82][i]-w/2,small?172:150,w,H-(small?172:150)-3],()=>tapDriver(i))}
+ if(mode==='tire'){for(let i=0;i<2;i++)put1('plate',plate(i),()=>tapCar(i));['S','R'].forEach((v,j)=>put1('rack',rack(j),()=>tapType(v)))}
+ if(mode==='boost')for(let i=0;i<2;i++)put1('car',[i*W/2+3,78,W/2-6,H-81],()=>pickCard(sel.car===i&&picked()?2:i))
+ face()
+}
+// What each button in the picture says, and whether it is on.
+function face(){
+ [...taps.children].forEach((e,j)=>{let on=false,name='',text=''
+  if(mode==='line'){on=sel.who.includes(j);name=roster[j];text=T1(on?'racing':sel.who.length===2?'resting':'pick');e.style.setProperty('--tone',paint[j]);e.classList.toggle('out',!on&&sel.who.length===2)}
+  else if(mode==='tire'&&j<2){on=sel.cars[j];name=names[j];text=T1(on?'inn':'outt');e.style.setProperty('--tone',colors[j])}
+  else if(mode==='tire'){let v=j===2?'S':'R';on=sel.type===v&&sel.cars.some(x=>x);name=T1(v==='S'?'dryB':'rainB')}
+  else if(mode==='boost'){on=sel.car===j&&!!picked();name=names[j];text=on?'✓ '+names[j]:T1('fire')+' '+names[j];e.style.setProperty('--tone',colors[j])}
+  e.firstChild.textContent=name;e.lastChild.textContent=text;e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',mode==='boost'?text:[name,text].filter(Boolean).join(': '))
+ })
+}
+hook('chosen',o=>{
+ shown=performance.now()/1000
+ if(o&&stage===0)sel.who=[...pairs[o.i]]
+ if(o&&stage===1){let v=BOXES[o.opt??option(c)[o.i]];sel.cars=[0,1].map(i=>v[i]!=='-');let w=v.replace(/-/g,'')[0];if(w)sel.type=w}
+ if(stage===2)sel.car=o?o.i:2
+ face()
+})
+hook('nudge',nudge)
+const within=(list,e,x,y,w,h)=>{let r=e.getBoundingClientRect(),u=(x-r.left)/r.width*w,v=(y-r.top)/r.height*h;if(!r.width||u<0||v<0||u>w||v>h)return null;return list.filter(q=>u>=q.x&&u<=q.x+q.w&&v>=q.y&&v<=q.y+q.h).sort((a,b1)=>a.w*a.h-b1.w*b1.h)[0]?.key||null}
+const spotAt=(x,y)=>(!cv.hidden&&within(spots,cv,x,y,W,H))||(rib.clientWidth&&within(ribs,rib,x,y,rib.clientWidth,rib.clientHeight))||null
+// Where a gauge is on the page, for the guide's ring.
+function rects(key){let on=(list,e,w,h)=>{let r=e.getBoundingClientRect();return list.filter(q=>q.key===key).map(q=>({x:r.left+q.x/w*r.width,y:r.top+q.y/h*r.height,w:q.w/w*r.width,h:q.h/h*r.height}))};return cv.hidden?rib.clientWidth?on(ribs,rib,rib.clientWidth,rib.clientHeight):[]:on(spots,cv,W,H)}
 let g=cv.getContext('2d'),W=970,H=364,mode=null,hover=null,shown=0,data=null,small=false,seen=0
 
 // ---- pens ----
@@ -2103,6 +2269,7 @@ const fs=n=>Math.max(13,n)
 const say1=(q,x,y,size,c='#f3f4ff',al='left',fit)=>{g.font='900 '+fs(size)+'px Arial,Thai,Myanmar,sans-serif';g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';fit?g.fillText(q,x,y,fit):g.fillText(q,x,y)}
 const frame1=(x,y,w,h,c,lw=3)=>{g.strokeStyle=c;g.lineWidth=lw;g.strokeRect(x+lw/2,y+lw/2,w-lw,h-lw)}
 const alpha=(a,f)=>{let o=g.globalAlpha;g.globalAlpha=o*a;f();g.globalAlpha=o}
+const cap=(x,y,w,q)=>{box(x,y,w,18,'#05060f');say1(q,x+w/2,y+9.5,13,'#cdd8f4','center',w-6)}
 const rnd=i=>{let q=Math.sin(i*239.46+1.7)*41573;return q-Math.floor(q)}
 function drop(x,y,r1,c=BLUE){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r1*1.3);g.quadraticCurveTo(x+r1*1.1,y+r1*.1,x+r1*.8,y+r1*.5);g.arc(x,y+r1*.35,r1*.82,.15,Math.PI-.15);g.quadraticCurveTo(x-r1*1.1,y+r1*.1,x,y-r1*1.3);g.fill()}
 function moon(x,y,r1,bg='#231d4a'){g.fillStyle='#ffe9a8';g.beginPath();g.arc(x,y,r1,0,7);g.fill();g.fillStyle=bg;g.beginPath();g.arc(x+r1*.45,y-r1*.25,r1*.82,0,7);g.fill()}
@@ -2131,12 +2298,12 @@ function hand(x,y,u,tired,work){let b1=work&&!calm?Math.abs(Math.sin(seen*9))*u:
 
 // ---- tires ----
 // The ring is tire life. Bright is what is left at the flag, faint is what the race will use, the white tick is where grip fades.
-function tireIcon(x,y,r1,type,now,flag1,label=true){
+function tireIcon(x,y,r1,type,now,flag1,label=true,say=now){
  let hue=type==='R'?BLUE:'#ff7a5c',n=24;g.fillStyle='#05060f';g.beginPath();g.arc(x,y,r1,0,7);g.fill();g.strokeStyle=hue;g.lineWidth=r1*.13;g.beginPath();g.arc(x,y,r1*.72,0,7);g.stroke()
  g.strokeStyle='#3c466e';g.lineWidth=r1*.1;if(type==='R')for(let i=0;i<12;i++){let a=i*Math.PI/6+(calm?0:seen*.4);g.beginPath();g.moveTo(x+Math.cos(a)*r1*.82,y+Math.sin(a)*r1*.82);g.lineTo(x+Math.cos(a+.22)*r1,y+Math.sin(a+.22)*r1);g.stroke()}
  if(now!=null){g.lineWidth=r1*.24;for(let i=0;i<n;i++){let v=(i+.5)/n*100,a=-Math.PI/2+i/n*2*Math.PI;g.strokeStyle=v<(flag1??now)?((flag1??now)<30?BAD:(flag1??now)<45?WARN:GO):v<now?'#5d689a':'#10152c';g.beginPath();g.arc(x,y,r1*1.24,a+.03,a+2*Math.PI/n-.03);g.stroke()}
   let a=-Math.PI/2+.3*2*Math.PI;g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(x+Math.cos(a)*r1*1.06,y+Math.sin(a)*r1*1.06);g.lineTo(x+Math.cos(a)*r1*1.5,y+Math.sin(a)*r1*1.5);g.stroke()
-  if(label){g.fillStyle='#05060f';g.beginPath();g.arc(x,y,r1*.6,0,7);g.fill();g.font='900 '+Math.max(12,r1*.62)+'px Arial';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(Math.round(now),x,y+1)}
+  if(label){g.fillStyle='#05060f';g.beginPath();g.arc(x,y,r1*.6,0,7);g.fill();g.font='900 '+Math.max(12,r1*.62)+'px Arial';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(Math.round(say),x,y+1)}
  }else if(type){g.fillStyle='#8791b8';g.beginPath();g.arc(x,y,r1*.3,0,7);g.fill()}
 }
 const carAt=(x,y,k,i,tire1='S',fire)=>draw.on(g,a=>{g.save();g.translate(x,y);g.scale(k,k);if(fire){let f=calm?.7:.6+.4*rnd(Math.floor(seen*20));for(let q=0;q<5;q++){g.globalAlpha=.9-q*.16;box(-78-q*13*f,-17+q,14,9-q,q<2?'#fff2b0':'#ff8a2c')}g.globalAlpha=1}i<0?a.car(0,0,paint[-1-i],a.number(roster[-1-i]),tire1==='R'?BLUE:'#ff7a5c'):a.car(0,0,colors[i],a.number(names[i]),tire1==='R'?BLUE:'#ff7a5c');g.restore()})
@@ -2163,21 +2330,28 @@ function night(h,radar,bare=false){
 const light=(x,y,x2,w2,y2,c1)=>{let q=g.createLinearGradient(0,y,0,y2);q.addColorStop(0,c1);q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.beginPath();g.moveTo(x-7,y);g.lineTo(x+7,y);g.lineTo(x2+w2,y2);g.lineTo(x2-w2,y2);g.fill()}
 // The crew's weather screen.
 function screen1(x,y,w,h,radar){box(x-4,y-4,w+8,h+8,'#05060f');box(x,y,w,h,'#06231d');g.save();g.beginPath();g.rect(x,y,w,h);g.clip();let cx=x+h*.52,cy=y+h/2,r1=h*.43;g.strokeStyle='#1f8f6f';g.lineWidth=1.5;for(let q of [1,.62,.28]){g.beginPath();g.arc(cx,cy,r1*q,0,7);g.stroke()}
- for(let i=0;i<radar/4;i++){let a=-.9+1.8*rnd(i),d=r1*(1-rnd(i+20)*radar/110);g.fillStyle=radar>55?'#ff6b57':'#ffd266';g.globalAlpha=.8;g.beginPath();g.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,h*.05,0,7);g.fill()}g.globalAlpha=1;let a=calm?-.6:seen*2;g.strokeStyle='#64ffda';g.lineWidth=2.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);g.stroke();g.restore();drop(x+h*1.17,y+h*.5,h*.1);say1(radar+'%',x+h*1.3,y+h*.52,h*.36,'#fff')}
+ for(let i=0;i<radar/4;i++){let a=-.9+1.8*rnd(i),d=r1*(1-rnd(i+20)*radar/110);g.fillStyle=radar>55?'#ff6b57':'#ffd266';g.globalAlpha=.8;g.beginPath();g.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,h*.05,0,7);g.fill()}g.globalAlpha=1;let a=calm?-.6:seen*2;g.strokeStyle='#64ffda';g.lineWidth=2.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);g.stroke();g.restore();for(let i=0;i<3;i++)alpha(i<=soaked()?1:.22,()=>drop(x+h*(1.12+.2*i),y+h*.76,h*.085));say1(radar+'%',x+h*1.02,y+h*.34,h*.36,'#fff');cap(x-4,y+h+3,w+8,T1('rainC'));spot('radar',x-4,y-4,w+8,h+25)}
+// Hot nights eat tires and tire drivers.
+function heat1(x,y,h,air){let v=clamp((air-20)/18),c1=air>31?BAD:air>27?WARN:BLUE,r1=h*.15;box(x-4,y-4,h*1.36+8,h+8,'#05060f');box(x,y,h*1.36,h,'#0d1129');let cx=x+h*.26,top=y+h*.12,bot=y+h*.76;g.fillStyle='#f3f4ff';g.beginPath();g.arc(cx,bot,r1,0,7);g.fill();box(cx-r1*.55,top,r1*1.1,bot-top,'#f3f4ff');g.fillStyle=c1;g.beginPath();g.arc(cx,bot,r1*.72,0,7);g.fill();box(cx-r1*.28,bot-(bot-top)*(.12+.84*v),r1*.56,(bot-top)*(.12+.84*v),c1);say1(air+'°',x+h*.5,y+h*.5,h*.34,c1);cap(x-4,y+h+3,h*1.36+8,T1('heatC'));spot('heat',x-4,y-4,h*1.36+8,h+25)}
+// The safety car: a saloon with an amber light.
+function saloon(x,y,k){g.save();g.translate(x,y);g.scale(k,k);box(-52,-20,104,15,'#cfd6e6');g.fillStyle='#9aa6c4';g.beginPath();for(let [a,b1] of [[-30,-20],[-20,-34],[16,-34],[30,-20]])g.lineTo(a,b1);g.fill();g.fillStyle='#141a30';g.beginPath();for(let [a,b1] of [[-24,-21],[-16,-31],[-3,-31],[-3,-21]])g.lineTo(a,b1);g.fill();g.beginPath();for(let [a,b1] of [[1,-21],[1,-31],[14,-31],[23,-21]])g.lineTo(a,b1);g.fill();box(-52,-14,104,3,'#ff8a2c');for(let q of [-32,32]){g.fillStyle='#05060f';g.beginPath();g.arc(q,-5,9,0,7);g.fill();g.fillStyle='#8791b8';g.beginPath();g.arc(q,-5,4,0,7);g.fill()}let on=calm||seen%.6<.35;box(-10,-40,20,6,on?WARN:'#6b4a10');if(on){let q=g.createRadialGradient(0,-38,0,0,-38,44);q.addColorStop(0,'#ffd266aa');q.addColorStop(1,'#ffd26600');g.fillStyle=q;g.fillRect(-44,-82,88,88)}g.restore()}
+// A wheel nut, and how likely one is to stick.
+function nut1(x,y,r1,k,col){g.fillStyle=col;g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+Math.cos(i*Math.PI/3)*r1,y+Math.sin(i*Math.PI/3)*r1);g.fill();g.fillStyle='#05060f';g.beginPath();g.arc(x,y,r1*.45,0,7);g.fill();say1(Math.round(100*k)+'%',x+r1*1.4,y+1,r1*1.55,col)}
 
 // ---- numbers behind the pictures ----
 const energy=v=>3-v
-// Tire life left at the flag with no stop, on a dry night at the form on the card.
+// Tire life left at the flag with no stop, on a dry road at the form on the card.
+const none=n=>Array(n).fill(0)
 function facts(){
- let radar=shownRadar??c.radar;data={radar,at:performance.now()}
- if(stage===0){let q={...c,rain:0,speed:c.form,ai:2,kick:[0,0,0,0,0,0],delay:.35};data.flag=[0,1,2].map(i=>{let j=i===2?1:0,x=advance(start(q,j));return x.cars[pairs[j].indexOf(i)].life});data.level=c.field>.45?2:c.field<-.45?0:1}
- if(stage===1){let x=copy(s);x.obs={...x.obs,rain:0,kick:[0,0,0,0,0,0]};data.flag=advance(x).cars.map(a=>a.life);let [a,b1]=s.cars;data.gap=Math.abs(a.d-b1.d)/Math.max(20,(a.v+b1.v)/2);data.first=a.d>b1.d?0:1}
- if(stage===2){let q=predict(s),o=order(q),at=i=>o.findIndex(x=>x.i===i)+1;data.out=o.map(x=>({i:x.i,t:x.finish}));data.place=[at(0),at(1)];data.finish=q.cars.map(x=>x.finish);data.heat=s.cars.map(x=>x.heat)}
+ data={radar:sky(),at:performance.now()}
+ if(stage===0){let q={...c,rain:0,scAt:0,hold:true,rival:[0,0],luck:none(7),slips:none(7),nuts:none(7).map(()=>[.2,.2]),mind:none(4)};data.flag=[0,1,2].map(i=>{let j=i===2?1:0,x=advance(start(q,j));return x.cars[pairs[j].indexOf(i)].life});data.level=[1,0,2][rivalPace()]}
+ if(stage===1){let x=copy(s);x.obs={...x.obs,rain:0,scAt:0,hold:true,slip:none(6),rival:[0,0]};data.flag=advance(x).cars.map(a=>a.life);let [a,b1]=s.cars;data.gap=Math.abs(a.d-b1.d)/Math.max(20,(a.v+b1.v)/2);data.first=a.d>b1.d?0:1}
+ if(stage===2){let q=predict(s),o=order(q),at=i=>o.findIndex(x=>x.i===i)+1;data.out=o.map(x=>({i:x.i,t:x.finish}));data.place=[at(0),at(1)];data.finish=q.cars.map(x=>x.finish);data.heat=s.cars.map(x=>x.heat);data.near=reach(s).map(x=>x.i)}
 }
-// What an option costs in the bay. The first car there is served first, and the crew's own tiredness is added to each stop.
+// What an option costs in the bay. The first car there is served first.
 function bay(opt){
- let box1=['--','SS','RR','R-','-R','S-','-S'][opt],extra=.35+.36*z.crew,arr=i=>i===data.first?0:data.gap,free=0,out1=[null,null],two=box1[0]!=='-'&&box1[1]!=='-'
- for(let i of [data.first,1-data.first]){if(box1[i]==='-')continue;let a=arr(i),svc=(two&&i!==data.first?4.35:3.2)+extra,w=Math.max(0,free-a);out1[i]={type:box1[i],at:a,wait:w,svc};free=a+w+svc}
+ let box1=['--','SS','RR','R-','-R','S-','-S'][opt],arr=i=>i===data.first?0:data.gap,free=0,out1=[null,null]
+ for(let i of [data.first,1-data.first]){if(box1[i]==='-')continue;let a=arr(i),svc=3.4,w=Math.max(0,free-a);out1[i]={type:box1[i],at:a,wait:w,svc};free=a+w+svc}
  return {cars:out1,total:out1.reduce((n,x)=>n+(x?x.wait+x.svc:0),0),stops:out1.filter(Boolean).length}
 }
 
@@ -2187,36 +2361,40 @@ function lineScene(){
  let hz=196;night(hz,data.radar)
  // Rivals warming up on the road outside, as quick as the field is tonight.
  box(0,hz,W,26,'#23203a');let hue=[GO,WARN,BAD][data.level],sp=[60,130,250][data.level];[2,3,4,5].forEach((i,j)=>{let x=((j*W*.29+(calm?0:seen*sp))%(W+260))-130;carAt(x,hz+22,.42,i,'S',data.level===2);for(let q=0;q<1+data.level*2;q++)alpha(.5,()=>box(x-46-q*17,hz+7+q*5%14,13+data.level*7,2,hue))})
+ spot('rivals',0,hz-8,W,34)
+ let set=hover!=null?pairs[hover]:sel.who,full=set.length===2
  // Garage: roof beam, pillars, floor, lamps.
  let fl=g.createLinearGradient(0,hz+26,0,H);fl.addColorStop(0,'#3a3350');fl.addColorStop(1,'#17142b');g.fillStyle=fl;g.fillRect(0,hz+26,W,H);box(0,hz+26,W,4,'#0b0e20')
  for(let i=0;i<9;i++)alpha(.16,()=>box(0,hz+44+i*i*2.4,W,1.5,'#fff'))
  box(0,0,W,13,'#0b0e20');for(let x of [0,W-12])box(x,0,12,hz+36,'#0b0e20')
  for(let i=0;i<3;i++){
-  let x0=W*[.18,.5,.82][i],on=hover!=null&&pairs[hover].includes(i),off=hover!=null&&!on,load=z.load[i],u=(small?5.3:6.6)*(on?1.1:off?.84:1),px=x0-6*u,py=off?258:on?198:212-(small?-14:0),hue1=paint[i]
+  let x0=W*[.18,.5,.82][i],on=set.includes(i),off=full&&!on,load=z.load[i],u=(small?5:6.4)*(on?1.08:off?.84:1),px=x0-6*u,py=off?(small?212:208):on?(small?186:166):small?196:178,hue1=paint[i]
   light(x0,13,x0,small?58:84,H-14,on?'#fff3c8cc':off?'#ffffff12':'#ffe9a855')
-  if(on){alpha(.95,()=>carAt(x0,H-42,small?.92:1.45,-1-i))}
+  if(on){alpha(.95,()=>carAt(x0,H-78,small?.86:1.4,-1-i))}
   if(off){box(x0-52,py+u*13,104,15,'#46507a');box(x0-52,py+u*15,5,18,'#2a3150');box(x0+47,py+u*15,5,18,'#2a3150')}
   person(roster[i],px,py,u,off?0:load,off);if(on)helmet(px,py,u,hue1)
   if(off)box(x0-46,py+u*10.4,92,u*4,'#5a6bb0')
   // Each has something with them that says who they are.
   if(!on&&!off){if(i===2){let ux=x0+u*9.5,uy=py-u*2;g.fillStyle='#ff9ce0';g.beginPath();g.arc(ux,uy,u*4.6,Math.PI,0);g.fill();box(ux-.7,uy,2.4,u*13,'#cdd8f4')}if(i===0){for(let q=0;q<3;q++){let v=calm?.5:(seen*1.6+q/3)%1;alpha(1-v,()=>box(px-u*2-v*16,py+u*(5+q*3),u*2.4,3,'#ff614b'))}bolt(x0+u*9,py+u*5,u*5.5,WARN)}if(i===1)hand(x0+u*7.4,py+u*7.6,u*.62,0,false)}
   // The tire they will drive, worn as far as they will wear it.
-  if(!off)tireIcon(x0+(small?46:78),H-(on?84:60),small?14:19,'S',c.life,data.flag[i])
+  if(!off){let tx=x0+(small?46:76),ty=H-112,r1=small?14:18;tireIcon(tx,ty,r1,'S',100,data.flag[i],true,data.flag[i]);spot('left',tx-r1*1.5,ty-r1*1.5,r1*3,r1*3);if(!small)tag1(T1('tiresC'),tx-10,ty-37,13,'#cdd8f4')}
+  if(load&&!off)spot('tired',px-u,py,14*u,9*u)
   // Pit board.
-  let bw=small?128:176,bx=x0-bw/2;box(bx,H-35,bw,31,'#05060f');frame1(bx,H-35,bw,31,on?hue1:'#5d689a',on?4:2);say1(off?T1('rest'):roster[i],bx+9,H-18,small?16:18,hue1);if(!off){let dry1=c.form[i],wet1=dry1*(1+wet[i]*.86);if(!small)moon(bx+76,H-19,6,'#05060f');say1(dry1.toFixed(0),bx+(small?66:86),H-18,17,WARN);drop(bx+(small?94:124),H-18,5.5);say1(wet1.toFixed(0),bx+(small?102:134),H-18,17,'#8fd0ff')}
+  let bw=small?W*.3-6:184,bx=x0-bw/2,by=small?H-89:H-82,hf=bw/2;box(bx,by,bw,46,'#05060f');say1(roster[i],bx+8,by+13,small?15:18,hue1);{let dry1=c.form[i],wet1=dry1*(1+wet[i]*c.soak);say1(T1('speed'),bx+bw-7,by+13,13,'#8791b8','right',hf-8);say1(T1('dryB'),bx+8,by+34,13,'#cdd8f4','left',hf-32);say1(dry1.toFixed(0),bx+hf-5,by+34,17,WARN,'right');say1(T1('rainB'),bx+hf+4,by+34,13,'#cdd8f4','left',hf-32);say1(wet1.toFixed(0),bx+bw-7,by+34,17,'#8fd0ff','right');spot('speed',bx,by,bw,46)}
  }
- screen1(small?24:34,26,small?116:150,small?50:62,data.radar)
+ screen1(small?24:34,26,small?116:150,small?50:62,data.radar);heat1(small?152:200,26,small?50:62,c.air)
 }
 // ---- call two: pit lane. The crew is ready, the sky is not ----
 function tireScene(){
- let hz=150,opt=hover==null?null:choices[hover]?.opt,job=opt==null?null:bay(opt),bx=W*(small?.6:.63),y=H-24,k=small?.86:1.4,len=149*k
- night(hz,data.radar);box(0,hz,W,34,'#23203a');for(let j of [0,1,2,3]){let i=j+2,x=((j*W*.31+(calm?0:seen*230))%(W+300))-150;carAt(x,hz+29,.46,i)}
+ let hz=150,opt=hover!=null?choices[hover]?.opt:picked()?pickedOpt():null,job=opt==null?null:bay(opt),bx=W*(small?.6:.63),y=H-24,k=small?.86:1.4,len=149*k
+ night(hz,data.radar);box(0,hz,W,34,'#23203a');let slow1=safety(s),wetNow=weather(s)>.05;for(let j of [0,1,2,3]){let i=j+2,x=slow1?W*(.16+.13*j)+(calm?0:seen*22)%60:((j*W*.31+(calm?0:seen*230))%(W+300))-150;carAt(x,hz+29,.46,i)}if(slow1){saloon(W*.72+(calm?0:seen*22)%60,hz+31,.62);spot('safety',W*.72-36,hz-12,132,46)}
  let fl=g.createLinearGradient(0,hz+34,0,H);fl.addColorStop(0,'#4a4460');fl.addColorStop(1,'#1c1932');g.fillStyle=fl;g.fillRect(0,hz+34,W,H);for(let x=-20;x<W;x+=46){box(x,hz+34,24,9,'#e8e4f4');box(x+24,hz+34,22,9,'#d6304a')}
  box(0,hz+72,W,3,'#ffffff30')
  // One bay, one light.
  light(bx,hz-46,bx,len*.78,H-6,'#fff0b8dd');box(bx-len*.62,hz-62,len*1.24,18,'#0b0e20');box(bx-len*.6,hz-44,5,H-hz+20,'#0b0e2099');box(bx+len*.6-5,hz-44,5,H-hz+20,'#0b0e2099');frame1(bx-len*.58,y-10,len*1.16,16,WARN,3)
  // Tire racks: moon for a dry road, drop for the storm.
- let rx=W-(small?36:74);for(let [j,ty] of ['S','R'].entries())for(let q=0;q<2;q++)tireIcon(rx+(q?(small?0:36):0)-(small?q*30:0),hz+(small?74:78)+j*(small?52:62),small?14:17,ty,null);moon(rx-(small?56:36),hz+76,8,'#2d2947');drop(rx-(small?56:36),hz+(small?128:140),8)
+ for(let [j,ty] of ['S','R'].entries()){let [rx,ry,rw,rh]=rack(j);box(rx,ry,rw,rh,'#0b0e20dd');for(let q=0;q<(small?1:2);q++)tireIcon(rx+(small?22:26)+q*38,ry+rh/2,small?15:17,ty,null);spot('rack',rx,ry,rw,rh)}
+ spot('bay',bx-len*.62,hz-62,len*1.24,H-hz+58)
  // The vignette: this call, played out at a little over twice race speed.
  let speed=2.3,at=(seen-shown)*speed,lead=1.6,long=job?Math.max(4.6,...job.cars.map(q=>q?lead+q.at+q.wait+q.svc+1.4:0))+2:0;if(job)at=calm?lead+.8:at%long
  let clock=0,first=job?.cars.map((q,i)=>q&&{a:lead+q.at+q.wait,b:lead+q.at+q.wait+q.svc}).filter(Boolean)||[],working=!!job&&first.some(q=>at>=q.a&&at<q.b)
@@ -2238,7 +2416,11 @@ function tireScene(){
  if(working&&!calm)for(let i=0;i<16;i++){let v=(seen*2.6+rnd(i))%1,d=i%2?1:-1;alpha(1-v,()=>box(bx+d*len*.32+d*v*34*rnd(i+5),y-8-v*30*rnd(i+8),3,3,i%3?WARN:'#fff'))}
  // Gantry clock.
  let clockText=job?(job.total?job.total.toFixed(1)+' '+T1('s'):'0 '+T1('s')):T1('bay');say1(clockText,bx,hz-52,small?15:17,job?job.total>8?BAD:job.total?WARN:GO:'#fff','center')
- screen1(small?16:26,16,small?112:140,small?46:56,data.radar)
+ let p1=stuck(z.crew),risk=job?1-(1-p1)**job.stops:p1;box(bx+len*.66,hz-65,small?58:70,25,'#05060f');nut1(bx+len*.66+(small?14:17),hz-52,small?8.5:10,risk,risk>.24?BAD:risk>.11?WARN:GO);let nw=small?76:86;cap(bx+len*.66,hz-40,nw,T1('jamC'));spot('nut',bx+len*.66,hz-65,nw,43)
+ // Both cars' tires, beside the buttons that bring them in.
+ for(let i=0;i<2;i++){let [px,py,pw,ph]=plate(i);box(px,py,pw,ph,'#0b0e20ee');tireIcon(px+27,py+ph/2,14,s.cars[i].tire||'S',s.cars[i].life,data.flag[i]);spot('life',px+6,py+3,42,ph-6)}
+ screen1(small?16:26,16,small?112:140,small?46:56,data.radar);heat1(small?140:182,16,small?46:56,c.air)
+ if(wetNow)for(let i=0;i<60;i++){let v=((calm?.4:seen*2.2)+rnd(i))%1;alpha(.4,()=>{g.strokeStyle='#a9dcff';g.lineWidth=2;g.beginPath();g.moveTo(rnd(i+3)*W,v*H);g.lineTo(rnd(i+3)*W-6,v*H+20);g.stroke()})}
 }
 // ---- call three: the last lap from both cockpits. Close enough to go? ----
 const REACH=[1.3,1.9],RED_HOT=108.5
@@ -2246,10 +2428,10 @@ function rear(x,y,w,col,hot){let u=w/20;box(x-10*u,y-6*u,4*u,6.4*u,'#05060f');bo
 function front(x,y,w,col){let u=w/20;box(x-10*u,y-6*u,4*u,6*u,'#05060f');box(x+6*u,y-6*u,4*u,6*u,'#05060f');box(x-3*u,y-7*u,6*u,6*u,col);box(x-9*u,y-1.6*u,18*u,1.8*u,col);for(let d of [-1,1]){let q=g.createRadialGradient(x+d*4.4*u,y-3.4*u,0,x+d*4.4*u,y-3.4*u,6*u);q.addColorStop(0,'#fffbe6');q.addColorStop(.3,'#ffe9a8aa');q.addColorStop(1,'#ffe9a800');g.fillStyle=q;g.fillRect(x+d*4.4*u-6*u,y-9.4*u,12*u,12*u)}}
 const tag1=(q,x,y,size,c1)=>{g.font='900 '+size+'px Arial,Thai,Myanmar,sans-serif';let w1=g.measureText(q).width+10;box(x-w1/2,y-size*.68,w1,size*1.36,'#070918c8');say1(q,x,y,size,c1,'center')}
 function cockpit1(i,x0,w){
- let on=hover===i,saved=hover===2,a=s.cars[i],hot=data.heat[i]>=RED_HOT,warm=Math.max(0,Math.min(1,(data.heat[i]-96)/12.5)),go=on?calm?1:Math.min(1,(seen-shown)*.8):0,ease=go*go*(3-2*go),gain=ease*1.6,hz=128,mid=x0+w/2,wob=on&&hot&&!calm?Math.sin(seen*21)*7*go:on&&!calm?Math.sin(seen*47)*1.6:0,rate=calm?0:seen*(on?3.4:1.5)
+ let look=hover??(picked()?sel.car:null),on=look===i,saved=look===2,a=s.cars[i],hot=data.heat[i]>=RED_HOT,warm=Math.max(0,Math.min(1,(data.heat[i]-96)/12.5)),go=on?calm?1:Math.min(1,(seen-shown)*.8):0,ease=go*go*(3-2*go),gain=ease*1.6,hz=128,mid=x0+w/2,wob=on&&hot&&!calm?Math.sin(seen*21)*7*go:on&&!calm?Math.sin(seen*47)*1.6:0,rate=calm?0:seen*(on?3.4:1.5)
  g.save();g.beginPath();g.rect(x0,0,w,H);g.clip();g.translate(wob,0)
  // Road, kerbs, stands.
- let far=mid+w*.05*Math.sin(i*2+1);g.fillStyle=c.rain?'#343c5e':'#413c5c';g.beginPath();g.moveTo(far-9,hz);g.lineTo(far+9,hz);g.lineTo(mid+w*.95,H);g.lineTo(mid-w*.95,H);g.fill();g.save();g.beginPath();g.moveTo(x0-20,hz);g.lineTo(far-9,hz);g.lineTo(mid-w*.95,H);g.lineTo(x0-20,H);g.moveTo(x0+w+20,hz);g.lineTo(far+9,hz);g.lineTo(mid+w*.95,H);g.lineTo(x0+w+20,H);g.fillStyle='#101a2c';g.fill();g.restore();g.strokeStyle='#f3f4ff';g.lineWidth=2;for(let d of [-1,1]){g.beginPath();g.moveTo(far+d*9,hz);g.lineTo(mid+d*w*.95,H);g.stroke()}
+ let far=mid+w*.05*Math.sin(i*2+1);g.fillStyle=weather(s)>.05?'#343c5e':'#413c5c';g.beginPath();g.moveTo(far-9,hz);g.lineTo(far+9,hz);g.lineTo(mid+w*.95,H);g.lineTo(mid-w*.95,H);g.fill();g.save();g.beginPath();g.moveTo(x0-20,hz);g.lineTo(far-9,hz);g.lineTo(mid-w*.95,H);g.lineTo(x0-20,H);g.moveTo(x0+w+20,hz);g.lineTo(far+9,hz);g.lineTo(mid+w*.95,H);g.lineTo(x0+w+20,H);g.fillStyle='#101a2c';g.fill();g.restore();g.strokeStyle='#f3f4ff';g.lineWidth=2;for(let d of [-1,1]){g.beginPath();g.moveTo(far+d*9,hz);g.lineTo(mid+d*w*.95,H);g.stroke()}
  for(let j=0;j<13;j++){let v=((j/13+rate*.33)%1)**2.6,y=hz+v*(H-hz),half=9+(w*.95-9)*v,cx=far+(mid-far)*v;for(let d of [-1,1])box(cx+d*half-(d>0?0:26*v),y,26*v+1.5,16*v+1.5,j%2?'#f3f4ff':'#d6304a');if(j%2)box(cx-3*v,y,6*v+1,26*v,'#ffffff66')}
  for(let j=0;j<16;j++){let v=((j/16+rate*.2)%1)**2.2,d=j%2?1:-1,x=far+d*(26+w*.75*v),y=hz-3-v*70;alpha(.3+.7*v,()=>{box(x,y,2+6*v,2+6*v,j%3?'#ffd98a':'#ff9ce0');box(x+d*8*v,y+15*v,2+4*v,2+4*v,'#8fd0ff')})}
  // The finish, a lap's end away.
@@ -2257,24 +2439,26 @@ function cockpit1(i,x0,w){
  if(on&&!calm){g.strokeStyle=hot?'#ff9a7a':'#aef7ff';for(let j=0;j<26;j++){let an=rnd(j)*6.28,v=((seen*2.6+rnd(j+9))%1),r0=30+v*w*.7;alpha(v*.8*go,()=>{g.lineWidth=1+2.6*v;g.beginPath();g.moveTo(mid+Math.cos(an)*r0,hz+44+Math.sin(an)*r0*.8);g.lineTo(mid+Math.cos(an)*(r0+16+52*v),hz+44+Math.sin(an)*(r0+16+52*v)*.8);g.stroke()})}}
  // Cars ahead: as big as they are close. A boost brings them back to you, and past you.
  let list=data.out.filter(o=>o.i!==i).map(o=>({i:o.i,d:data.finish[i]-o.t})),up=list.filter(o=>o.d>0).sort((p1,q)=>q.d-p1.d)
- up.forEach((o,j)=>{let d=o.d-gain;if(d<-.1)return;let q=1/(1+Math.max(-.2,d)*1.05),sw=Math.max(13,w*(small?.62:.5)*q),y=hz+6+(H-104-hz)*q**1.25,side1=(j%2?1:-1)*w*.13*q+(d<.45?(j%2?1:-1)*(.45-d)*w*.75:0),x=far+(mid-far)*q+side1;rear(x,y,sw,colors[o.i],o.i===c.threat);let close=j===up.length-1;if(close||o.i===c.threat)tag1(names[o.i]+' '+Math.max(0,d).toFixed(1),close?Math.max(x0+44,Math.min(x0+w-44,x)):far,close?Math.max(hz-28,y-sw*.62):hz-47,small?15:18,colors[o.i])})
+ up.forEach((o,j)=>{let d=o.d-gain;if(d<-.1)return;let q=1/(1+Math.max(-.2,d)*1.05),sw=Math.max(13,w*(small?.62:.5)*q),y=hz+6+(H-138-hz)*q**1.25,side1=(j%2?1:-1)*w*.13*q+(d<.45?(j%2?1:-1)*(.45-d)*w*.75:0),x=far+(mid-far)*q+side1;rear(x,y,sw,colors[o.i],data.near.includes(o.i));let close=j===up.length-1;if(close||data.near.includes(o.i)&&!up.slice(j+1,-1).some(q=>data.near.includes(q.i))){let tx=close?Math.max(x0+50,Math.min(x0+w-50,x)):far,ty=close?Math.max(hz-28,y-sw*.62):hz-47;tag1(names[o.i]+' '+Math.max(0,d).toFixed(1)+' '+T1('s'),tx,ty,small?15:18,colors[o.i]);if(close)spot('gap',tx-52,ty-13,104,26)}})
  if(!up.length||up.at(-1).d-gain<-.1)say1('P1',far,hz-32,19,GO,'center')
  // The mirror.
- let back=list.filter(o=>o.d<0).sort((p1,q)=>q.d-p1.d)[0],mw=w*(small?.5:.42),mx=mid-mw/2;box(mx-4,30,mw+8,44,'#05060f');box(mx,34,mw,36,'#241d49');box(mx,56,mw,14,'#2b2840');if(back){let d=-back.d+gain,q=1/(1+d*1.3);front(mid,69,Math.max(9,mw*.42*q),colors[back.i]);say1(names[back.i],mx+6,43,14,colors[back.i])}
+ let back=list.filter(o=>o.d<0).sort((p1,q)=>q.d-p1.d)[0],mw=w*(small?.5:.42),mx=mid-mw/2;box(mx-4,30,mw+8,44,'#05060f');box(mx,34,mw,36,'#241d49');box(mx,56,mw,14,'#2b2840');spot('mirror',mx-4,30,mw+8,44);if(back){let d=-back.d+gain,q=1/(1+d*1.3);front(mid,69,Math.max(9,mw*.42*q),colors[back.i]);say1(names[back.i],mx+6,43,14,colors[back.i]);if(data.near.includes(back.i))bolt(mx+mw-12,45,15,BAD)}
  // Your own car: tires that glow as they heat, and a wheel with the charges in it.
- let ty=H-66,tw=w*.16,shade=hot?'#ff3b1f':'rgb('+Math.round(44+196*warm*warm)+','+Math.round(48+20*warm)+',60)';for(let d of [-1,1]){let x=mid+d*w*.37-tw/2;box(x,ty,tw,74,'#05060f');box(x+4,ty+4,tw-8,66,shade);for(let q=0;q<5;q++)box(x+4,ty+(q*16+(calm?0:seen*160)%16),tw-8,4,a.tire==='R'?'#4db4ff88':'#05060f66');if(warm>.55&&!calm)for(let q=0;q<(hot?8:3);q++){let v=(seen*(hot?1.6:.8)+q/8+d)%1;alpha((hot?.65:.3)*(1-v),()=>{g.fillStyle=hot&&v<.25?'#ff9a5a':'#dfe3f4';g.beginPath();g.arc(x+tw/2+d*v*24,ty-v*66,7+v*22,0,7);g.fill()})}}
- let ww=w*(small?.42:.36),wy=H-52;g.fillStyle=colors[i];g.beginPath();g.moveTo(mid-w*.08,H-92);g.lineTo(mid+w*.08,H-92);g.lineTo(mid+w*.24,H);g.lineTo(mid-w*.24,H);g.fill();box(mid-ww/2,wy,ww,56,'#0b0e20');frame1(mid-ww/2,wy,ww,60,'#5d689a',3);say1(names[i],mid-ww/2+9,wy+15,small?15:18,colors[i])
- let pl=data.out.filter(o=>o.i!==i&&data.finish[i]-gain>o.t).length+1;say1('P'+pl,mid+ww/2-9,wy+15,small?16:20,on&&pl<data.place[i]?GO:'#fff','right');let bw=(ww-20)/4-4;for(let q=0;q<4;q++)battery(mid-ww/2+9+q*(bw+4),wy+28,bw,19,q<z.charge,on&&q===z.charge-1)
+ let ty=H-104,tw=w*.16,shade=hot?'#ff3b1f':'rgb('+Math.round(44+196*warm*warm)+','+Math.round(48+20*warm)+',60)';for(let d of [-1,1]){let x=mid+d*w*.37-tw/2;box(x,ty,tw,74,'#05060f');box(x+4,ty+4,tw-8,66,shade);spot('hot',x,ty,tw,74);for(let q=0;q<5;q++)box(x+4,ty+(q*16+(calm?0:seen*160)%16)%70,tw-8,4,a.tire==='R'?'#4db4ff88':'#05060f66');if(warm>.55&&!calm)for(let q=0;q<(hot?8:3);q++){let v=(seen*(hot?1.6:.8)+q/8+d)%1;alpha((hot?.65:.3)*(1-v),()=>{g.fillStyle=hot&&v<.25?'#ff9a5a':'#dfe3f4';g.beginPath();g.arc(x+tw/2+d*v*24,ty-v*66,7+v*22,0,7);g.fill()})}}
+ let ww=w*(small?.42:.36),wy=H-92;g.fillStyle=colors[i];g.beginPath();g.moveTo(mid-w*.08,H-132);g.lineTo(mid+w*.08,H-132);g.lineTo(mid+w*.24,H);g.lineTo(mid-w*.24,H);g.fill();box(mid-ww/2,wy,ww,56,'#0b0e20');frame1(mid-ww/2,wy,ww,60,'#5d689a',3);say1(names[i],mid-ww/2+9,wy+15,small?15:18,colors[i])
+ let pl=data.out.filter(o=>o.i!==i&&data.finish[i]-gain>o.t).length+1;say1('P'+pl,mid+ww/2-9,wy+15,small?16:20,on&&pl<data.place[i]?GO:'#fff','right');let bw=(ww-20)/4-4;for(let q=0;q<4;q++)battery(mid-ww/2+9+q*(bw+4),wy+28,bw,19,q<z.charge,on&&q===z.charge-1);spot('charge',mid-ww/2,wy+24,ww,30)
  g.restore()
- if(hot&&(on||hover==null))say1(T1('hot'),mid,H-108,small?17:21,'#ffb3a3','center')
+ if(hot&&(on||look==null))say1(T1('hot'),mid,H-146,small?17:21,'#ffb3a3','center')
  if(on&&hot)alpha(.3*go,()=>box(x0,0,w,H,'#ff2b1f'))
- if(hover!=null&&!on)alpha(saved?.12:.5,()=>box(x0,0,w,H,'#070918'))
+ if(look!=null&&!on)alpha(saved?.12:.5,()=>box(x0,0,w,H,'#070918'))
 }
 function boostScene(){
- night(128,c.rain?100:0);let w=W/2;cockpit1(0,0,w);cockpit1(1,w,w);box(w-2.5,0,5,H,'#070918')
- if(c.rain)for(let i=0;i<40;i++){let u=((calm?.4:seen*2.4)+rnd(i))%1;alpha(.35,()=>{g.strokeStyle='#a9dcff';g.lineWidth=2;g.beginPath();g.moveTo(rnd(i+3)*W,u*H);g.lineTo(rnd(i+3)*W-6,u*H+22);g.stroke()})}
+ let rain=weather(s);night(128,rain?100:0);let w=W/2;cockpit1(0,0,w);cockpit1(1,w,w);box(w-2.5,0,5,H,'#070918')
+ if(rain)for(let i=0;i<20+60*rain;i++){let u=((calm?.4:seen*2.4)+rnd(i))%1;alpha(.35,()=>{g.strokeStyle='#a9dcff';g.lineWidth=2;g.beginPath();g.moveTo(rnd(i+3)*W,u*H);g.lineTo(rnd(i+3)*W-6,u*H+22);g.stroke()})}
  // Nights still to come after this one.
- let left1=5-c.r,x=W/2-(left1*19)/2;if(left1){box(x-10,5,left1*19+20,21,'#070918dd');for(let i=0;i<left1;i++)moon(x+i*19+9,15.5,6.5,'#070918')}
+ let left1=5-c.r,x=W/2-(left1*19)/2;if(left1){box(x-10,5,left1*19+20,21,'#070918dd');for(let i=0;i<left1;i++)moon(x+i*19+9,15.5,6.5,'#070918');spot('nights',x-10,5,left1*19+20,21)}
+ // Hard engine runs the two rival teams have left.
+ [0,1].forEach(k=>{let n=c.rival[k],bw=small?15:19,x0=k?W-10-4*bw:10,y0=small?106:H-24;box(x0-5,y0-21,4*bw+10,42,'#070918dd');spot('theirs',x0-5,y0-21,4*bw+10,42);say1(names[2+2*k],x0,y0-9,13,colors[2+2*k]);for(let q=0;q<4;q++)battery(x0+q*bw,y0+3,bw-5,13,q<n)})
 }
 // ---- after the flag: how far up the mountain the cup has come ----
 let result=null
@@ -2295,13 +2479,14 @@ function scoreScene(){
  // The team, walking.
  let [mx,my]=stairs(Math.min(1,now/target)),u=small?1.7:2.1;[2,1,0].forEach((d,j)=>{let step1=grow<1&&!calm?Math.abs(Math.sin(seen*9+j))*4:0;person(roster[d],mx-6*u+(j-1)*13*u,my-16*u-step1,u,0)})
  if(won&&!calm)for(let i=0;i<44;i++){let v=(seen*.09+rnd(i))%1,x=rnd(i+20)*W+9*Math.sin(seen+i),y=H-v*H*1.1,r1=3+5*rnd(i+8);alpha(Math.min(1,(1-v)*3),()=>{let k=g.createRadialGradient(x,y,0,x,y,r1*4);k.addColorStop(0,'#ffb35a99');k.addColorStop(1,'#ffb35a00');g.fillStyle=k;g.fillRect(x-r1*4,y-r1*4,r1*8,r1*8);box(x-r1,y-r1,r1*2,r1*2.4,'#ffc56b')})}
+ spot('stairs',W*.14,H*.12,W*.6,H*.7);spot('places',0,H-96,W,94)
  // Down in the pits: the finish, winner on the right, your cars under the lamps.
  let y=H-27;box(0,H-58,W,58,'#0f0d25');box(0,H-58,W,3,'#5d689a');all.forEach((i,k)=>{let cw=W/6,x=W-(k+.5)*cw,mine=i<2;if(mine){light(x,H-92,x,cw*.46,H,'#fff0b8bb')}carAt(x,y,small?.43:.6,i);if(mine)say1('+'+points[k],x,y-(small?25:35),20,'#fff','center');say1('P'+(k+1)+' '+names[i],x,H-11,small?13:15,mine?colors[i]:'#aeb8dc','center',cw-4)})
  if(win){let ks=all.map((i,k)=>i<2?k:-1).filter(k=>k>=0),cw=W/6,x1=W-(ks[0]+.5)*cw,x2=W-(ks[1]+.5)*cw,yy=y-(small?45:57);g.strokeStyle=GO;g.lineWidth=3;g.beginPath();g.moveTo(x2,yy+9);g.lineTo(x2,yy);g.lineTo(x1,yy);g.lineTo(x1,yy+9);g.stroke();box((x1+x2)/2-17,yy-11,34,22,'#0f0d25');say1('+2',(x1+x2)/2,yy,19,GO,'center')}
 }
 
 // ---- the small picture on each button ----
-function mini(e,fn,w=0,h=small?34:44){let q=el('canvas','mini'),dpr=Math.max(2,devicePixelRatio||1);w=w||Math.max(60,Math.min(e.clientWidth-16,small&&$('choices').className==='pairs'?150:260));q.width=w*dpr;q.height=h*dpr;q.style.width=w+'px';q.style.height=h+'px';q.setAttribute('aria-hidden','true');e.append(q);let old=[g,seen];g=q.getContext('2d');g.scale(dpr,dpr);seen=.9;try{fn(w,h)}finally{g=old[0];seen=old[1]}return q}
+function mini(e,fn,w=0,h=small?34:44){let q=el('canvas','mini'),dpr=Math.max(2,devicePixelRatio||1);let pad=getComputedStyle(e);w=w||Math.max(60,Math.min(e.clientWidth-parseFloat(pad.paddingLeft)-parseFloat(pad.paddingRight),small&&$('choices').className==='pairs'?150:260));q.width=w*dpr;q.height=h*dpr;q.style.width=w+'px';q.style.height=h+'px';q.setAttribute('aria-hidden','true');e.append(q);let old=[g,seen];g=q.getContext('2d');g.scale(dpr,dpr);seen=.9;try{fn(w,h)}finally{g=old[0];seen=old[1]}return q}
 const BOXES=['--','SS','RR','R-','-R','S-','-S']
 function buttons(){
  let opts=stage===1?option(c):null
@@ -2316,8 +2501,8 @@ function buttons(){
 const words1=()=>[$('title'),$('hint'),$('extra')].map(e=>e.textContent).join(' ')
 function open(m){mode=m;hover=null;shown=performance.now()/1000;for(let k of ['hint','extra'])$(k).classList.add('sr');cv.hidden=false;qs('.screen').classList.add('pic');cv.setAttribute('aria-label',words1());size()}
 function close(){mode=null;cv.hidden=true;qs('.screen').classList.remove('pic')}
-function size(){small=qs('.screen').clientWidth<600;let w=qs('.screen').clientWidth,land=innerHeight<=540&&innerWidth>innerHeight;W=w;let tall=small&&!land?Math.round(Math.min(330,w*.84)):Math.round(w*.375),k=Math.min(3,Math.max(1.5,(devicePixelRatio||1)));if(cv.width!==Math.round(w*k)||cv.height!==Math.round(tall*k)){cv.width=Math.round(w*k);cv.height=Math.round(tall*k)}cv.style.height=tall+'px';H=364;W=w*H/tall;small=W<600;g=cv.getContext('2d');g.setTransform(k*tall/H,0,0,k*tall/H,0,0)}
-hook('call',k=>{facts();open(['line','tire','boost'][k]);buttons()})
+function size(){small=qs('.screen').clientWidth<600;let w=qs('.screen').clientWidth,land=innerHeight<=540&&innerWidth>innerHeight;W=w;let tall=land?Math.round(Math.max(w*.375,Math.min(w*.56,innerHeight-134))):small?Math.round(Math.min(330,w*.84)):Math.round(w*.375),k=Math.min(3,Math.max(1.5,(devicePixelRatio||1)));if(cv.width!==Math.round(w*k)||cv.height!==Math.round(tall*k)){cv.width=Math.round(w*k);cv.height=Math.round(tall*k)}cv.style.height=tall+'px';H=364;W=w*H/tall;small=W<600;g=cv.getContext('2d');g.setTransform(k*tall/H,0,0,k*tall/H,0,0)}
+hook('call',k=>{if(k===0)sel.who=[];if(k===1&&!picked()){sel.cars=[false,false];sel.type=c.radar2>=45||weather(s)>.05?'R':'S'}if(k===2&&!picked())sel.car=2;tapKey='';spots=[];ribs=[];facts();open(['line','tire','boost'][k]);buttons()})
 hook('go',()=>{close();for(let k of ['hint','extra'])$(k).classList.remove('sr')});hook('home',()=>{close();for(let k of ['hint','extra'])$(k).classList.remove('sr')});hook('pass',()=>{close();for(let k of ['hint','extra'])$(k).classList.remove('sr')});hook('new',close);hook('duel',close);hook('reel',close)
 hook('results',o=>{
  let a=o.a||z.history.at(-1),hist=(o.practice?practice.keep.z:z).history.map(h=>h.pts);if(o.practice)hist[hist.length-1]=a.pts
@@ -2326,7 +2511,8 @@ hook('results',o=>{
 const SCENES={line:lineScene,tire:tireScene,boost:boostScene,score:scoreScene}
 hook('frame',now=>{
  seen=now/1000;let live=mode&&!film.on();if(cv.hidden===!!live){cv.hidden=!live;qs('.screen').classList.toggle('pic',!!live)}
- if(live){if(mode!=='score'&&s.obs!==undefined&&!data)facts();size();g.clearRect(0,0,W,H);box(0,0,W,H,'#0d1129');SCENES[mode]()}
+ if(live){if(mode!=='score'&&s.obs!==undefined&&!data)facts();size();spots=[];g.clearRect(0,0,W,H);box(0,0,W,H,'#0d1129');SCENES[mode]()}
+ let hands=live&&mode!=='score'&&document.body.dataset.phase==='call';taps.hidden=!hands;$('help').hidden=!live;if(hands){taps.inert=$('choices').inert;let k=[mode,Math.round(W),lang,names.join()].join();if(k!==tapKey){tapKey=k;layTaps()}}
  if(!mode||film.on())ribbon()
 })
 
@@ -2337,9 +2523,11 @@ function ribbon(){
  g=rib.getContext('2d');g.setTransform(k,0,0,k,0,0);W=w;H=h;small=sm
  try{
   let rain=weather(q),cell=sm?84:176,mid0=cell+4,mw=w-2*cell-8;box(0,0,w,h,'#0d1129');box(mid0,0,mw,h,'#231d4a');if(rain>0){alpha(rain,()=>box(mid0,0,mw,h,'#24405f'));g.strokeStyle='#8fd0ffaa';g.lineWidth=1.5;for(let i=0;i<mw/9*rain;i++){let u=((calm?.4:seen*2)+rnd(i))%1,rx=mid0+rnd(i+30)*mw;g.beginPath();g.moveTo(rx,u*h);g.lineTo(rx-3,u*h+9);g.stroke()}}
+  ribs=[{key:'cell',x:0,y:0,w:cell,h},{key:'cell',x:w-cell,y:0,w:cell,h},{key:'road',x:mid0,y:0,w:mw,h}]
   for(let i of [0,1]){let a=q.cars[i],x=i?w-cell:0,f=film.on()?film.focus():focus,busy=a.pit;box(x,0,cell,h,f===i?'#2a3868':PANEL);if(f===i)frame1(x,0,cell,h,colors[i],3);let r1=h*(sm?.17:.24),tx=x+r1*1.6+5;tireIcon(tx,h*(sm?.62:.53),r1,a.tire,a.life);let px=tx+r1*1.7+4,pw=x+cell-px-8;say1(names[i],sm?x+7:px,sm?13:h*.24,17,colors[i]);say1(busy?(a.pit<0?T1('wait'):'PIT'):'P'+(order(q).findIndex(y=>y.i===i)+1),x+cell-7,sm?13:h*.24,17,busy?WARN:'#fff','right');bar1(px,h*.52,pw,sm?8:12,(a.heat-70)/50,a.heat>=RED_HOT?BAD:a.heat>102?WARN:GO,(RED_HOT-70)/50);if(a.boost>0)bar1(px,h*.78,pw,7,a.boost/4.8,WARN);if(a.pit<0)hatch(px,h*.74,Math.min(pw,a.wait/6*pw+6),h*.14,WARN)}
   // Six cars at their true gaps in seconds, leader on the right.
   let o=order(q),lead=o[0],gap=a=>a.finish&&lead.finish?a.finish-lead.finish:((lead.finish?end+(q.t-lead.finish)*55:lead.d)-a.d)/55,span=Math.max(2.4,Math.min(16,gap(o[5]))),line=h*.72,xs=a=>mid0+mw-(sm?22:44)-(mw-(sm?44:88))*Math.min(1,gap(a)/span)
+  if(safety(q)){frame1(mid0,0,mw,h,WARN,4);saloon(mid0+(sm?26:40),h*(sm?.5:.56),sm?.36:.5)}
   box(mid0,line,mw,3,'#8f8aa5');for(let v=1;v<span;v++)box(mid0+mw-(sm?22:44)-(mw-(sm?44:88))*v/span,line-3,1.5,8,'#8f8aa588')
   o.slice().reverse().forEach((a,j)=>{let x=xs(a);alpha(a.pit?.55:1,()=>carAt(x,line+(a.i<2?1:-1),(a.i<2?.36:.3)*(sm?.72:1),a.i,a.tire,a.boost>0));if(a.spin)say1('↻',x,line-24,20,BAD,'center')
    if(a.i<2||!sm&&!a.pit)say1(names[a.i],x,j%2?h*.13:h*.3,13,colors[a.i],'center')})
@@ -2347,9 +2535,9 @@ function ribbon(){
  let text=order(q).map((a,i)=>'P'+(i+1)+' '+names[a.i]).join(', ');if(rib.getAttribute('aria-label')!==text)rib.setAttribute('aria-label',text)
 }
 rib.onclick=e=>{let r=rib.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,cell=r.width<600?84:176;if(u*r.width<cell)focus=0;else if(u*r.width>r.width-cell)focus=1}
-// Tap a driver to bench them: it points at the pair without them.
-cv.onclick=e=>{if(mode!=='line')return;let r=cv.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;if(y<.55)return;let i=Math.min(2,Math.floor((e.clientX-r.left)/r.width*3)),j=pairs.findIndex(q=>!q.includes(i));hover=j;shown=performance.now()/1000;choices[j]?.e.focus({preventScroll:true})}
-return {on:()=>!cv.hidden,canvas:cv,set:i=>{hover=i;shown=performance.now()/1000},hover:()=>hover,facts:()=>data,bay,pens:{person:(c1,...a)=>{let o=g;g=c1;person(...a);g=o}},on2(c1,w,h,fn){let old=[g,W,H,small];g=c1;W=w;H=h;small=false;try{fn({night,person,helmet,carAt,tireIcon,hand,battery,light,rear,front,chedi,say1,box,frame1,drop,moon,bolt,set:q=>seen=q})}finally{[g,W,H,small]=old}}}
+// Tap a gauge to hear what it is.
+cv.onclick=e=>{let k=spotAt(e.clientX,e.clientY);if(k)tell('ask what',k,e.clientX,e.clientY)}
+return {spotAt,rects,drawn:()=>(cv.hidden?ribs:spots).length>0,mode:()=>mode,on:()=>!cv.hidden,canvas:cv,set:i=>{hover=i;shown=performance.now()/1000},hover:()=>hover,facts:()=>data,bay,pens:{person:(c1,...a)=>{let o=g;g=c1;person(...a);g=o}},on2(c1,w,h,fn){let old=[g,W,H,small];g=c1;W=w;H=h;small=false;try{fn({night,person,helmet,carAt,tireIcon,hand,battery,light,rear,front,chedi,say1,box,frame1,drop,moon,bolt,set:q=>seen=q})}finally{[g,W,H,small]=old}}}
 })()
 
 // ---- stamps, haptics and clips ----
@@ -2361,7 +2549,7 @@ function show(text,sub,color=GOOD,secs=1.7){b.textContent=text;b.style.backgroun
 // Rewards take turns so one does not cover another.
 const queue=(...a)=>{line.push(a)}
 hook('frame',now=>{if(!box.hidden&&(now>until||paused&&!frozen))box.hidden=true;if(box.hidden&&line.length&&!running)show(...line.shift())})
-hook('go',()=>line=[]);hook('call',()=>box.hidden=true);hook('results',()=>box.hidden=true)
+hook('go',()=>line=[]);hook('call',()=>{line=[];box.hidden=true});hook('results',()=>box.hidden=true)
 return {show,queue}
 })()
 let lostAt=-99;hook('go',k=>{if(k===1)lostAt=-99})
@@ -2378,6 +2566,7 @@ function markStamp(m,again){
 hook('mark',m=>markStamp(m,false));hook('again',m=>markStamp(m,true))
 hook('go',k=>{if(k===3&&b<2){stamp.show(T('stBoost'),names[b],GOLD,1.1);let q=tapeOf(s);q?.marks.push({t:s.t,kind:'boost',id:b,weight:6})}})
 hook('sky',wet=>stamp.show(T(wet?'stRain':'stDry'),'',wet?'#7cbaff':GOLD,1.3))
+hook('safety',on=>stamp.show(T(on?'stSC':'stGreen'),'',on?GOLD:GOOD,on?1.8:1.1));hook('stuck',i=>stamp.show(T('stNut'),names[i],RED,1.3))
 hook('stack',i=>stamp.show(T('stStack'),names[i],GOLD,1.5))
 hook('results',o=>{
  if(!o.fresh||o.practice)return
@@ -2600,7 +2789,7 @@ function frame(now){
  crashSound.frame(dt);if(hush)return
  let q=heard(),live1=q===s,clock=a.currentTime,f=q?live1?focus:film.focus():0,k1=film.playing()?film.rate():1
  inside+=((shotNow()===2?1:0)-inside)*Math.min(1,dt*4)
- let w=q?100*weather(q):stage>=0&&stage<2&&!running&&s?.obs?(shownRadar??s.obs.radar)*.3:0
+ let w=q?100*weather(q):stage>=0&&stage<2&&!running&&s?.obs?sky()*.3:0
  set(V.rain.g.gain,.012+.15*Math.pow(w/100,1.5),.35);set(V.rain.b.frequency,2600-14*w,.4);set(V.rainLow.g.gain,w>55?.11*(w-55)/45:0,.4)
  if(Math.random()<dt*(.4+w*.06))puff(1800+Math.random()*3800,0,.02,.01+.03*Math.random(),4,'bandpass',undefined,Math.random()*1.8-.9,G.six&&Math.random()<.5?G.raceBack:G.race)
  swell=Math.max(0,swell-dt*.45);groan=Math.max(0,groan-dt*.5)
@@ -2625,10 +2814,11 @@ function signals(q,clock){
  let m=moodOf();if(S.mood!=null&&(m===2)!==(S.mood===2)&&clock-S.swapped>4){S.swapped=clock;m===2?CUE.ahead():CUE.behind()}S.mood=m
 }
 const band=r=>r<30?0:r<60?1:2,cue=(k,...x)=>{if(live())CUE[k](...x)}
-hook('call',k=>{if(k<2)cue('drips',band(shownRadar??c.radar));else cue('charged')})
+hook('call',k=>{if(k<2)cue('drips',band(sky()));else cue('charged')})
 hook('go',k=>{S.mood=null;S.place=0;if(k===2)cue('tire',s.cars.some(x=>x.box==='R'&&x.i<2)?2:0);else if(k===3&&b<2)cue('burst',true);else cue('go',0)})
 hook('mark',m=>{if(m.kind==='pass'){cue('up',m.from,m.to);swell=1}if(m.kind==='lost')cue('down',m.from,m.to);if(m.kind==='spin'&&m.id<2)groan=.8})
 hook('results',o=>{if(!o.fresh||o.practice)return;let k=Math.min(...o.a.places);cue('result',k,o.a.win?-2:1);if(k===1)swell=1.2;if(o.last)setTimeout(()=>{if(o.won){cue('win');swell=1.4}else{cue('miss');groan=.7}},1500)})
+hook('safety',on=>{if(on)cue('danger');else cue('go',0)})
 hook('voice',(who,text)=>voice(who,text,/!/.test(text)?1:0))
 hook('frame',frame)
 const CH=[[146.8,174.6,220,261.6],[146.8,196,220,293.7],[146.8,185,220,329.6]]   // minor, open, major
@@ -2872,8 +3062,8 @@ function act(v){
  if(v===9){clips.take();return}
  if(running){if(v===3&&performance.now()-actedAt>600){actedAt=performance.now();pause()}return}
  if(performance.now()-opened<250)return
- if(v>=10)v-=10;else if(v<3){}else if(v===3){let at=live.find(x=>x.e===document.activeElement)||live.find(x=>x.e.classList.contains('pick'))||(live.some(x=>x.e.classList.contains('primary'))?live.find(x=>x.e.classList.contains('primary')):null);if(at){actedAt=performance.now();at.e.click()}else live[0]?.e.focus({preventScroll:true});return}
- else if(v===5||v===6){let j=live.findIndex(x=>x.e===document.activeElement);live[(j<0?v===5?live.length-1:0:j+(v===5?-1:1)+live.length)%live.length]?.e.focus({preventScroll:true});return}
+ if(v>=10)v-=10;else if(v<3){}else if(v===3){if(chosen){if(performance.now()-opened>600){actedAt=performance.now();commit()}return}let at=live.find(x=>x.e===document.activeElement)||live.find(x=>x.e.classList.contains('pick'))||(live.some(x=>x.e.classList.contains('primary'))?live.find(x=>x.e.classList.contains('primary')):null);if(at){actedAt=performance.now();at.e.click()}else live[0]?.e.focus({preventScroll:true});return}
+ else if(v===5||v===6){let j=live.findIndex(x=>x.e===document.activeElement);live[(j<0?v===5?live.length-1:0:j+(v===5?-1:1)+live.length)%live.length]?.e.focus({preventScroll:true});if(document.body.dataset.phase==='call'){let k=choices.findIndex(x=>x.e===document.activeElement);if(k>=0)pickCard(k)}return}
  if(live[v]){actedAt=performance.now();live[v].e.click()}
 }
 const KEYS={Digit1:0,Digit2:1,Digit3:2,Digit4:13,Digit5:14,Digit6:15,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:13,Numpad5:14,KeyA:0,KeyS:1,KeyD:2,ArrowLeft:5,ArrowUp:5,ArrowRight:6,ArrowDown:6,KeyP:4,Escape:4,Space:3,Enter:3,NumpadEnter:3,KeyR:7,KeyV:8,KeyC:9}
@@ -2881,7 +3071,7 @@ addEventListener('keydown',e=>{
  if(boxes()||e.altKey||e.metaKey||e.ctrlKey)return;let v=KEYS[e.code],tag=e.target.tagName;if(v==null)return
  if(['INPUT','TEXTAREA','SELECT'].includes(tag)&&v!==4)return
  // A button reached by Tab does its own job with Space and Enter.
- if(v===3&&(tag==='BUTTON'||tag==='SUMMARY'||tag==='A')&&e.target.matches(':focus-visible')){if(e.repeat)e.preventDefault();return}
+ if(v===3&&(tag==='BUTTON'||tag==='SUMMARY'||tag==='A')&&e.target.matches(':focus-visible')&&!(chosen&&e.target.parentElement===$('choices'))){if(e.repeat)e.preventDefault();return}
  e.preventDefault();if(!e.repeat)act(v)
 })
 let wheelAt=0
@@ -2922,32 +3112,33 @@ let work=[]
 const job=(id,gen,done)=>{work=work.filter(w=>w.id!==id);work.push({id,gen,done})}
 hook('frame',()=>{let w=work[0];if(!w)return;let t0=performance.now();while(performance.now()-t0<(running?3:7)){let r=w.gen.next();if(r.done){work.shift();w.done(r.value);return}}})
 // A possible version of a race whose card shows this rain chance and form.
-function imagine(c,radar=c.radar){
- let ai=1.25+c.r*.23-(c.life<75?3.45:0)-radar*.036+c.field,threat=2+Math.floor(R()*4)
- return {...c,rain:R()<radar/100?.86:0,gap:Math.floor(16+R()*45),speed:c.form.map(v=>v+(R()-.5)*.85),ai,threat,kick:Array.from({length:6},(_,i)=>i<2?0:i===threat?2+R()*3:R()*1.6),delay:.36*z.crew+.15+R()*.45,back:R()<.5?0:1}
-}
-function race1(c,p,t,b){let s=advance(start(c,p),14);tire(s,t);if(b<2){advance(s,54);boost(s,b)}return outcome(advance(s)).pts}
-// The crew's own rule of thumb: rain tires when rain is likelier than not, new slicks on worn ones, otherwise no stop.
-const tireRule=(radar,life,wobble=0)=>radar+wobble>=52?2:life<75?1:0
-function* pickLine(){let sum=[0,0,0],n=24;for(let k=0;k<n;k++){let q=imagine(c,shown()),t=tireRule(shown(),c.life);for(let j=0;j<3;j++){sum[j]+=race1(q,j,t,2);yield}}
+function imagine(c,radar=c.radar){let u=unseen(c,R,radar);return {...c,...u,radar2:radarNow(u,radar,R()),quali:[...c.form,...c.rivals].map(v=>v+(R()-.5)*1.2)}}
+// The same, from the pit wall at the tire call: rain and a safety car already on the road are known.
+function onward(c){let wet1=weather(s)>0,u=unseen(c,R,wet1?0:c.radar2,CALL);if(wet1){u.rain=clamp(c.soak+(R()-.5)*.36,.2,1);u.rainAt=c.rainAt}if(safety(s))u.scAt=c.scAt;return {...c,...u}}
+function race1(c,p,t,b){let s=advance(start(c,p),CALL);tire(s,t);if(b<2){advance(s,LATE);boost(s,b)}return outcome(advance(s)).pts}
+// The crew's own rule of thumb: rain tires when a real soaking is likelier than not, one car when it could go either way, new slicks on a hot night, otherwise no stop.
+const tireRule=(k,radar,wobble=0)=>{let x=radar*(k.soak<.42?.7:1)+wobble;return x>=55?2:x>=40?4:k.air>32?5:0}
+function* pickLine(){let sum=[0,0,0],n=24;for(let k=0;k<n;k++){let q=imagine(c,shown()),t=tireRule(q,q.radar2);for(let j=0;j<3;j++){sum[j]+=race1(q,j,t,2);yield}}
  // A tired driver costs pace next time.
- return sum.map((v,j)=>v/n-(z.r<5?.45*pairs[j].reduce((a,i)=>a+z.load[i],0):0))}
-const shown=()=>shownRadar??c.radar
-function* pickTire(){let list=option(c),sum=list.map(()=>0),n=26;for(let k=0;k<n;k++){let q=imagine(c,shown()),x=copy(s);x.obs={...x.obs,rain:q.rain,delay:q.delay,kick:q.kick,radar:shown()};for(let j=0;j<list.length;j++){let y=copy(x);tire(y,list[j]);sum[j]+=outcome(advance(y)).pts;yield}}
- return sum.map((v,j)=>v/n-(z.r<5&&(list[j]===1||list[j]===2)?.5:0))}
-function* pickBoost(){let sum=[0,0,0],n=20;for(let k=0;k<n;k++){let kick=s.obs.kick.map((_,i)=>i<2?0:i===c.threat?2+R()*3:R()*1.6);for(let j=0;j<3;j++){let y=copy(s);y.obs.kick=kick;boost(y,j);sum[j]+=outcome(advance(y)).pts;yield}}
+ return sum.map((v,j)=>v/n-(z.r<5?.25*pairs[j].reduce((a,i)=>a+z.load[i],0):0))}
+const shown=()=>sky()
+function* pickTire(){let list=option(c),sum=list.map(()=>0),n=26;for(let k=0;k<n;k++){let x=copy(s);x.obs=start(onward(c),p).obs;for(let j=0;j<list.length;j++){let y=copy(x);tire(y,list[j]);sum[j]+=outcome(advance(y)).pts;yield}}
+ return sum.map((v,j)=>v/n-(z.r<5&&(list[j]===1||list[j]===2)?.3:0))}
+function* pickBoost(){let sum=[0,0,0],n=20;for(let k=0;k<n;k++){let mind=[R(),R(),R(),R()];for(let j=0;j<3;j++){let y=copy(s);y.obs.mind=mind;boost(y,j);sum[j]+=outcome(advance(y)).pts;yield}}
  // A charge kept is worth about a point while more races than charges are left.
  return sum.map((v,j)=>v/n+(j===2&&z.r<5&&z.charge<6-z.r?1:j===2?.15:0))}
+// The crew shows its pick through a player's first cup.
+const novice=()=>play.kind==='cup'&&!practice&&store.get(BEST,null)==null
 function advice(k){
- let at=s,stage0=stage;job('advice',[pickLine,pickTire,pickBoost][k](),v=>{if(s!==at||stage!==stage0||document.body.dataset.phase!=='call')return;let i=v.indexOf(Math.max(...v)),e=choices[i]?.e;last={i,v};if(!e)return;tell('advice',i);if(!advise)return;e.classList.add('pick');e.append(el('i','',T('advice')))})
+ let at=s,stage0=stage;job('advice',[pickLine,pickTire,pickBoost][k](),v=>{if(s!==at||stage!==stage0||document.body.dataset.phase!=='call')return;let i=v.indexOf(Math.max(...v)),e=choices[i]?.e;last={i,v};if(!e)return;tell('advice',i);if(!advise&&!novice())return;e.classList.add('pick');e.append(el('i','',T('advice')))})
 }
 let last=null
-hook('call',k=>{last=null;if(!practice&&(advise||window.stream?.on))advice(k)})
+hook('call',k=>{last=null;if(!practice&&(advise||novice()||window.stream?.on))advice(k)})
 // An average crew, for comparison: sensible, not perfect.
 function* crew(state,seeds){
- let y=copy(state);while(y.r<6){let h=setup(seeds?{...y,seed:Math.floor(R()*4294967296)}:y),v=pairs.map(ids=>h.form[ids[0]]+h.form[ids[1]]+(ids.includes(2)?h.radar*.022:0)+(R()-.5)*3)
-  let p=v.indexOf(Math.max(...v)),w=(R()-.5)*34,t=tireRule(h.radar,h.life,w);if(R()<.28&&h.life>=75&&Math.abs(h.radar-50)<25)t=3+Math.floor(R()*2);let b=y.charge&&R()<y.charge/(6-y.r)?Math.floor(R()*2):2
-  let x=advance(start(h,p),14);tire(x,t);advance(x,54);boost(x,b);advance(x);y=update(y,h,p,t,b,x);yield}
+ let y=copy(state);while(y.r<6){let h=setup(seeds?{...y,seed:Math.floor(R()*4294967296)}:y),v=pairs.map(ids=>h.form[ids[0]]+h.form[ids[1]]+h.radar/100*h.soak*30*(wet[ids[0]]+wet[ids[1]])+(R()-.5)*3)
+  let p=v.indexOf(Math.max(...v)),t=tireRule(h,h.radar2,(R()-.5)*30);if(!option(h).includes(t))t=0;let b=y.charge&&R()<y.charge/(6-y.r)?Math.floor(R()*2):2
+  let x=advance(start(h,p),CALL);tire(x,t);advance(x,LATE);boost(x,b);advance(x);y=update(y,h,p,t,b,x);yield}
  return y.total
 }
 function* many(state,seeds,n){let out=[];for(let i=0;i<n;i++)out.push(yield* crew(state,seeds));return out}
@@ -2963,21 +3154,26 @@ return {race1,imagine,last:()=>last,busy:()=>work.length,crew,many,run(g){let r;
 // ---- race lab: this race again, with one call changed at a time ----
 const lab=(()=>{
 const sum=el('summary'),body=el('div');body.id='labBody';$('lab').append(sum,body);let rows=null
-const run=(p1,t1,b1)=>{let x=advance(start(c,p1),14);tire(x,t1);advance(x,54);boost(x,b1);return advance(x)}
+const run=(p1,t1,b1)=>{let x=advance(start(c,p1),CALL);tire(x,t1);advance(x,LATE);boost(x,b1);return advance(x)}
 function build(){
  let own=outcome(s),pts=(p1,t1,b1)=>outcome(run(p1,t1,b1)).pts,can=before.charge>0
- rows={tire:option(c).map(j=>({j,name:plan(j),pts:pts(p,j,b)})),boost:(can?[0,1,2]:[2]).map(j=>({j,name:j===2?T('noBoost'):names[j],pts:pts(p,t,j)})),line:pairs.map((_,j)=>({j,name:lineup(j),pts:pts(j,t,b)})),own:own.pts}
+ rows={tire:[...new Set([...option(c),t])].map(j=>({j,name:plan(j),pts:pts(p,j,b)})),boost:(can?[0,1,2]:[2]).map(j=>({j,name:j===2?T('noBoost'):names[j],pts:pts(p,t,j)})),line:pairs.map((_,j)=>({j,name:lineup(j),pts:pts(j,t,b)})),own:own.pts}
 }
 const table=(title,list,mine)=>{let d=el('div','labTable');d.append(el('small','',title));let top=Math.max(...list.map(x=>x.pts));for(let x of list){let l=el('div','bar'+(x.j===mine?' me':'')),n=el('span','',x.name+(x.j===mine?' · '+T('labYou'):'')),m=el('i'),v=el('b','',x.pts);m.style.width=100*x.pts/13+'%';if(x.pts===top)l.classList.add('peak');l.append(n,m,v);d.append(l)}return d}
 function draw1(){
  if(!rows)build();let best=rows.tire.reduce((a,x)=>x.pts>a.pts?x:a),none=rows.boost.find(x=>x.j===2).pts,q=tapeOf(s)?.best,text=[best.pts>rows.own?T('labSame',{x:best.name,n:best.pts-rows.own}):T('labBest')]
- if(b<2)text.push(T('labBoost',{n:(rows.own-none>0?'+':'')+(rows.own-none)}));text.push(T('labPit',{n:c.delay.toFixed(2),x:names[c.threat],k:c.kick[c.threat].toFixed(1)}));if(q)text.push(T('fl',{x:names[q.i],s:q.s.toFixed(2)}))
- let times=el('div','labTable');times.append(el('small','',T('labTime')));for(let a of s.cars.slice(0,2))times.append(el('p','',T('labTimeRow',{x:names[a.i],a:(a.stops*(service1(a))).toFixed(1),b:a.wait.toFixed(1),c:(a.loss*2.25).toFixed(1)})))
+ if(b<2)text.push(T('labBoost',{n:(rows.own-none>0?'+':'')+(rows.own-none)}));text.push(...hidden());if(q)text.push(T('fl',{x:names[q.i],s:q.s.toFixed(2)}))
+ let times=el('div','labTable');times.append(el('small','',T('labTime')));for(let a of s.cars.slice(0,2))times.append(el('p','',T('labTimeRow',{x:names[a.i],a:[0,1].slice(0,a.stops).reduce((n,j)=>n+3.2+(s.obs.nut[a.i][j]||0),0).toFixed(1),b:a.wait.toFixed(1),c:(a.loss*2.25).toFixed(1)})))
  let row=el('div','line'),p1=el('button','',T('labP1')),p2=el('button','',T('labP2')),ex=el('button','',T('exportR'));p1.onclick=()=>practise(1);p2.onclick=()=>practise(2);p2.disabled=!before.charge;ex.onclick=save1;row.append(p1,p2,ex)
  let grid=el('div','labGrid');grid.append(table(T('labTire'),rows.tire,t),table(T('labB'),rows.boost,b),table(T('labL'),rows.line,p),times)
  body.replaceChildren(el('p','',text.join(' ')),grid,el('p','dim',T('labNote')),row)
 }
-const service1=a=>(a.i===s.crew?3.2:4.35)+s.obs.delay
+// What nobody on the pit wall could know before the race.
+function hidden(){
+ let o=s.obs,out1=[T(o.rain?'labRain':'labDry',{t:Math.round(o.rainAt),h:T(o.rain>.6?'soak2':o.rain>.4?'soak1':'soak0')})];if(o.scAt)out1.push(T('labSC',{t:Math.round(o.scAt)}))
+ for(let a of s.cars.slice(0,2)){for(let j=0;j<a.stops;j++)if(o.nut[a.i][j]>1.3)out1.push(T('labNut',{x:names[a.i],n:o.nut[a.i][j].toFixed(1)}));if(o.slip[a.i]&&o.slip[a.i]<(a.finish||99))out1.push(T('labWide',{x:names[a.i]}))}
+ (s.spent||[]).forEach((v,k)=>{if(v)out1.push(T('labEngine',{x:['Richter','Bee'][k]}))});return out1
+}
 function save1(){
  let q=tapeOf(s),data={game:'Box Window GP',seed:z.seed,race:z.r,lineup:lineup(p),tires:plans[t],boost:b,conditions:c,result:z.history.at(-1),fastest:q?.best,moments:q?.marks,frames:q?.frames.filter((_,i)=>i%10===0)}
  let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='box-window-'+z.seed.toString(36)+'-r'+z.r+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
@@ -3090,7 +3286,7 @@ function tally(){let n=count(),top=Math.max(1,...n),lead=n.indexOf(Math.max(...n
 function shut(){open=false;$('choices').inert=false;document.querySelectorAll('.vb').forEach(e=>e.remove());noteLine('votes','')}
 function choose(i,label){open=false;$('choices').inert=false;mine=false;decided=label;let x=choices[i];if(x){stamp.show(label,x.title,'#9b7cff',1.2);x.fn()}}
 // Labels wait for the stamp from the next leg, which would otherwise replace it at once.
-hook('call',()=>{votes.clear();if(!stream.on||practice||play.kind==='chat'&&!chatsTurn()){shut();return}open=true;until=performance.now()+stream.win*1000;choices.forEach((x,i)=>{let v=el('span','vb');v.append(el('i'),el('u'));x.e.append(v)});tally();$('choices').inert=chatsTurn()})
+hook('call',()=>{votes.clear();if(!stream.on||practice||play.kind==='chat'&&!chatsTurn()){shut();return}open=true;until=performance.now()+stream.win*1000;choices.forEach((x,i)=>{let v=el('span','vb');v.append(el('i'),el('u'));x.e.append(v)});tally();$('choices').inert=chatsTurn();goLabel()})
 hook('go',()=>{if(open)shut();$('choices').inert=false})
 hook('frame',now=>{
  if(!open)return;if(dlg.open){until=Math.max(until,now+1500);return}
@@ -3251,19 +3447,24 @@ return {set,active,fit}
 const gloss=(()=>{
 const G=[[/\bSLICKS?\b|DRY TIRES?|\bDRY\b|ยางแห้ง|แห้ง|လမ်းခြောက်|ခြောက်/i,['Dry tires, also called slicks: fastest on a dry road, about half the grip in heavy rain.','ยางแห้ง หรือสลิก: เร็วสุดบนถนนแห้ง ฝนหนักเหลือแรงเกาะราวครึ่ง','လမ်းခြောက်တာယာ (slicks): လမ်းခြောက်မှာ အမြန်ဆုံး၊ မိုးသည်းရင် အကိုင် တစ်ဝက်လောက်ပဲ။']],
  [/\bWETS?\b|RAIN TIRES?|ยางฝน|မိုးတာယာ/i,['Rain tires, also called wets: hold on in heavy rain, slower and quick to wear on a dry road.','ยางฝน หรือเว็ท: เกาะดีตอนฝนหนัก บนถนนแห้งช้าและสึกเร็ว','မိုးတာယာ (wets): မိုးသည်းထဲ ကိုင်တယ်၊ လမ်းခြောက်မှာ နှေးပြီး ကုန်မြန်တယ်။']],
- [/% RAIN|RAIN ODDS|ฝน \d|โอกาสฝน|မိုး \d|မိုးရာခိုင်/i,['Rain chance: how likely a storm is after your tire call. It is either heavy rain or none.','โอกาสฝน: โอกาสที่พายุจะมาหลังคุณสั่งยาง จะตกหนักหรือไม่ตกเลย','မိုးရာခိုင်နှုန်း: တာယာရွေးပြီးနောက် မုန်တိုင်းလာနိုင်ခြေ။ သည်းထန် သို့ လုံးဝမရွာ။']],
+ [/% RAIN|RAIN ODDS|ฝน \d|โอกาสฝน|မိုး \d|မိုးရာခိုင်/i,['Rain chance: how likely rain is in this race. The word after it is how hard it would fall. The radar looks again at the tire call.','โอกาสฝน: โอกาสที่ฝนจะตกในสนามนี้ คำที่ตามมาคือจะตกหนักแค่ไหน เรดาร์ดูอีกครั้งตอนสั่งยาง','မိုးရာခိုင်နှုန်း: ဒီပွဲမှာ မိုးရွာနိုင်ခြေ။ နောက်က စကားလုံးက ဘယ်လောက်သည်းမလဲ။ တာယာရွေးချိန် radar ထပ်ကြည့်တယ်။']],
  [/\bPIT\b|\bBAY\b|\bSTOPS?\b|พิท|ช่องจอด|pit/i,['Pit bay: where the crew changes tires. There is one, so if both cars stop close together the second waits.','ช่องพิท: ที่ทีมเปลี่ยนยาง มีช่องเดียว ถ้าสองคันเข้ามาใกล้กัน คันที่สองต้องรอ','pit နေရာ: အဖွဲ့က တာယာလဲတဲ့နေရာ။ တစ်ခုတည်းမို့ ကားနှစ်စီး ကပ်ဝင်ရင် ဒုတိယကား စောင့်ရတယ်။']],
- [/BOOST|CHARGE|⚡|บูสต์|သိမ်းထား/i,['Boost: 4.8 seconds of extra speed for one car. You have four for six races. It heats the tires.','บูสต์: เร่งพิเศษ 4.8 วินาทีสำหรับหนึ่งคัน มีสี่ครั้งต่อหกสนาม ทำให้ยางร้อน','Boost: ကားတစ်စီးအတွက် ၄.၈ စက္ကန့် အရှိန်ပို။ ပွဲ ၆ ပွဲအတွက် ၄ ခု။ တာယာ ပူစေတယ်။']],
+ [/BOOST|CHARGE|⚡|บูสต์|သိမ်းထား/i,['Boost: a hard engine run, 4.8 seconds for one car. The engines have four in them for six races. It heats the tires. Rival teams have four too.','บูสต์: เร่งเครื่องเต็มที่ 4.8 วินาทีหนึ่งคัน เครื่องทำได้สี่ครั้งในหกสนาม ทำให้ยางร้อน ทีมคู่แข่งก็มีสี่ครั้ง','Boost: ကားတစ်စီး အင်ဂျင် အပြည့်ဖိ ၄.၈ စက္ကန့်။ ပွဲ ၆ ပွဲအတွက် ၄ ကြိမ်။ တာယာ ပူစေတယ်။ ပြိုင်ဘက်အဖွဲ့တွေလည်း ၄ ကြိမ်စီ ရှိတယ်။']],
  [/\bFORM\b|ฟอร์ม/i,['Form: a driver’s expected speed on a dry road, after tiredness. Higher is faster.','ฟอร์ม: ความเร็วที่คาดบนถนนแห้งหลังหักความล้า สูงกว่าคือเร็วกว่า','Form: ပင်ပန်းမှုနုတ်ပြီး လမ်းခြောက်မှာ မျှော်မှန်းအမြန်။ မြင့်လေ မြန်လေ။']],
  [/FATIGUE|TIRED|REST|ความล้า|พัก|ပင်ပန်း|အနား/i,['Fatigue: each race a driver starts makes them slower next time. A race off clears two of those.','ความล้า: ลงแข่งแต่ละครั้งทำให้ช้าลงครั้งหน้า พักหนึ่งสนามหายสองระดับ','ပင်ပန်းမှု: ပြိုင်တိုင်း နောက်တစ်ခါ နှေးတယ်။ တစ်ပွဲနားရင် ၂ ဆင့် ပြန်ကောင်း။']],
  [/TOP FOUR|BONUS|ท็อปสี่|โบนัส|ထိပ် ၄/i,['Bonus: two extra points when both your cars finish fourth or better.','โบนัส: ได้เพิ่มสองคะแนนเมื่อรถทั้งสองคันจบที่สี่ขึ้นไป','ဆုမှတ်: ကားနှစ်စီးလုံး စတုတ္ထနဲ့အထက် ဝင်ရင် ၂ မှတ် ပို။']],
  [/\bCUP\b|TO WIN|ถ้วย|ဖလား/i,['The cup: 51 points or more over six races.','ถ้วย: 51 คะแนนขึ้นไปในหกสนาม','ဖလား: ပွဲ ၆ ပွဲမှာ ၅၁ မှတ်နဲ့အထက်။']],
- [/\bGRIP\b|เกาะ|ลื่น|ကိုင်|ချော်/i,['Grip: how well the tires hold the road. It fades on tires under 30%.','แรงเกาะ: ยางยึดถนนได้ดีแค่ไหน ต่ำกว่า 30% จะลดลง','အကိုင်: တာယာက လမ်းကို ဘယ်လောက်ကိုင်လဲ။ ၃၀% အောက်ဆို လျော့တယ်။']],
+ [/\bGRIP\b|เกาะ|ลื่น|ကိုင်|ချော်/i,['Grip: how well the tires hold the road. It falls away on tires under 34%.','แรงเกาะ: ยางยึดถนนได้ดีแค่ไหน ต่ำกว่า 34% จะหายเร็ว','အကိုင်: တာယာက လမ်းကို ဘယ်လောက်ကိုင်လဲ။ ၃၄% အောက်ဆို အမြန်ကျတယ်။']],
  [/\bP[1-6]\b/,['P1 to P6 are places in the race. P1 leads.','P1 ถึง P6 คืออันดับ P1 คือผู้นำ','P1 မှ P6 က အဆင့်တွေ။ P1 က ရှေ့ဆုံး။']]]
+G.splice(3,0,[/WHEEL NUT|น็อต|နတ်/i,['Wheel nut: one nut holds each wheel. When it jams, the whole car waits. Tired crews jam more of them.','น็อตล้อ: ล้อละหนึ่งตัว ถ้าติดรถต้องรอทั้งคัน ทีมที่ล้าทำติดบ่อยกว่า','ဘီးနတ်: ဘီးတစ်ခုကို နတ်တစ်လုံး။ ကြပ်ရင် ကားတစ်စီးလုံး စောင့်ရတယ်။ ပင်ပန်းတဲ့အဖွဲ့ ပိုကြပ်တတ်တယ်။']],[/SAFETY CAR|เซฟตี้คาร์/i,['Safety car: comes out when the road is not safe. Everyone slows and holds their place, so a pit stop costs less.','เซฟตี้คาร์: ออกมาเมื่อถนนไม่ปลอดภัย ทุกคันช้าลงและห้ามแซง เข้าพิทตอนนั้นจึงเสียเวลาน้อยกว่า','Safety car: လမ်း မလုံခြုံရင် ထွက်လာတယ်။ အားလုံး နှေးပြီး နေရာထိန်းရလို့ pit ဝင်တာ အချိန်ကုန် သက်သာတယ်။']])
 let box=el('div');box.id='gloss';box.hidden=true;box.setAttribute('role','status');document.body.append(box);let timer=0,press=null,swallow=false
+// A gauge in the picture says what it is.
+function show(x,y,title,text){box.replaceChildren(el('b','',title),el('div','',text));place(x,y,9000)}
+function place(x,y,ms=7000){(dlg.open?dlg:document.body).append(box);box.hidden=false;let r=box.getBoundingClientRect();box.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x-r.width/2))+'px';box.style.top=(y-r.height-24>8?y-r.height-24:Math.min(innerHeight-r.height-8,y+24))+'px';clearTimeout(timer);timer=setTimeout(()=>box.hidden=true,ms)}
 function explain(x,y,e){
+ let k=e?.closest?.('.screen,#ribbon')&&weigh.spotAt(x,y),said=k&&coach.words(k);if(said){show(x,y,...said);return true}
  let text=(e?.closest?.('button,h2,p,li,summary,span,small,div')||e)?.innerText||'',hits=G.filter(([re])=>re.test(text)).slice(0,3).map(q=>say3(q[1]).replace(/^Dry tires, also called dry tires/,'Dry tires, also called slicks').replace(/^Rain tires, also called rain tires/,'Rain tires, also called wets'));if(!hits.length)return false
- box.replaceChildren(...hits.map(h=>el('div','',h)));(dlg.open?dlg:document.body).append(box);box.hidden=false;let r=box.getBoundingClientRect();box.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x-r.width/2))+'px';box.style.top=(y-r.height-24>8?y-r.height-24:Math.min(innerHeight-r.height-8,y+24))+'px';clearTimeout(timer);timer=setTimeout(()=>box.hidden=true,7000);return true
+ box.replaceChildren(...hits.map(h=>el('div','',h)));place(x,y);return true
 }
 const field1=e=>e.closest?.('input,textarea,select')
 addEventListener('pointerdown',e=>{box.hidden=true;swallow=false;if(e.button>0||field1(e.target))return;press={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{if(press&&explain(press.x,press.y,e.target)){swallow=true;buzz(15)}},550)}},true)
@@ -3271,7 +3472,75 @@ addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clie
 for(let k of ['pointerup','pointercancel'])addEventListener(k,()=>{if(press)clearTimeout(press.timer);press=null},true)
 addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}},true)
 addEventListener('contextmenu',e=>{if(field1(e.target))return;if(explain(e.clientX,e.clientY,e.target))e.preventDefault()},true)
-return {explain,box}
+return {explain,show,box}
+})()
+
+// ---- the guide: one gauge at a time, the first time it matters. The ? on the picture plays it again. ----
+const coach=(()=>{
+const D={
+ team:[['Your team','ทีมของคุณ','သင့်အဖွဲ့'],['Two cars, six races. Reach 51 points and the cup is yours.','รถสองคัน หกสนาม ได้ 51 คะแนนก็คว้าถ้วย','ကားနှစ်စီး၊ ပွဲ ၆ ပွဲ။ ၅၁ မှတ်ရရင် ဖလားရမယ်။']],
+ radar:[['Rain chance','โอกาสฝน','မိုးရာခိုင်နှုန်း'],['How likely rain is in this race. More blue drops, harder rain.','โอกาสที่ฝนจะตกในสนามนี้ หยดสีฟ้ายิ่งมาก ฝนยิ่งหนัก','ဒီပွဲမှာ မိုးရွာနိုင်ခြေ။ အပြာစက် များလေ မိုးသည်းလေ။']],
+ radar2:[['The radar looks again','เรดาร์ดูอีกครั้ง','radar ထပ်ကြည့်တယ်'],['Closer now, so it is right more often than before the start.','ใกล้ขึ้นแล้ว จึงแม่นกว่าตอนก่อนออกตัว','နီးလာလို့ ပွဲမစခင်ကထက် ပိုမှန်တယ်။']],
+ speed:[['Speed','ความเร็ว','အမြန်'],['Yellow is speed on a dry road. Blue is speed in the rain. Higher is faster.','สีเหลืองคือความเร็วบนถนนแห้ง สีฟ้าคือความเร็วตอนฝนตก สูงกว่าคือเร็วกว่า','အဝါက လမ်းခြောက်အမြန်။ အပြာက မိုးထဲအမြန်။ မြင့်လေ မြန်လေ။']],
+ pickTwo:[['Your call','ตาคุณเลือก','သင်ရွေးပါ'],['Tap two drivers. The third one rests. Then press the green button.','แตะนักขับสองคน อีกคนได้พัก แล้วกดปุ่มเขียว','ဒရိုင်ဘာ ၂ ယောက်ကို နှိပ်ပါ။ တတိယက နားမယ်။ ပြီးရင် အစိမ်းခလုတ် နှိပ်ပါ။']],
+ heat:[['Heat','ความร้อน','အပူ'],['Hot nights wear tires faster, and tired drivers slip more.','คืนร้อนยางสึกเร็วขึ้น นักขับที่ล้าก็พลาดบ่อยขึ้น','ညပူရင် တာယာ ပိုကုန်မြန်ပြီး ပင်ပန်းတဲ့ဒရိုင်ဘာ ပိုချော်တယ်။']],
+ left:[['Tires left at the finish','ยางที่เหลือตอนเข้าเส้น','ပန်းဝင်ချိန် တာယာကျန်'],['With no pit stop. Under 34 the tires lose their grip fast.','ถ้าไม่เข้าพิท ต่ำกว่า 34 ยางจะเสียแรงเกาะเร็ว','pit မဝင်ရင်။ ၃၄ အောက်ဆို တာယာ အကိုင် အမြန်ကျတယ်။']],
+ tired:[['Tired driver','นักขับล้า','ဒရိုင်ဘာ ပင်ပန်း'],['Sweat means a recent race. They drive slower until they sit one out.','เหงื่อแปลว่าเพิ่งลงแข่ง จะช้าลงจนกว่าจะได้พัก','ချွေးထွက်ရင် ပြိုင်ထားတာ မကြာသေးဘူး။ တစ်ပွဲ မနားမချင်း နှေးမယ်။']],
+ rivals:[['Rivals warming up','คู่แข่งวอร์มรถ','ပြိုင်ဘက် အပူပေးနေ'],['How fast they pass is how fast they are tonight. Red streaks are the quickest.','ผ่านไปเร็วแค่ไหน คืนนี้ก็เร็วแค่นั้น เส้นแดงคือเร็วสุด','ဖြတ်သွားတဲ့အမြန်က ဒီညသူတို့အမြန်ပဲ။ အနီတန်းက အမြန်ဆုံး။']],
+ cell:[['Your two cars','รถสองคันของคุณ','သင့်ကား နှစ်စီး'],['The ring is tire left. The bar is tire heat: past the white line the car can spin.','วงแหวนคือยางที่เหลือ แถบคือความร้อนยาง เลยเส้นขาวรถอาจหมุน','ကွင်းက တာယာကျန်။ တန်းက တာယာအပူ၊ အဖြူမျဉ်းကျော်ရင် ကားလည်နိုင်တယ်။']],
+ road:[['The race','การแข่ง','ပြိုင်ပွဲ'],['All six cars. The leader is on the right. Each tick is one second.','รถทั้งหกคัน ผู้นำอยู่ขวา แต่ละขีดคือหนึ่งวินาที','ကား ၆ စီးလုံး။ ရှေ့ဆုံးက ညာဘက်။ တစ်ကွက်က တစ်စက္ကန့်။']],
+ life:[['Tire life','อายุยาง','တာယာသက်တမ်း'],['How much tire each car has. The dark part is what the rest of the race will use.','รถแต่ละคันเหลือยางเท่าไร ส่วนมืดคือที่จะใช้ในช่วงที่เหลือ','ကားတစ်စီးစီ တာယာ ဘယ်လောက်ကျန်လဲ။ မှောင်တဲ့အပိုင်းက ကျန်တဲ့ပွဲမှာ သုံးမယ့်ပမာဏ။']],
+ bay:[['One pit bay','ช่องพิทช่องเดียว','pit နေရာ တစ်ခုတည်း'],['The crew fits new tires here. If both cars stop, the second one waits.','ทีมเปลี่ยนยางตรงนี้ ถ้าเข้าทั้งสองคัน คันที่สองต้องรอ','အဖွဲ့က ဒီမှာ တာယာလဲတယ်။ နှစ်စီးလုံးဝင်ရင် ဒုတိယကား စောင့်ရမယ်။']],
+ rack:[['Tires','ยาง','တာယာ'],['Dry tires are faster on a dry road. Rain tires grip when it pours.','ยางแห้งเร็วกว่าบนถนนแห้ง ยางฝนเกาะดีตอนฝนเทลงมา','လမ်းခြောက်မှာ လမ်းခြောက်တာယာ မြန်တယ်။ မိုးသည်းရင် မိုးတာယာ ကိုင်တယ်။']],
+ pickTire:[['Your call','ตาคุณเลือก','သင်ရွေးပါ'],['Tap a car to bring it in, then tap dry or rain tires. Or leave both cars out.','แตะรถที่จะให้เข้าพิท แล้วแตะยางแห้งหรือยางฝน หรือปล่อยให้วิ่งต่อทั้งคู่','ဝင်မယ့်ကားကို နှိပ်၊ ပြီးရင် ခြောက် ဒါမှမဟုတ် မိုးတာယာ နှိပ်ပါ။ နှစ်စီးလုံး ဆက်မောင်းခိုင်းလို့လည်း ရတယ်။']],
+ nut:[['Stuck wheel nut','น็อตล้อติด','ဘီးနတ်ကြပ်'],['The chance that a wheel jams and the stop runs long. A tired crew jams more.','โอกาสที่ล้อจะติดและเสียเวลานานขึ้น ทีมที่ล้าติดบ่อยกว่า','ဘီးကြပ်ပြီး ကြာသွားနိုင်ခြေ။ အဖွဲ့ပင်ပန်းရင် ပိုကြပ်တယ်။']],
+ safety:[['Safety car','เซฟตี้คาร์','Safety car'],['Everyone has to slow down behind it, so a stop costs less right now.','ทุกคันต้องขับช้าตามหลัง เข้าพิทตอนนี้จึงเสียเวลาน้อยกว่า','အားလုံး သူ့နောက်က နှေးနှေးမောင်းရလို့ အခု pit ဝင်ရင် အချိန်ကုန် သက်သာတယ်။']],
+ gap:[['The car ahead','รถคันหน้า','ရှေ့ကကား'],['How far ahead it will finish if nobody boosts, in seconds. A boost wins back about one and a half.','จะเข้าเส้นก่อนคุณกี่วินาทีถ้าไม่มีใครบูสต์ บูสต์หนึ่งครั้งไล่คืนได้ราววิครึ่ง','ဘယ်သူမှ boost မသုံးရင် သင့်ထက် စက္ကန့်ဘယ်လောက် စောဝင်မလဲ။ boost တစ်ခါက ၁.၅ စက္ကန့်လောက် ပြန်ရတယ်။']],
+ hot:[['Hot tires','ยางร้อน','တာယာပူ'],['Grey is cool, red is hot. Boost on red tires and the car can spin.','เทาคือเย็น แดงคือร้อน บูสต์ตอนยางแดง รถอาจหมุน','မီးခိုးရောင်က အေး၊ အနီက ပူ။ တာယာနီနေချိန် boost ရင် ကားလည်နိုင်တယ်။']],
+ charge:[['Your boosts','บูสต์ของคุณ','သင့် boost'],['Four for the whole cup, shared by both cars. One per race at most.','สี่ครั้งต่อทั้งถ้วย ใช้ร่วมกันสองคัน สนามละไม่เกินหนึ่งครั้ง','ဖလားတစ်ခုလုံးအတွက် ၄ ခု၊ ကားနှစ်စီး မျှသုံး။ တစ်ပွဲ အများဆုံး တစ်ခု။']],
+ pickBoost:[['Your call','ตาคุณเลือก','သင်ရွေးပါ'],['Tap a car to boost it to the finish, or save the boost for another race.','แตะรถที่จะบูสต์เข้าเส้น หรือเก็บบูสต์ไว้สนามอื่น','ပန်းတိုင်အထိ boost ပေးမယ့်ကားကို နှိပ်ပါ။ နောက်ပွဲအတွက် သိမ်းထားလည်း ရတယ်။']],
+ theirs:[['Rivals’ boosts','บูสต์ของคู่แข่ง','ပြိုင်ဘက် boost'],['What each rival team has left. They use one when a place is close.','แต่ละทีมคู่แข่งเหลือเท่าไร เขาจะใช้เมื่ออันดับสูสี','ပြိုင်ဘက်အဖွဲ့တစ်ခုစီ ကျန်တာ။ နေရာကပ်နေရင် သုံးတတ်တယ်။']],
+ mirror:[['Your mirror','กระจกหลัง','နောက်ကြည့်မှန်'],['Who is behind you. A red bolt means they are close enough to attack.','ใครอยู่ข้างหลัง สายฟ้าแดงแปลว่าใกล้พอจะแซง','နောက်မှာ ဘယ်သူလဲ။ အနီလျှပ်စီးဆို တိုက်နိုင်လောက်အောင် နီးတယ်။']],
+ nights:[['Races left','สนามที่เหลือ','ကျန်တဲ့ပွဲ'],['One moon for each race after this one.','พระจันทร์หนึ่งดวงคือหนึ่งสนามหลังจากนี้','လတစ်လုံးက ဒီပွဲပြီးရင် ကျန်တဲ့ တစ်ပွဲ။']],
+ stairs:[['The climb','ทางขึ้นดอย','တောင်တက်လမ်း'],['Each point is a step. The temple at the top is 51, the cup.','หนึ่งคะแนนคือหนึ่งขั้น วัดบนยอดคือ 51 คะแนน ถ้วยอยู่ตรงนั้น','တစ်မှတ်က တစ်ထစ်။ ထိပ်က ဘုရားက ၅၁ မှတ်၊ ဖလားပဲ။']],
+ places:[['The finish','ผลสนามนี้','ပွဲပြီး အဆင့်'],['First place earns 6, last earns 1. Both your cars in the top four earns 2 more.','ที่หนึ่งได้ 6 ที่สุดท้ายได้ 1 ติดท็อปสี่ทั้งสองคันได้เพิ่ม 2','ပထမ ၆ မှတ်၊ နောက်ဆုံး ၁ မှတ်။ နှစ်စီးလုံး ထိပ် ၄ ဝင်ရင် ၂ မှတ် ပို။']],
+}
+const U={next:['Next','ต่อไป','ရှေ့ဆက်'],ok:['Got it','เข้าใจแล้ว','ရပြီ'],skip:['Skip tips','ข้ามคำแนะนำ','ကျော်မယ်'],help:['What am I looking at?','ภาพนี้คืออะไรบ้าง','ဒါတွေက ဘာတွေလဲ']}
+// Each lesson and the race it waits for: a first race teaches only what its calls need.
+const LESSONS={
+ line:[['team',0],['radar',0],['speed',0],['left',0],['heat',1],['tired',1],['rivals',2],['pickTwo',0]],
+ race:[['cell',0],['road',0]],
+ tire:[['safety',0],['life',0],['bay',0],['rack',0],['radar2',1],['nut',1],['pickTire',0]],
+ boost:[['gap',0],['hot',0],['charge',0],['theirs',1],['mirror',1],['nights',1],['pickBoost',0]],
+ score:[['stairs',0],['places',0]]}
+const SPOT={radar2:'radar'},NONE=['team','pickTwo','pickTire','pickBoost'],box=$('coach'),[head,body1,foot]=box.children,[skip,at,next]=foot.children
+let known=new Set(store.get('nc.learn',[])),quiet=store.get('nc.learn.off',false),list=[],i=0,done=null,where='',rings=[],waiting=0
+const words=k=>D[k]&&[say3(D[k][0]),say3(D[k][1])],seen=k=>{known.add(k);store.set('nc.learn',[...known])}
+const there=k=>NONE.includes(k)||weigh.rects(SPOT[k]||k).length>0
+const scene=()=>document.body.dataset.phase==='race'||document.body.dataset.phase==='paused'?'race':weigh.on()?weigh.mode():null
+function face1(){let k=list[i];if(!k)return;let [a,b1]=words(k);head.textContent=a;body1.textContent=b1;at.textContent=list.length>1?i+1+' / '+list.length:'';skip.textContent=say3(U.skip);next.textContent=say3(U[i<list.length-1?'next':'ok'])}
+function start1(keys,then1){stop1();if(!keys.length)return false;list=keys;i=0;done=then1||null;where=scene();box.hidden=false;document.body.classList.add('coaching');seen(list[0]);face1();return true}
+function stop1(){let f=done;list=[];done=null;box.hidden=true;document.body.classList.remove('coaching');for(let r of rings)r.remove();rings=[];f?.()}
+const fresh2=k=>LESSONS[k].filter(([x,r])=>!known.has(x)&&z.r>=r&&there(x)).map(q=>q[0]),off=()=>quiet||!!practice||!!window.stream?.on
+next.onclick=()=>{if(++i>=list.length)stop1();else{seen(list[i]);face1()}}
+skip.onclick=()=>{quiet=true;store.set('nc.learn.off',true);stop1()}
+$('help').onclick=()=>{if(list.length){stop1();return}let k=scene();if(LESSONS[k])start1(LESSONS[k].map(q=>q[0]).filter(there))}
+// The picture has to be drawn once before the guide can point at it.
+const soon=(f,tries=50)=>{clearTimeout(waiting);waiting=setTimeout(()=>weigh.drawn()||!tries?f():soon(f,tries-1),120)}
+hook('call',k=>{stop1();if(off())return;let kind=['line','tire','boost'][k];soon(()=>{if(document.body.dataset.phase!=='call'||weigh.mode()!==kind||list.length)return;let q=fresh2(kind);if(q.length===1&&NONE.includes(q[0])&&z.r)return;start1(q)})})
+hook('go',k=>{stop1();clearTimeout(waiting);if(k!==1||off()||known.has('road'))return;soon(()=>{if(!running||stage!==1)return;pause(true);if(!start1(fresh2('race'),()=>pause(false)))pause(false)})})
+hook('pause',on=>{if(!on&&where==='race'&&list.length){done=null;stop1()}})
+hook('results',o=>{stop1();if(off()||o.practice)return;soon(()=>{if(weigh.mode()==='score'&&!list.length)start1(fresh2('score'))})})
+hook('chosen',o=>{if(o&&!o.auto&&NONE.includes(list[i])&&i===list.length-1)stop1()})
+for(let k of ['home','new','pass','duel','reel'])hook(k,()=>{clearTimeout(waiting);done=null;stop1()})
+hook('lang',()=>{face1();relabel1()});const relabel1=()=>{$('help').setAttribute('aria-label',say3(U.help));$('help').title=say3(U.help)};relabel1()
+hook('ask what',(k,x,y)=>{let w=words(k);if(w)gloss.show(x,y,...w)})
+hook('frame',()=>{
+ if(!list.length)return;let k=list[i],r=NONE.includes(k)?[]:weigh.rects(SPOT[k]||k)
+ while(rings.length<r.length){let e=el('div','ring');document.body.append(e);rings.push(e)}
+ rings.forEach((e,j)=>{let q=r[j];e.hidden=!q;if(q)e.style.cssText='left:'+(q.x+scrollX-5)+'px;top:'+(q.y+scrollY-5)+'px;width:'+(q.w+10)+'px;height:'+(q.h+10)+'px'})
+})
+return {words,showing:()=>list[i]||null}
 })()
 
 // ---- private event look, and the playtest log. Both stay in this browser ----
