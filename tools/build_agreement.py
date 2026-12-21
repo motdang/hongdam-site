@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Hongdam agreement pages: docs/agreement/<slug>/index.html, one per entry in data/agreements.json.
+"""Hongdam agreement pages: hongdam.net/agreement/<slug>/, one per entry in private/agreements.json.
 
-    python3 tools/build_agreement.py            pages + functions/_agreements_data.js
+    python3 tools/private_pages.py pull         private/ from KV (not in git: this repo is public)
+    python3 tools/build_agreement.py            pages + private/data/agreements.json
+    python3 tools/private_pages.py push         live at once, no deploy
     python3 tools/build_agreement.py --txt <slug> <out.txt>    the same words as plain text
 
-One link to read, sign and pay (her ask 2026-11-16, FERC's Myriad exit, ฿9,000 paid half and half). The client
+One link to read, sign and pay (her ask 2026-11-16). The client
 signs on the page (POST /api/agree, functions/api/agree.js, table agree_sign); the page then shows who signed and
 when. The second half is paid by PromptPay QR and slip upload against the agreement's invoice in
-data/invoices.json, checked by /api/pay/invoice. Unlisted: random slug, noindex.
+private/invoices.json, checked by /api/pay/invoice. Unlisted: random slug, noindex.
 
-functions/_agreements_data.js carries each agreement's plain text and its SHA-256, so a signature names the
+private/data/agreements.json carries each agreement's plain text and its SHA-256, so a signature names the
 exact words signed.
 """
 import hashlib
@@ -22,9 +24,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_invoice as I  # noqa: E402
 
-DATA = ROOT / "data" / "agreements.json"
-INVOICES = ROOT / "data" / "invoices.json"
-OUT = ROOT / "docs" / "agreement"
+DATA = I.PRIVATE / "agreements.json"
+INVOICES = I.DATA
+OUT = I.PRIVATE / "pages" / "agreement"
 e = html.escape
 ABC = "abcdefghijklmnopqrstuvwxyz"
 
@@ -147,13 +149,12 @@ def main():
         text = plain(ag)
         data[ag["slug"]] = {"title": "%s: %s" % (ag["title"], ag["about"]), "signer": ag["signer"]["for"],
                             "mail": ag["mail"], "sha": hashlib.sha256(text.encode()).hexdigest(), "text": text}
-        d = OUT / ag["slug"]
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(ag, inv))
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / f"{ag['slug']}.html").write_text(page(ag, inv))
         print(f"https://hongdam.net/agreement/{ag['slug']}/")
-    (ROOT / "functions" / "_agreements_data.js").write_text(
-        "// Written by tools/build_agreement.py from data/agreements.json: the words each agreement page asks to sign.\n"
-        f"export const AGREEMENTS = {json.dumps(data, indent=2, ensure_ascii=False)}\n")
+    # the words each agreement page asks to sign
+    (I.PRIVATE / "data").mkdir(parents=True, exist_ok=True)
+    (I.PRIVATE / "data" / "agreements.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

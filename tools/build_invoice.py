@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Hongdam invoice pages: docs/invoice/<slug>/index.html, one per entry in data/invoices.json.
+"""Hongdam invoice pages: hongdam.net/invoice/<slug>/, one per entry in private/invoices.json.
 
+    python3 tools/private_pages.py pull     private/ from KV
     python3 tools/build_invoice.py
+    python3 tools/private_pages.py push     live at once, no deploy
+
+private/ is not in git: this repo is public.
 
 Each page is unlisted (random slug, noindex) and carries its own pay links. It wears the shop's frame
 (tools/pages.py), with the link card named in data/pages.json.
 
 A baht invoice ("currency": "THB", "promptpay": "<id>") shows a PromptPay QR for the exact amount and takes
 the payment slip; /api/pay/invoice asks SlipOK about it, with the amount read from
-functions/_invoices_data.js, which this build writes (her ask 2026-11-05, FERC's HD-FERC-2026-01).
+private/data/invoices.json, which this build writes (her ask 2026-11-05).
 "paid": "<words>" shows the words in place of the pay links and leaves the invoice out of the slip check.
 
 Numbers (her ask 2026-11-23, one numbering for invoices and receipts): a new invoice carries the next number of the
@@ -18,8 +22,9 @@ The build refuses any other number unless it is one issued before the run (EARLI
 import html, json, pathlib, re, segno, io
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "invoices.json"
-OUT = ROOT / "docs" / "invoice"
+PRIVATE = ROOT / "private"
+DATA = PRIVATE / "invoices.json"
+OUT = PRIVATE / "pages" / "invoice"
 
 PAYPAL = "https://www.paypal.me/pfauhaus"
 BTC = "bc1qtgkvch2dgf9q5dwl2xfuseckyv6cqd2mlefjzz"
@@ -163,13 +168,12 @@ def main():
         raise SystemExit("build_invoice: take the number with ~/.claude/bin/docno take INV …, not " + ", ".join(map(repr, bad)))
     thb = {i["slug"]: {"number": i["number"], "baht": sum(x["amount"] for x in i["items"]), "mail": i.get("mail", "")}
            for i in invs if i.get("currency") == "THB" and not i.get("paid")}
-    (ROOT / "functions" / "_invoices_data.js").write_text(
-        "// Written by tools/build_invoice.py from data/invoices.json: baht invoices the slip check knows.\n"
-        f"export const INVOICES = {json.dumps(thb, indent=2, ensure_ascii=False)}\n")
+    # the baht invoices the slip check knows
+    (PRIVATE / "data").mkdir(parents=True, exist_ok=True)
+    (PRIVATE / "data" / "invoices.json").write_text(json.dumps(thb, indent=2, ensure_ascii=False) + "\n")
+    OUT.mkdir(parents=True, exist_ok=True)
     for inv in invs:
-        d = OUT / inv["slug"]
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(inv))
+        (OUT / f"{inv['slug']}.html").write_text(page(inv))
         print(f"https://hongdam.net/invoice/{inv['slug']}/")
 
 

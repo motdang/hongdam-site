@@ -1,7 +1,7 @@
 {
- "pages": 1068,
+ "pages": 1076,
  "by_language": {
-  "en": 296,
+  "en": 304,
   "de": 192,
   "my": 192,
   "th": 196,
@@ -10,11 +10,11 @@
  "by_template": {
   "tools/build_minisites.py": 755,
   "tools/build_shop.py category()": 100,
-  "tools/build_studio.py": 75,
+  "tools/build_studio.py": 82,
   "tools/build_arrange.py": 25,
   "tools/build_arrange.py offer_page()": 25,
-  "tools/build_asknan.py": 20,
-  "docs/for/ (client pages, by hand)": 11,
+  "tools/build_asknan.py": 21,
+  "docs/for/ (client pages, by hand)": 13,
   "tools/pages.py": 6,
   "tools/build_shop.py front()": 5,
   "tools/build_shop.py ask_page() + assets/shop.js": 5,
@@ -24,10 +24,9 @@
   "tools/build_arrange.py software": 5,
   "tools/build_arrange.py work_page()": 5,
   "tools/build_translation.py": 4,
-  "tools/build_invoice.py": 3,
+  "(none)": 2,
   "tools/build_retreat.py": 2,
   "docs/404.html (the swan game, by hand)": 1,
-  "tools/build_agreement.py": 1,
   "tools/build_market.py": 1,
   "tools/build_work.py (data/work.json)": 1,
   "../wholesale-studio tools/package.py --demo-into (the app's demo)": 1,
@@ -39,7 +38,7 @@
   "book": 5,
   "quote": 5
  },
- "sitemap_addresses": 1032,
+ "sitemap_addresses": 1040,
  "redirects": [
   "/services / 301",
   "/services/ / 301",
@@ -48,7 +47,7 @@
   "/zh/software/wholesale-studio/ /software/wholesale-studio/ 302",
   "/de/software/wholesale-studio/ /software/wholesale-studio/ 302"
  ],
- "function_routes": 22,
+ "function_routes": 25,
  "search": {
   "en": {
    "cards": 200,
@@ -71,7 +70,10 @@
    "not_in_search": []
   }
  },
- "problems": [],
+ "problems": [
+  "no template known: /box-window-studio/",
+  "no template known: /box-window/"
+ ],
  "payment": [
   "functions/api/buy/[[path]].js (order, PromptPay slip by SlipOK, PayPal card, Lightning, claims, tracker, team moves)",
   "functions/_shop.js (quote: the total is worked out on the server; half now from ฿10,000 / US$300)",

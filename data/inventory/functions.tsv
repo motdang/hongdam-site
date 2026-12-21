@@ -1,6 +1,8 @@
 route	file	what
+/agreement/*	functions/agreement/[[path]].js	
 /api/agree	functions/api/agree.js	GET    /api/agree?slug=…                     {ok, signed, name, title, at} POST   /api/agree {slug, name, title, agree=yes}   signs the agre
 /api/bots/*	functions/api/bots/[[path]].js	/api/bots — purchases and Shoup prices for hongdam.net/bots (and its copies on GitHub Pages).  GET  /api/bots                       prices n
+/api/box-window/*	functions/api/box-window/[[path]].js	/api/box-window/…  The studio sale. GET  status        {open, paid, price, key}: key is the buyer's link for opening the studio on another d
 /api/buy/*	functions/api/buy/[[path]].js	/api/buy — orders from the Buy button on hongdam.net's service cards.  GET  /api/buy                                               {slip: tr
 /api/contact	functions/api/contact.js	POST /api/contact — relays the order form on hongdam.net/ (and /th/, /translation/), the Ask page and the request form on each job page (/ar
 /api/esim/*	functions/api/esim/[[path]].js	/api/esim — eSIMs sold on the spot on hongdam.net/esim (her ask 2026-10-24: "a way for a user to download a digital sim directly, right on t
@@ -18,6 +20,7 @@ route	file	what
 /api/swan/*	functions/api/swan/[[path]].js	/api/swan — the predictions on hongdam.net/studio/black-swan/ (her ask 2026-10-24: "Give it toys and prediction storage").  POST /api/swan {
 /api/tasks/*	functions/api/tasks/[[path]].js	/api/tasks — the task board for bots and scripts.  GET  /api/tasks[?cat=&src=user|ours|elsewhere]   open tasks POST /api/tasks {title, what,
 /events/	functions/events/index.js	hongdam.net/events — tech and AI events in Chiang Mai and Chiang Rai, rendered on the server from motdang.net/tech/events.json, which motdan
+/invoice/*	functions/invoice/[[path]].js	
 /swan/:id	functions/swan/[id].js	hongdam.net/swan/<id> — one prediction from Black Swan Event? (functions/api/swan/), with its own link preview: the prediction as the title,
 /swan/	functions/swan/index.js	
 /tasks/*	functions/tasks/[[path]].js	hongdam.net/tasks — the task board, rendered on the server so it reads with no script. /tasks                 post, take, answer /tasks/c/:k

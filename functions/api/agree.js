@@ -4,11 +4,11 @@
  * DELETE /api/agree?slug=…   Authorization: Bearer TASKS_ADMIN   undoes a signature made by mistake
  *
  * Agreement pages on hongdam.net/agreement/<slug>/ (tools/build_agreement.py, her ask 2026-11-16). The words and
- * their SHA-256 come from functions/_agreements_data.js, never from the browser. The first signature is stored in
+ * their SHA-256 come from KV (private:data/agreements.json, functions/_private.js), never from the browser. The first signature is stored in
  * agree_sign (migrations/0013_agree.sql) and mailed, with the words signed, to the agreement's own addresses.
  * Binding: TASKS (D1 hongdam-tasks). Mail: RESEND_API_KEY, PAY_MAIL_FROM.
  */
-import { AGREEMENTS } from '../_agreements_data.js'
+import { stored } from '../_private.js'
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
@@ -20,9 +20,10 @@ const read = (db, slug) => db.prepare('SELECT name, title, at FROM agree_sign WH
 const ict = (at) => new Date(at).toLocaleString('en-GB', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'long',
   year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
-export async function handle(request, env, { fetcher = fetch, waitUntil = null, agreements = AGREEMENTS, now = () => new Date() } = {}) {
+export async function handle(request, env, { fetcher = fetch, waitUntil = null, agreements = null, now = () => new Date() } = {}) {
   const db = env.TASKS
-  if (!db) return json({ ok: false, why: 'service' }, 503)
+  if (!agreements) { try { agreements = await stored(env, 'data/agreements.json', 'json') } catch { agreements = null } }
+  if (!db || !agreements) return json({ ok: false, why: 'service' }, 503)
   const url = new URL(request.url)
   if (request.method === 'GET' || request.method === 'DELETE') {
     const slug = url.searchParams.get('slug') || ''
