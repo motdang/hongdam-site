@@ -1,7 +1,7 @@
 {
- "pages": 1077,
+ "pages": 1076,
  "by_language": {
-  "en": 305,
+  "en": 304,
   "de": 192,
   "my": 192,
   "th": 196,
@@ -24,7 +24,7 @@
   "tools/build_arrange.py software": 5,
   "tools/build_arrange.py work_page()": 5,
   "tools/build_translation.py": 4,
-  "(none)": 3,
+  "(none)": 2,
   "tools/build_retreat.py": 2,
   "docs/404.html (the swan game, by hand)": 1,
   "tools/build_market.py": 1,
@@ -45,7 +45,9 @@
   "/th/software/wholesale-studio/ /software/wholesale-studio/ 302",
   "/my/software/wholesale-studio/ /software/wholesale-studio/ 302",
   "/zh/software/wholesale-studio/ /software/wholesale-studio/ 302",
-  "/de/software/wholesale-studio/ /software/wholesale-studio/ 302"
+  "/de/software/wholesale-studio/ /software/wholesale-studio/ 302",
+  "/box-window/duel /box-window/ 301",
+  "/box-window/duel/* /box-window/ 301"
  ],
  "function_routes": 25,
  "search": {
@@ -72,8 +74,7 @@
  },
  "problems": [
   "no template known: /box-window-studio/",
-  "no template known: /box-window/",
-  "no template known: /box-window/duel/"
+  "no template known: /box-window/"
  ],
  "payment": [
   "functions/api/buy/[[path]].js (order, PromptPay slip by SlipOK, PayPal card, Lightning, claims, tracker, team moves)",
