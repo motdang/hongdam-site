@@ -1,4 +1,40 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Box Window GP</title><meta name=theme-color content="#070917"><meta name=description content="You run the pit wall. Eight laps at night in Chiang Mai: pick the tires, time the stops, spend the boosts."><link rel=canonical href="https://hongdam.net/box-window/"><meta property="og:title" content="Box Window GP"><meta property="og:description" content="You run the pit wall. Eight laps at night in Chiang Mai: pick the tires, time the stops, spend the boosts."><meta property="og:type" content="website"><meta property="og:url" content="https://hongdam.net/box-window/"><meta property="og:image" content="https://hongdam.net/og/box-window-gp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pixel-art race cars at night under the title Box Window GP"><meta name="twitter:card" content="summary_large_image">
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Box Window GP • Arcade</title><meta name=theme-color content="#070917"><link rel=canonical href="https://hongdam.net/box-window/"><meta name="description" content="Run the pit wall at Chiang Mai Night GP. Make the calls, manage the tires and challenge a friend."><meta property="og:title" content="Box Window GP — Can you beat my race?"><meta property="og:description" content="Same grid. Same weather. Your strategy. Free racing game."><meta property="og:type" content="website"><meta property="og:url" content="https://hongdam.net/box-window/"><meta property="og:image" content="https://hongdam.net/og/box-window-gp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pixel-art race cars at night under the title Box Window GP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hongdam.net/og/box-window-gp.jpg"><script>
+// Versioned local race challenges. The target in a URL is self-reported, not a server-verified score.
+const bwLinks=(()=>{
+ const root=u=>/^\/box-window\/?$|^\/box-window\/index\.html$/.test(u.pathname)&&/^https?:$/.test(u.protocol)
+ const normalize=u=>{u.pathname='/box-window/';return u}
+ const legacy=/^#(?:gp1-[0-7]-[012]{8}|gpd-\d{5}-[012]|gp2-[0-9a-z]{1,6}-[0-7]-[0-9a-z]{5}|gpd2-\d{5}-[0-9a-z]{5})$/
+ function legacyDuelURL(href){
+  let u=new URL(href)
+  if(!root(u)||!legacy.test(u.hash))return null
+  u.pathname='/box-window/duel/';return u.href
+ }
+ function duelURL(href){
+  let u=new URL(href)
+  if(root(u)){u.pathname='/box-window/duel/';u.hash='';return u.href}
+  if(u.protocol==='file:'&&/\/play\/1-full-game\.html$/.test(u.pathname)){u.pathname=u.pathname.replace(/1-full-game\.html$/,'5-duel/index.html');u.hash='';return u.href}
+  return null
+ }
+ function raceURL(href,seed,place,time){
+  let u=new URL(href)
+  if(!root(u)||!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isInteger(place)||place<1||place>6||time!==null&&(!Number.isFinite(time)||time<=0||time>1000))return null
+  normalize(u)
+  // Keep the user's language choice, not unrelated tracking or stream parameters.
+  let lang=u.searchParams.get('lang');u.search='';if(['en','th','my'].includes(lang))u.searchParams.set('lang',lang)
+  u.hash='bwr1-'+seed.toString(36)+'-'+place+'-'+(time===null?'dnf':Math.round(time*1000).toString(36))
+  return u.href
+ }
+ function challenge(href){
+  let u=new URL(href),m=/^#bwr1-([0-9a-z]{1,7})-([1-6])-([0-9a-z]{1,6}|dnf)$/.exec(u.hash)
+  if(!m)return null
+  let seed=parseInt(m[1],36),place=+m[2],time=m[3]==='dnf'?null:parseInt(m[3],36)/1000
+  return seed<=4294967295&&(time===null||time>0&&time<=1000)?{seed,place,time}:null
+ }
+ return {legacyDuelURL,duelURL,raceURL,challenge}
+})()
+if(typeof module!=='undefined'&&module.exports)module.exports=bwLinks
+else if(typeof location!=='undefined'){let dest=bwLinks.legacyDuelURL(location.href);if(dest)location.replace(dest)}
+</script>
 <style>
 *{box-sizing:border-box}body{background:#070918;color:#f3f4ff;margin:0;font: bold clamp(12px,1.45vw,16px) monospace;display:grid;min-height:100svh;place-items:center}main{width:min(100%,1020px);padding:12px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:6px 0 15px}b{color:#ff6852}strong{color:#64ffda}h1,h2{font:italic 1000 clamp(19px,3vw,34px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:0}h1 i{background:#ff523f;color:#090a19;padding:0 6px;display:inline-block;transform:skew(-10deg)}button{cursor:pointer;touch-action:manipulation;background:#222944;border:1px solid #505978;box-shadow:inset 0 -4px #0004;color:inherit;font:inherit;min-height:38px;padding:8px 12px;border-radius:4px}button:active{transform:translateY(2px)}button:disabled{opacity:.46;cursor:default}button:hover:enabled{filter:brightness(1.15)}.screen{position:relative;border:2px solid #495274;overflow:hidden}canvas{width:100%;display:block;image-rendering:pixelated}.screen:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#09072024 3px 4px);pointer-events:none}.top{position:absolute;top:5%;left:2%;right:2%;display:flex;justify-content:space-between;align-items:start}.tag{background:#090c21e8;padding:6px 9px;letter-spacing:1px}.row{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:5px;margin:6px 0}.row>div,article{background:#151a32;padding:14px;border-top:2px solid #343e62}small,footer{color:#afb9d8;font-size:.8em;letter-spacing:.06em}.num{font-size:clamp(19px,3.5vw,38px);line-height:1.4;white-space:nowrap}.bar{background:#303854;height:10px;position:relative;margin-top:4px}.bar i{display:block;height:100%;background:currentColor}.bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#10132b calc(5% - 2px) 5%)}article{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center;border-color:#ff674f}p{line-height:1.4;margin:6px 0 0;color:#cdd8f4;font-weight:500}#actions{display:flex;gap:6px}#actions button{flex:1;min-height:72px;font-size:1.15em}button em{display:block;font: bold 12px monospace;margin-top:5px}.go{background:#63ffd4;color:#071525;border:0}.hot{background:#ff6049;color:#110c20;border:0}.amber{color:#ffca65}footer{margin:13px 0}#log{color:#b8c5eb;line-height:1.6}#log div{border-bottom:1px solid #293051;padding:5px}#pause[hidden]{display:none}
 @media(max-width:650px){main{padding:7px}article{grid-template-columns:1fr;padding:12px;gap:10px}.row>div{padding:9px 5px}.screen canvas{width:155%;margin-left:-27.5%}.tag{font-size:10px}header button{padding:6px}small,footer{letter-spacing:0}p{font-size:14px}#actions button{min-height:60px;padding:6px}h2{font-size:23px}}
@@ -324,7 +360,7 @@ function topCar(c,paint,x,y,time,wetness){
  if(c.id===0){let b=y-17+sin(time*8);for(let i=0;i<4;i++)r(x-4+i,b+i,9-i*2,1,C)}
 }
 function bend(s,time){
- const frame=min(s.frames.length-1,Math.floor(time*FPS)),cars=window.bwWreck?bwWreck.pose(s.hits,time,s.frames[frame]):s.frames[frame],me=cars[0],target=s.spin>0?cars[s.spin]:me
+ const frame=min(s.frames.length-1,Math.floor(time*FPS)),cars=window.bwWreck?bwWreck.pose(s.hits,time,s.frames[frame]):s.frames[frame],me=cars[s.focus||0],target=s.spin>0?cars[s.spin]:me
  const shake=s.hits.reduce((v,h)=>v+spring(time-h.time,71,9)*3,0),cx=(window.bwWreck?bwWreck.cam(s.hits,time,cars,me,target):me.x+min(28,max(-28,(target.x-me.x)*.48)))-228
  let offset=87-curve(cx+228)*.55+shake;if(window.bwWreck)bwWreck.top={cx,offset}
  const yy=(x,y)=>offset+curve(x)+y
@@ -369,7 +405,7 @@ function bend(s,time){
  g.globalAlpha=(1-age)*clamp(speedOf(c)/70)*(c.scrub>.35?.75:wet*.004)
  r(tx-cx,yy(tx,ty),2+j%3,1+j%2,W)
  }g.globalAlpha=1
- topCar(c,[livery||(s.round===1?'#ffad33':R),'#37d2ff','#d39cff','#8afa75','#ed61b2','#efe7ae'][c.id],x,y,time,wet)
+ topCar(c,race?.full&&race.a?.team?paintFor(c,s.round):[livery||(s.round===1?'#ffad33':R),'#37d2ff','#d39cff','#8afa75','#ed61b2','#efe7ae'][c.id],x,y,time,wet)
  if(c.out)txt(x-7,y-10,'×',Y,11)
  }
  for(let hit of s.hits){let q=time-hit.time;if(q<0||q>.72)continue
@@ -459,7 +495,7 @@ document.onkeydown=e=>{
  if($('lab').open||dlg.open||e.altKey||e.metaKey||e.ctrlKey)return
  let v=({Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2,KeyA:0,KeyS:1,KeyD:2,ArrowLeft:5,ArrowRight:6,KeyP:4,Escape:4,Space:3,Enter:3,NumpadEnter:3,KeyR:7,KeyV:8})[e.code]
  if(v==null)return
- if(e.target.id==='tape'&&v!==4)return;if(e.target.id==='note'||e.target.id==='language')return;if(e.target.tagName==='INPUT'&&v!==4&&v!==3)return
+ if(e.target.id==='tape'&&v!==4)return;if(e.target.id==='note'||e.target.id==='language'||e.target.id==='labChoice'||e.target.id==='rCamera')return;if(e.target.tagName==='INPUT'&&v!==4&&v!==3)return
  if(v===3&&e.target.tagName==='BUTTON'&&(!$('actions').contains(e.target)&&e.target.matches(':focus-visible')||$('actions').contains(e.target)&&e.code==='Enter')){if(e.repeat)e.preventDefault();return}
  if(e.code==='Enter'&&e.target.tagName==='BUTTON'&&mode==='call')return
  e.preventDefault();if(!e.repeat)act(v)
@@ -676,9 +712,9 @@ function directorDraw(cars,i,s,angle,frames,k,hits,focus=0){
   txt(216,174,km(c)+' KM/H',W,10)
   let deg=Math.round(diff(c.a,0)*180/PI)
   txt(312,174,(deg>0?'+':'')+deg+'°',abs(deg)>12?Y:W,10)
- }else if(angle===2)cockpit(cars,i,s,false)
- else if(angle===1)drawMap(cars,i)
- else bend({frames:[cars],hits,round:i,spin:-1},s)
+ }else if(angle===2)cockpit(cars,i,s,false,focus)
+ else if(angle===1)drawMap(cars,i,focus)
+ else bend({frames:[cars],hits,round:i,spin:-1,focus},s)
 }
 function playStint(){
  let a=race,frames=a.tape,k=min(frames.length-1,Math.floor(cursor*30)),q=frames[k],next=frames[k+1]||q
@@ -792,7 +828,7 @@ function diff(a,b){return Math.atan2(sin(a-b),cos(a-b))}
 function curvePower(x){return clamp(abs(sampleRoad(road.bends,x+38))*1.42)}
 function paintFor(c,i){return c.id?paints[c.id]:livery||(i===1?'#ffad33':R)}
 function numFor(c,i){return c.id?numbers[c.id]:i===1?'27':'14'}
-function drawMap(cars,i){
+function drawMap(cars,i,focus=0){
  r(0,0,480,180,'#0d142a')
  for(let j=0;j<480;j+=12)r(j,0,1,180,'#18213b')
  for(let j=0;j<180;j+=12)r(0,j,480,1,'#18213b')
@@ -802,7 +838,7 @@ function drawMap(cars,i){
  let labels=[]
  for(let c of [...cars].reverse()){
  let pt=trace[Math.floor(wrap(c.x))],x=pt.x,y=pt.y+Math.max(-4,Math.min(4,c.y*.16)),col=paintFor(c,i)
- if(!c.id)disc(x,y,6,C)
+ if(c.id===focus)disc(x,y,6,C)
  disc(x,y,4,K);disc(x,y,3,c.out?B:col)
  let yy=y-15
  while(labels.some(([a,b])=>abs(x-a)<19&&abs(yy-b)<11))yy+=12
@@ -810,7 +846,7 @@ function drawMap(cars,i){
  labels.push([x,yy]);link(x,y,x,yy+3,1,col);r(x-7,yy-5,15,10,K);txt(x-5,yy+3,c.out?'×':numFor(c,i),col,8)
  }
  let rank=cars.slice().sort((a,b)=>(+a.out)-(+b.out)||b.x-a.x)
- for(let [k,c] of rank.entries()){let x=102+46*k;r(x,155,42,19,c.id?K:'#23514e');txt(x+3,167,c.out?'×':'P'+(k+1),W,8);txt(x+21,167,numFor(c,i),paintFor(c,i),10)}
+ for(let [k,c] of rank.entries()){let x=102+46*k;r(x,155,42,19,c.id!==focus?K:'#23514e');txt(x+3,167,c.out?'×':'P'+(k+1),W,8);txt(x+21,167,numFor(c,i),paintFor(c,i),10)}
 }
 // A continuous, periodic horizon anchored to compass direction.
 const horizon=(()=>{
@@ -843,13 +879,13 @@ const horizon=(()=>{
  g=old;return pic
 })()
 const asphalt=ctx.createImageData(480,128),pixels=new Uint32Array(asphalt.data.buffer)
-function cockpit(cars,i,clock,inBox){
- let me=cars[0],x=me.x,yaw=me.a,cs=cos(yaw),sn=sin(yaw),v=speedOf(me),vel=clamp(v/185)
+function cockpit(cars,i,clock,inBox,focus=0){
+ let me=cars[focus],x=me.x,yaw=me.a,cs=cos(yaw),sn=sin(yaw),v=speedOf(me),vel=clamp(v/185)
  let lane=!!(clip&&!clip.pit)||mode==='race'||mode==='track'||(!inBox&&replaying()&&cursor>=(mode==='ready'?2.22:release)+CUT)
  let wetness=mode==='ready'?73:wet
  let incidents=mode==='race'||clip&&!clip.pit?race.hits:lane?(mode==='ready'?showreel:scene)?.hits||[]:[]
  let strike=0
- for(let h of incidents)if(h.ids.includes(0))strike+=spring(clock-h.time,46,8)*min(6,h.strength*.23)
+ for(let h of incidents)if(h.ids.includes(me.id))strike+=spring(clock-h.time,46,8)*min(6,h.strength*.23)
  let steer=lane?diff(turn(x+57),turn(x-5)):0
  let hdg=(lane?turn(x):0)+yaw,lean=bound(-steer*.031+strike*.006,-.055,.055)
  let pitch=(me.braking||0)*-4+bound((me.force||0)*.045,-1,2)+strike+vel*(.42*sin(x*.18)+.39*cos(x*.31))+(window.bwWreck?bwWreck.nod(me):0),rise=window.bwWreck?bwWreck.rise(me):0
@@ -900,7 +936,7 @@ function cockpit(cars,i,clock,inBox){
  let p=project(d,sign*42);if(!p||p[0]<-155||p[0]>635)continue
  objects.push({p,j,sign,d})
  }}
- for(let c of cars.slice(1)){let p=project(c.x-x,c.y);if(p)objects.push({p,c})}
+ for(let c of cars.filter(c=>c!==me)){let p=project(c.x-x,c.y);if(p)objects.push({p,c})}
  let mist=0
  for(let obj of objects.sort((a,b)=>b.p[3]-a.p[3])){
  let [px,py,b,z]=obj.p,c=obj.c
@@ -949,7 +985,7 @@ function cockpit(cars,i,clock,inBox){
  // Debris leaves the impact with forward momentum, falling and bouncing.
  for(let h of incidents){
  let q=clock-h.time;if(q<0||q>1.6)continue
- if(h.ids.includes(0)){
+ if(h.ids.includes(me.id)){
  let side=Math.sign(h.y-me.y)||1,scale=clamp(h.strength/20)
  for(let j=0;j<44;j++){
  let life=.16+.6*noise(39+j),age=q/life
@@ -987,7 +1023,7 @@ function cockpit(cars,i,clock,inBox){
  for(let j=0;j<3;j++)r(240+s*78+s*(j*4+Math.floor(x/10)%4),82+j,1,2,Y)
  link(240+s*71,91,240+s*63,124,2,K)
  r(240+s*78-18,89,36,1,paintFor(me,i))
- for(let c of cars.slice(1))if(c.x<x&&x-c.x<150&&Math.sign(c.y-me.y)===s){
+ for(let c of cars.filter(c=>c!==me))if(c.x<x&&x-c.x<150&&Math.sign(c.y-me.y)===s){
  let z=clamp(1-(x-c.x)/150);r(240+s*78-3-4*z,83,6+Math.round(z*8),2+Math.round(3*z),paintFor(c,i))}
  }
  r(237,0,6,123,K);r(237,21,1,88,'#414155');r(88,19,304,5,K);r(0,146,480,35,K)
@@ -2567,7 +2603,7 @@ function frame(){
  else if(mode==='exit'){kmh=10+150*clampA(t/1.3);g=.24;bright=2200;skid=errorSize*.07}
  else if(mode==='track'){let c=scene?.final&&t>=(scene.at??9)&&scene.spin===0;kmh=c?70:cautious?140:176;g=.2*hush;bright=1700;skid=(.02+.11*(scene?.risk||0))*hush;let q=scene?.frames[Math.min(scene.frames.length-1,Math.floor(t*FPS))]?.[0];if(q&&(q.spin||q.hit)){kmh=km(q);skid=0;g=q.spin?.09:.15;bright=520+6*kmh}}
  else if(racing){
-  let me=race.cars[0],burn=t<race.until;kmh=km(me);g=.2;bright=race.drive===0||burn?3000:race.drive===2?700:1500
+  let me=race.cars[race.focus||0],burn=t<race.until;kmh=km(me);g=.2;bright=race.drive===0||burn?3000:race.drive===2?700:1500
   if(race.flat)g*=.4+.6*(Math.sin(clock*70)>0)
   skid=.045*errorSize+.12*clampA(me.slip||0)+.05*curvePower(me.x);squeal=clampA((race.temp-100)/10)*.5;blow=burn?.12:0
   let worn=window.bwTire?.over()||0;if(worn)skid+=(.05+.13*(Math.sin(clock*46)>0))*(.4+.6*worn) // worn tires flutter
@@ -2624,7 +2660,7 @@ setInterval(()=>{
  let now=a.currentTime;if(nextAt<now-.3)nextAt=now+.05
  while(nextAt<now+.16){
   let racing=mode==='race'&&race&&race.cars,m=mode==='ready'?1:moodOf(),at=nextAt-now,ch=CH[m]
-  let left=racing?(race.end-race.cars[0].x)/(race.end-race.start):1,fast=racing&&left<.28
+  let left=racing?(race.end-race.cars[race.focus||0].x)/(race.end-race.start):1,fast=racing&&left<.28
   let bpm=mode==='ready'?82:racing?(fast?138:126):mode==='report'||mode==='end'?92:104,s16=60/bpm/4
   let quiet=mode==='track'||mode==='stop'
   if(step%16===0)for(let f of ch)pad(f,at,s16*16.5,quiet?.03:.045)
@@ -3278,7 +3314,7 @@ const solo0=solo;solo=()=>{if(beginner||first){solo0();return}bwBrief('pro',()=>
 // Sound starts on the first touch (browsers keep it silent until then).
 const wake=()=>{try{audio??=new AudioContext();audio.resume()}catch{}}
 addEventListener('pointerdown',wake,{once:true,capture:true});addEventListener('keydown',wake,{once:true,capture:true})
-if(!seen())setTimeout(startFirst,60)
+if(!window.bwPreferTeam&&!seen()&&!(typeof bwLinks!=='undefined'&&(bwLinks.challenge(location.href)||/[?#&](?:full|team)\b/.test(location.search+location.hash))))setTimeout(startFirst,60)
 window.bwFirst={start:startFirst,ask,active:()=>first,reset(){try{localStorage.removeItem('bwSeen')}catch{}}}
 })()
 </script>
@@ -3856,6 +3892,7 @@ send=()=>{
 // the safety car, boost for a car within one second and none in the wet.
 // Bent for play: 8 laps, 6 cars, one rain tire, rain and safety cars more often than in life.
 const bwCoreMake=function(){
+const VERSION="bw-full-r1",TEAM_VERSION="bw-team-r2",DT=1/60
 const N={
  laps:8,lap:16,gridGap:.45,
  // tire: [seconds a lap against new softs, wear a lap]
@@ -3930,7 +3967,7 @@ const wearRate=(k,w)=>N[KEY[k]][1]*(k===RAIN?1+N.rainDry*(1-w)*(1-w):1-.35*w)
 // How likely a spin is: slides per lap. Dead rubber and slicks on water do it; pushing doubles it.
 // Over a lap the chance is 1 - e^-r.
 const slip=(k,u,w,m)=>[2.2,1,.3][m]*(.014+.11*cl((u-N.edge)/(1-N.edge),0,1.6)+(k===RAIN?.02*w:.45*cl((w-.2)/.8)))
-const odds=(c,w,m)=>1-Math.exp(-slip(c.tire,c.u,w,m))
+const odds=(c,w,m)=>1-Math.exp(-slip(c.tire,c.u,w,m)*(c.d.risk||1))
 
 // ---------- rivals ----------
 // Nok likes rain, Richter gambles late and is hard to pass, Bee runs soft and pushes, the rest are steady.
@@ -3941,18 +3978,46 @@ const DRIVER=[null,
  {base:.06,wet:0,nerve:.5,aggr:.4,hold:.05},
  {base:.10,wet:0,nerve:.45,aggr:.4,hold:.05}]
 
+const own=(a,c)=>c.id===0||(a.team&&c.id===5)
+const driver=(team,id)=>team&&id===0?{base:-.14,wet:.10,nerve:.6,aggr:.7,hold:0,wear:1.12,risk:1.12,hands:.65}:team&&id===5?{base:.10,wet:-.25,nerve:.7,aggr:.45,hold:0,wear:.82,risk:.82,hands:.85}:DRIVER[id]||{base:N.you,wet:0,nerve:.5,aggr:.5,hold:0}
+const POINTS=[10,6,4,3,2,1]
+function teamTable(a){
+ let row=order(a)
+ return [[0,5],[1,3],[2,4]].map((ids,i)=>({i,ids,points:ids.reduce((n,id)=>n+(a.cars[id].out?0:POINTS[row.findIndex(c=>c.id===id)]),0),best:Math.min(...ids.map(id=>a.cars[id].out?7:row.findIndex(c=>c.id===id)+1))})).sort((p,q)=>q.points-p.points||p.best-q.best||p.i-q.i)
+}
+const teamRank=a=>teamTable(a).findIndex(q=>q.i===0)+1
+function yieldable(a,c){let o=a.cars[c.id===0?5:0];return a.team&&own(a,c)&&!a.scOn&&!c.pit&&!c.done&&!c.slide&&!c.boost&&!o.pit&&!o.done&&!o.slide&&ahead(a,o)===c&&gapTo(a,o,c)<1.25&&!(c.yieldUntil>a.T)}
+function advice(a,c){
+ if(c.done||c.pit||c.next!=null)return null
+ let l=lapOf(c),left=N.laps-l,w=wetAt(a.sky,l),o=a.cars[c.id===0?5:0],k=null,why=''
+ if(left<1.03)return null
+ if(c.tire!==RAIN&&w>.3){k=RAIN;why='Rain grip'}
+ else if(c.tire===RAIN&&w<.18&&l>a.sky.at+a.sky.dur){k=left>3.4?HARD:SOFT;why='Drying track'}
+ else if(!legal(c)&&left<2.1){k=c.used[SOFT]?HARD:SOFT;why='Tire rule'}
+ else if(c.u>.82){k=!legal(c)?(c.used[SOFT]?HARD:SOFT):left>3.4?HARD:SOFT;why='Worn tires'}
+ else if(a.scOn&&!legal(c)&&left>2){k=c.used[SOFT]?HARD:SOFT;why='Safety car'}
+ if(k==null)return null
+ let conflict=!o.done&&(o.pit?.stage===1||o.pit?.stage===3||o.next!=null&&Math.abs(o.x-c.x)*N.lap<3)
+ return {tire:k,why,conflict,lap:nextLine(c)}
+}
 function make(seed,o={}){
  let q=rng(seed),s=sky(rng(seed^0x51f15e)),grid=[1,2,3,4,5],you=2+Math.floor(q()*3) // you start 3rd, 4th or 5th
  for(let i=4;i>0;i--){let j=Math.floor(q()*(i+1));[grid[i],grid[j]]=[grid[j],grid[i]]}
- grid.sort((a,b)=>DRIVER[a].base+q()*.22-DRIVER[b].base-q()*.22);grid.splice(you,0,0)
+ // Draw every grid score once: never consume random numbers inside a sort comparator.
+ // That made order and subsequent random draws depend on the browser's sorting algorithm.
+ let scores=Object.fromEntries(grid.map(id=>[id,DRIVER[id].base+q()*.22]))
+ grid.sort((a,b)=>scores[a]-scores[b]||a-b);grid.splice(you,0,0)
  let sc=q()<.42?{at:1.6+q()*4.9,len:1.25,q:rng(seed^0x2c1b)}:null
- let a={seed,T:0,sky:s,sc,scOn:false,over:false,flag:[],cars:[],log:[],events:[],rec:[],lead:0,calls:o.calls||null,ci:0}
+ let a={seed,T:0,start:o.start??SOFT,team:!!o.team,crewOwner:null,sky:s,sc,scOn:false,over:false,flag:[],cars:[],log:[],events:[],rec:[],lead:0,calls:o.calls||null,ci:0}
  for(let id=0;id<6;id++){
-  let r=rng(seed*31+id*977),p=grid.indexOf(id),d=DRIVER[id]||{base:N.you,wet:0,nerve:.5,aggr:.5,hold:0},first=id?(r()<.5+.35*(d.aggr-.5)?SOFT:HARD):SOFT
+  let r=rng(seed*31+id*977),p=grid.indexOf(id),d=driver(a.team,id),first=id?(r()<.5+.35*(d.aggr-.5)?SOFT:HARD):SOFT
   a.cars.push({id,d,r,x:-p*N.gridGap/N.lap,p,tire:first,u:0,used:[first===SOFT,first===HARD,false],mode:id?1:1,next:null,pit:null,stops:[],fill:1,boost:0,pen:0,held:0,
    form:id?(r()-.5)*.16:0,plan:first===SOFT?2.2+r()*1.9:3.7+r()*2,then:first===SOFT?HARD:SOFT,lag:.15+r()*.75*(1.2-d.nerve),gamble:r(),think:0,done:0,total:0,shape:0,sr:rng(seed*71+id*13+9)});let c=a.cars[id];c.z=-Math.log(1-c.sr())
  }
  if(o.start!=null)a.cars[0].tire=o.start,a.cars[0].used=[o.start===0,o.start===1,o.start===2]
+ if(a.team){let c=a.cars[5],k=a.start===HARD?SOFT:HARD;c.tire=k;c.used=[k===SOFT,k===HARD,false];c.plan=k===SOFT?3:5;c.then=k===SOFT?HARD:SOFT}
+ for(let c of a.cars){c.startTire=c.tire;c.queueSeconds=0}
+ if(o.inspect){a.audit=[];a.callTrace=[]}
  a.bel=a.mine=belief(s,0);a.belAt=a.mineAt=0
  return a
 }
@@ -3961,7 +4026,7 @@ const legal=c=>c.used[RAIN]||c.used[SOFT]&&c.used[HARD]
 const order=a=>a.cars.slice().sort((p,q)=>(q.done?1e6-q.total:q.x)-(p.done?1e6-p.total:p.x))
 const place=(a,id=0)=>order(a).findIndex(c=>c.id===id)+1
 // The time a car would lose for a stop called now.
-const pitLoss=a=>a.scOn?1.95:N.lane+N.box
+const pitLoss=(a,c=a.cars[0])=>(a.scOn?1.95:N.lane+N.box)+(a.team&&own(a,c)&&a.crewOwner!=null&&a.crewOwner!==c.id?Math.max(0,(a.cars[a.crewOwner].pit?.ready||0)-(a.cars[a.crewOwner].pit?.t||0))+.8:0)
 
 // The rest of the race for one car alone on the road, for a list of stops [[lap,tire],...].
 function solo(a,c,stops,wetFn,opt={}){
@@ -4028,22 +4093,22 @@ function settle(a,key,plans,sums,n){
  let b=0;for(let i=1;i<sums.length;i++)if(sums[i]>sums[b]&&sums[i]>sums[0]+Math.max(.03,.6/Math.sqrt(n))*n)b=i
  a.counted={key,n,plan:plans[b]};a.plan=plans[b];return true
 }
-const snap=a=>({T:a.T,seed:a.seed,sky:a.sky,mine:{p:a.mine.p,bins:Array.from(a.mine.bins)},sc:a.sc&&(a.sc.due||a.sc.gone)?{...a.sc,q:0}:null,scOn:a.scOn,plan:a.plan?{...a.plan,sc:a.scOn}:null,led:a.cars.reduce((m,c)=>Math.max(m,c.x),0),fl:a.fl||null,
+const snap=a=>({T:a.T,seed:a.seed,team:a.team,crewOwner:a.crewOwner,sky:a.sky,mine:{p:a.mine.p,bins:Array.from(a.mine.bins)},sc:a.sc&&(a.sc.due||a.sc.gone)?{...a.sc,q:0}:null,scOn:a.scOn,plan:a.plan?{...a.plan,sc:a.scOn}:null,led:a.cars.reduce((m,c)=>Math.max(m,c.x),0),fl:a.fl||null,
  cars:a.cars.map(c=>({...c,d:0,r:0,sr:0,used:c.used.slice(),stops:c.stops.slice(),pit:c.pit&&{...c.pit},slide:c.slide&&{...c.slide},aim:null}))})
 function runFrom(s,seed,h=.1){
- let q=rng(seed),l=lapOf(s.cars[0]),sky=s.sky
+ let q=rng(seed),l=s.team?Math.max(lapOf(s.cars[0]),lapOf(s.cars[5])):lapOf(s.cars[0]),sky=s.sky
  if(raining(sky,l)){let since=l-sky.at;sky={...sky,dur:since+q()*Math.max(.3,4.3-since)}}
  else if(!rained(sky,l)){let u=q(),at=null;for(let b=0;b<BINS;b++){u-=s.mine.bins[b];if(u<0){at=b*BIN+.05;break}}
   sky={...sky,comes:at!=null,at:at??3+q()*3,dur:1.1+q()*3.2,size:.62+q()*.38,w:sky.w.map(()=>gauss(q)),w2:sky.w2.map(()=>gauss(q))}}
  let sc=s.sc&&{...s.sc,q},rem=cl((6.5-s.led)/4.9);if(!sc&&q()<.42*rem/(.58+.42*rem)){let from=Math.max(1.6,s.led);sc={at:from+q()*(6.5-from),len:1.25,q}}
- let a={seed,T:s.T,sky,sc,scOn:s.scOn,over:false,flag:[],log:[],events:[],rec:[],lead:0,calls:null,ci:0,robot:true,auto:l+.7,plan:s.plan&&{...s.plan},quiet:true,fl:s.fl}
- a.cars=s.cars.map(c=>{let o={...c,d:DRIVER[c.id]||{base:N.you,wet:0,nerve:.5,aggr:.5,hold:0},used:c.used.slice(),stops:c.stops.slice(),pit:c.pit&&{...c.pit},slide:c.slide&&{...c.slide,ok:q()<.6}}
+ let a={seed,T:s.T,team:!!s.team,crewOwner:s.crewOwner??null,sky,sc,scOn:s.scOn,over:false,flag:[],log:[],events:[],rec:[],lead:0,calls:null,ci:0,robot:true,auto:l+.7,plan:s.plan&&{...s.plan},quiet:true,fl:s.fl}
+ a.cars=s.cars.map(c=>{let o={...c,d:driver(s.team,c.id),used:c.used.slice(),stops:c.stops.slice(),pit:c.pit&&{...c.pit},slide:c.slide&&{...c.slide,ok:q()<.6}}
   o.r=rng(seed*31+c.id*977+1);o.sr=rng(seed*71+c.id*13+5);o.z=-Math.log(1-o.sr())
-  if(c.id){o.plan+=gauss(q)*.5;o.form+=gauss(q)*.1;if(!c.gambled)o.gamble=q();o.lag*=.7+.6*q()}else{o.lag=.3;o.form+=gauss(q)*.16;if(o.pit)o.pit.auto=Math.min(.25,o.pit.auto??.25)}
+  if(!own(a,c)){o.plan+=gauss(q)*.5;o.form+=gauss(q)*.1;if(!c.gambled)o.gamble=q();o.lag*=.7+.6*q()}else{o.lag=.3;o.form+=gauss(q)*.16;if(o.pit)o.pit.auto=Math.min(.25,o.pit.auto??.25)}
   return o})
  a.bel=a.mine=belief(sky,s.led);a.belAt=a.mineAt=-1
  let g=0;while(!a.over&&g++<4000)step(a,h)
- return {p:place(a),t:a.cars[0].total}
+ return a.team?{p:teamRank(a),t:teamTable(a).find(q=>q.i===0).points}:{p:place(a),t:a.cars[0].total}
 }
 // The same race for another crew: same weather, same safety car, their own hands and nerves.
 function rerun(seed,k,h=.1){
@@ -4085,15 +4150,45 @@ function crew(a,tries=TRIES){
  }
  let f=a.plan?.first;return f&&f[0]>=n0&&a.plan.stops===c.stops.length?{lap:f[0],tire:f[1]}:null
 }
-const EV=(a,k,o={})=>a.events.push({T:a.T,k,...o})
-function command(a,v,arg){a.log.push([a.T,v,arg]);run(a,v,arg)}
-function run(a,v,arg){
- let c=a.cars[0]
- if(v==='box'&&!c.pit&&!c.done)c.next=arg
+// Diagnostics never consume RNG or alter the authoritative event/log schema.
+function condition(a,c){
+ let l=lapOf(c),w=wetAt(a.sky,l),b=ahead(a,c)
+ return {x:c.x,tire:c.tire,wear:c.u,wet:w,mode:c.mode,odds:odds(c,w,c.mode),gap:b?gapTo(a,c,b):null,ahead:b?b.id:null,crew:a.crewOwner,pen:c.pen,stage:c.pit?.stage??null,done:!!c.done,sc:a.scOn}
+}
+function EV(a,k,o={}){
+ let e={T:a.T,k,...o};a.events.push(e)
+ if(a.audit&&['slide','spun','saved','crash','pit','queue','unqueued','cut','served','flag','yield','sc','green'].includes(k)){
+  let c=a.cars[o.id??0]
+  a.audit.push({...e,...(c?condition(a,c):{}),requestedTire:o.tire,lap:o.lap??Math.min(N.laps,Math.max(1,Math.floor(c?.x||0)+1))})
+ }
+}
+const commandState=(c,v)=>v==='box'?c.next:v==='mode'?c.mode:v==='boost'?c.boost:v==='catch'?c.slide?.stage:v==='go'?c.pit?.stage:v==='yield'?c.yieldUntil:null
+function command(a,v,arg=null,id=0){if(!a.team)id=0;else if(id!==0&&id!==5)return
+ a.log.push(a.team?[a.T,v,arg,id]:[a.T,v,arg])
+ let c=a.cars[id],before=a.callTrace?commandState(c,v):null,x=c.x
+ run(a,v,arg,id)
+ if(a.callTrace)a.callTrace.push({index:a.log.length-1,T:a.T,v,arg,id,x,changed:before!==commandState(c,v)})
+}
+function release(a,c,p,lag){p.stage=2;p.t=0;p.lag=lag;if(a.team&&own(a,c))a.crewOwner=null}
+function service(a,c,p){
+ if(a.team&&own(a,c)){
+  if(a.crewOwner!==null){p.stage=3;p.t=0;EV(a,'queue',{id:c.id});return}
+  a.crewOwner=c.id
+  if(p.stage===3){c.queueSeconds+=p.t;EV(a,'unqueued',{id:c.id,s:p.t})}
+ }
+ p.stage=1;p.t=0;let old=c.tire;c.tire=p.tire;c.u=0;c.used[p.tire]=true
+ if(c.pen){p.ready+=c.pen;p.cross+=c.pen;p.served=c.pen;EV(a,'served',{id:c.id,s:c.pen});c.pen=0}
+ c.stops.push({lap:Math.round(c.x),x:c.x,from:old,to:p.tire})
+}
+function run(a,v,arg,id){
+ let c=a.cars[id]
+ if(c.done&&a.team)return
+ if(v==='yield'&&yieldable(a,c)){c.yieldUntil=a.T+3.2;EV(a,'yield',{id:c.id})}
+ else if(v==='box'&&!c.pit&&!c.done)c.next=arg
  else if(v==='mode')c.mode=arg
- else if(v==='boost'){if(canBoost(a,c)){let b=ahead(a,c),k=charges(a,c,b)||1;c.aim=b&&gapTo(a,c,b)<1?{id:b.id}:null;c.boost=N.kickFor*k;c.fill-=k;EV(a,'boost',{id:0,n:k})}}
- else if(v==='catch'){let z=c.slide;if(z&&!z.stage){z.stage=2;z.t=0;z.lose=.3+arg*.7;EV(a,'saved',{id:0,rt:arg})}}
- else if(v==='go'&&c.pit&&c.pit.stage===1&&c.pit.t>=c.pit.ready){let p=c.pit;p.lag=p.t-p.ready;if(Math.abs(p.t-p.cross)<.42){c.pen+=N.unsafe;EV(a,'cut')}p.stage=2;p.t=0}
+ else if(v==='boost'){if(canBoost(a,c)){let b=ahead(a,c),k=charges(a,c,b)||1;c.aim=b&&gapTo(a,c,b)<1?{id:b.id}:null;c.boost=N.kickFor*k;c.fill-=k;EV(a,'boost',{id:c.id,n:k})}}
+ else if(v==='catch'){let z=c.slide;if(z&&!z.stage){z.stage=2;z.t=0;z.lose=.3+arg*.7;EV(a,'saved',{id:c.id,rt:arg})}}
+ else if(v==='go'&&c.pit&&c.pit.stage===1&&c.pit.t>=c.pit.ready){let p=c.pit;p.lag=p.t-p.ready;if(Math.abs(p.t-p.cross)<.42){c.pen+=N.unsafe;EV(a,'cut',a.team?{id:c.id}:{})}release(a,c,p,p.lag)}
 }
 const canBoost=(a,c)=>c.fill>=1&&!c.boost&&!c.slide&&!a.scOn&&!c.pit&&!c.done&&wetAt(a.sky,lapOf(c))<.3
 const ahead=(a,c)=>{let b=null;for(let o of a.cars)if(o!==c&&!o.pit&&!o.done&&o.x>c.x&&(!b||o.x<b.x))b=o;return b}
@@ -4125,13 +4220,15 @@ function crash(a,led){
  sc.due=a.T+1.7;EV(a,'crash',{id:c.id,why,by:b?b.id:null})
 }
 
-function step(a,h){
+function step(a,h=DT){
  if(a.over)return
+ // A recorded command was issued at the previous boundary, before the next clock tick.
+ // Replaying it after advancing the clock used to move inputs onto a different tick.
+ while(a.calls&&a.ci<a.calls.length&&a.calls[a.ci][0]<=a.T+1e-9){let [,v,g,id=0]=a.calls[a.ci++];command(a,v,g,id)}
  a.T+=h
- while(a.calls&&a.ci<a.calls.length&&a.calls[a.ci][0]<=a.T+1e-9){let [,v,g]=a.calls[a.ci++];run(a,v,g)}
  let led=a.cars.reduce((p,c)=>Math.max(p,c.x),0)
  if(Math.floor(led*10)!==a.belAt){a.belAt=Math.floor(led*10);a.bel=belief(a.sky,led)}
- let mine=Math.floor(lapOf(a.cars[0])*10);if(mine!==a.mineAt){a.mineAt=mine;a.mine=belief(a.sky,lapOf(a.cars[0]))}
+ let ml=a.team?Math.max(lapOf(a.cars[0]),lapOf(a.cars[5])):lapOf(a.cars[0]),mine=Math.floor(ml*10);if(mine!==a.mineAt){a.mineAt=mine;a.mine=belief(a.sky,ml)}
  if(a.sc&&!a.sc.due&&led>=a.sc.at)crash(a,led)
  if(a.sc?.next&&a.T>=a.sc.next.T){let c=a.cars[a.sc.next.id];a.sc.next=null;if(!c.pit&&!c.done){c.out={T:a.T,x:c.x,side:c.id%2?1:-1,why:'',by:null,line:false};c.done=1;c.boost=0;EV(a,'crash',{id:c.id,why:''})}}
  if(a.sc?.due&&!a.scOn&&!a.sc.gone&&a.T>=a.sc.due){a.scOn=true;a.sc.from=led;EV(a,'sc')}
@@ -4142,23 +4239,22 @@ function step(a,h){
   let c=row[i];if(c.done)continue
   let l=lapOf(c),w=wetAt(a.sky,l)
   c.wetFor=w>.3?(c.wetFor||0)+h/N.lap:0;c.dryFor=w<.24?(c.dryFor||0)+h/N.lap:0
-  if(c.id||a.auto&&l>a.auto){                                                                // rivals pace themselves
+  if(!own(a,c)||a.auto&&l>a.auto){                                                                // rivals pace themselves
    let left=N.laps-l,toStop=legal(c)?left:Math.max(.2,c.plan-l),life=(1-c.u)/wearRate(c.tire,w)
    c.mode=c.tire===RAIN?1:life>toStop*1.5+.4&&c.d.aggr>.45?0:life<toStop*.85?2:1
   }
   // ---- in the pits ----
   if(c.pit){
    let p=c.pit,w0=c.x;p.t+=h
-   if(p.stage===0){c.x+=h/N.lap*.25;if(p.t>=p.inTime){p.stage=1;p.t=0;let old=c.tire;c.tire=p.tire;c.u=0;c.used[p.tire]=true
-     if(c.pen){p.ready+=c.pen;p.cross+=c.pen;p.served=c.pen;EV(a,'served',{id:c.id,s:c.pen});c.pen=0}
-     c.stops.push({lap:Math.round(c.x),x:c.x,from:old,to:p.tire})}}
-   else if(p.stage===1){if(p.auto!=null&&p.t>=p.ready+p.auto){p.stage=2;p.t=0;p.lag=p.auto;if(!c.id)EV(a,'crew')}}
-   else{c.x+=h/N.lap*.4;if(p.t>=p.outTime){c.pit=null;c.fresh=a.T;if(!c.id)EV(a,'out',{p:place(a),lag:p.lag})}}
+   if(p.stage===0){c.x+=h/N.lap*.25;if(p.t>=p.inTime)service(a,c,p)}
+   else if(p.stage===3){if(a.crewOwner===null)service(a,c,p)}
+   else if(p.stage===1){if(p.auto!=null&&p.t>=p.ready+p.auto&&(!a.team||!own(a,c)||Math.abs(p.t-p.cross)>=.42)){release(a,c,p,p.auto);if(own(a,c))EV(a,'crew',a.team?{id:c.id}:{})}}
+   else{c.x+=h/N.lap*.4;if(p.t>=p.outTime){c.pit=null;c.fresh=a.T;if(own(a,c))EV(a,'out',{p:place(a,c.id),lag:p.lag,...(a.team?{id:c.id}:{})})}}
    line(a,c,w0);continue
   }
   // ---- on the road ----
   let base=N.lap+c.d.base+c.form+tireTime(c.tire,c.u,w)+c.d.wet*w,m=[N.push,[0,1],N.save][c.mode]
-  base+=m[0]
+  base+=m[0];if(c.yieldUntil>a.T&&!a.scOn)base+=4
   let b=ahead(a,c),gap=b?gapTo(a,c,b):99
   if(gap<.9&&!a.scOn&&!c.boost)base+=N.dirty*(1-gap/.9)
   let v=1/base
@@ -4166,18 +4262,18 @@ function step(a,h){
   if(c.boost>0){c.boost=Math.max(0,c.boost-h);v*=1+N.kick}
   if(c.stun>0){c.stun-=h;v*=.4}
   // ---- a slide: caught in time it costs tenths, otherwise the car goes round ----
-  if(!c.slide&&!a.scOn&&l>.15){c.z-=slip(c.tire,c.u,w,c.mode)*(c.boost?1.3:1)*v*h
-   if(c.z<0){c.z=-Math.log(1-c.sr());c.slide={T:a.T,t:0,stage:0,side:c.sr()<.5?1:-1,ok:c.sr()<(c.id?N.hands:.6)};c.boost=0;c.aim=null;EV(a,'slide',{id:c.id,odds:odds(c,w,c.mode)})}}
+  if(!c.slide&&!a.scOn&&l>.15){c.z-=slip(c.tire,c.u,w,c.mode)*(c.d.risk||1)*(c.boost?1.3:1)*v*h
+   if(c.z<0){c.z=-Math.log(1-c.sr());c.slide={T:a.T,t:0,stage:0,side:c.sr()<.5?1:-1,ok:c.sr()<(c.d.hands|| (c.id?N.hands:.6))};c.boost=0;c.aim=null;EV(a,'slide',{id:c.id,odds:odds(c,w,c.mode)})}}
   if(c.slide){let z=c.slide;z.t+=h
-   if(!z.stage){v*=.8;if((c.id||a.robot)&&z.ok&&z.t>.12){z.stage=2;z.t=0;z.lose=.55;EV(a,'saved',{id:c.id,rt:.35})}else if(z.t>=N.catch){z.stage=1;z.t=0;c.u+=.08;EV(a,'spun',{id:c.id})}}
+   if(!z.stage){v*=.8;if((!own(a,c)||a.robot||a.team)&&z.ok&&z.t>(a.team&&own(a,c)?.18:.12)){z.stage=2;z.t=0;z.lose=.55;EV(a,'saved',{id:c.id,rt:.35})}else if(z.t>=N.catch){z.stage=1;z.t=0;c.u+=.08;EV(a,'spun',{id:c.id})}}
    else if(z.stage===2){v*=.72;if(z.t>z.lose)c.slide=null}
    else{v*=z.t<1.5?.1:.1+.9*(z.t-1.5)/.9;if(z.t>2.4)c.slide=null}
   }
   let nx=c.x+v*h,was0=c.x
   if(b&&!a.scOn){
    // Held behind unless clearly faster or on boost. In the wet it is easier to go another way.
-   let bb=N.lap+b.d.base+b.form+tireTime(b.tire,b.u,wetAt(a.sky,lapOf(b)))+b.d.wet*w+[N.push,[0,1],N.save][b.mode][0],adv=bb-base+N.dirty*(gap<.9?1-gap/.9:0)
-   let need=(b.slide?.stage===1||b.stun>0?-99:0)+N.pass+b.d.hold+(a.T<(c.lock||0)&&c.by===b.id?9:0),lim=b.x-N.air/N.lap
+   let bb=N.lap+b.d.base+b.form+(b.yieldUntil>a.T&&!a.scOn?4:0)+tireTime(b.tire,b.u,wetAt(a.sky,lapOf(b)))+b.d.wet*w+[N.push,[0,1],N.save][b.mode][0],adv=bb-base+N.dirty*(gap<.9?1-gap/.9:0)
+   let need=(b.slide?.stage===1||b.stun>0?-99:0)+N.pass+b.d.hold+(a.T<(c.lock||0)&&c.by===b.id&&!(a.team&&own(a,c)&&own(a,b)&&b.yieldUntil>a.T)?9:0),lim=b.x-N.air/N.lap
    if(nx>lim&&!c.boost&&adv<need){nx=Math.max(c.x,Math.min(c.x+.85*h/bb,b.x-1e-5),Math.min(nx,lim));c.held+=h}
   }
   if(b&&a.scOn&&nx>b.x-N.scGap*.8/N.lap)nx=Math.max(c.x,b.x-N.scGap*.8/N.lap)
@@ -4185,18 +4281,18 @@ function step(a,h){
   let was=c.x;c.x=nx
   // A boost that ran out behind the car it was for: how short, and whether they answered.
   if(c.aim){let o=a.cars[c.aim.id];if(o.boost>0&&!c.aim.led)c.aim.led=o.x>c.x;if(!c.boost){if(!o.pit&&!o.done&&o.x>c.x)EV(a,'short',{id:o.id,gap:gapTo(a,c,o),reply:!!c.aim.led});c.aim=null}}
-  c.u+=Math.max(0,c.x-was)*wearRate(c.tire,w)*(a.scOn?.45:m[1])*(c.boost?1.25:1)
-  if(!c.boost)c.fill=Math.min(c.id?1:2,c.fill+h/(gap<1?N.fillNear:N.fillAir))
-  if(a.auto&&!c.id&&b&&canBoost(a,c)&&charges(a,c,b)){let k=charges(a,c,b);c.boost=N.kickFor*k;c.fill-=k}
-  if(c.id&&b&&gap<.8&&canBoost(a,c)&&c.r()<h*(.25+.5*c.d.aggr)){c.boost=N.kickFor;c.fill=0;if(b.id===0)EV(a,'attack',{id:c.id})}
-  if(c.id&&canBoost(a,c)&&c.r()<h*.12*c.d.aggr){let be=null;for(let o of a.cars)if(o!==c&&!o.pit&&o.x<c.x&&(!be||o.x>be.x))be=o;if(be&&gapTo(a,be,c)<.6){c.boost=N.kickFor;c.fill=0}}
+  c.u+=Math.max(0,c.x-was)*wearRate(c.tire,w)*(c.d.wear||1)*(a.scOn?.45:m[1])*(c.boost?1.25:1)
+  if(!c.boost)c.fill=Math.min(own(a,c)?2:1,c.fill+h/(gap<1?N.fillNear:N.fillAir))
+  if(a.auto&&own(a,c)&&b&&canBoost(a,c)&&charges(a,c,b)){let k=charges(a,c,b);c.boost=N.kickFor*k;c.fill-=k}
+  if(!own(a,c)&&b&&gap<.8&&canBoost(a,c)&&c.r()<h*(.25+.5*c.d.aggr)){c.boost=N.kickFor;c.fill=0;if(b.id===0)EV(a,'attack',{id:c.id})}
+  if(!own(a,c)&&canBoost(a,c)&&c.r()<h*.12*c.d.aggr){let be=null;for(let o of a.cars)if(o!==c&&!o.pit&&o.x<c.x&&(!be||o.x>be.x))be=o;if(be&&gapTo(a,be,c)<.6){c.boost=N.kickFor;c.fill=0}}
   // ---- the line: pit entry is just before it ----
   let L0=Math.floor(was+.03),L1=Math.floor(c.x+.03)
   if(L1>L0&&L1>=1&&L1<N.laps){
-   let call=c.id?rivalCall(a,c):c.next??(a.auto?autoCall(a,c,L1):null)
+   let call=a.robot&&a.team&&own(a,c)&&c.holdLine===L1?null:!own(a,c)?rivalCall(a,c):c.next??(a.auto?(a.team?rivalCall(a,c):autoCall(a,c,L1)):null)
    if(call!=null){
     let r=c.r,done=Array.from({length:4},()=>N.box-.22+r()*.24),ready=Math.max(...done)
-    c.pit={stage:0,t:0,tire:call,inTime:1.7,outTime:1.3,done,ready,cross:r()<.45?ready+.1+r()*.5:-9,auto:c.id?r()*.25:o3(a),lap:L1}
+    c.pit={stage:0,t:0,tire:call,inTime:1.7,outTime:1.3,done,ready,cross:r()<.45?ready+.1+r()*.5:-9,auto:!own(a,c)?r()*.25:a.team?.32:o3(a),lap:L1}
     c.next=null;EV(a,'pit',{id:c.id,tire:call,lap:L1})
    }
   }
@@ -4210,11 +4306,12 @@ function step(a,h){
  }
  // Passes that involve you.
  let now=order(a).filter(c=>!c.pit).map(c=>c.id),i0=now.indexOf(0)
- if(a.was&&i0>=0&&a.was.includes(0))for(let id of now){if(!id||!a.was.includes(id))continue
+ if(a.team&&a.was){for(let id of [0,5])for(let o of now){if(id===o||!now.includes(id)||!a.was.includes(id)||!a.was.includes(o)||a.cars[id].done||a.cars[o].done)continue;let b4=a.was.indexOf(o)<a.was.indexOf(id),af=now.indexOf(o)<now.indexOf(id);if(b4!==af)EV(a,af?'lost':'passed',{id:o,driver:id});}}
+ else if(a.was&&i0>=0&&a.was.includes(0))for(let id of now){if(!id||!a.was.includes(id))continue
   let b4=a.was.indexOf(id)<a.was.indexOf(0),af=now.indexOf(id)<i0,them=a.cars[id];if(b4!==af&&!them.done&&!a.cars[0].done)EV(a,af?'lost':'passed',{id})}
  a.was=now
  let k=Math.floor(a.T*4);if(k!==a.rk&&!a.quiet){a.rk=k;a.rec.push({T:a.T,x:a.cars.map(c=>c.x),pit:a.cars.map(c=>!!c.pit),led})}
- if(a.cars.every(c=>c.done)||a.cars[0].done&&a.T>a.cars[0].time+N.two+12)finish(a)
+ if(a.cars.every(c=>c.done)||!a.team&&a.cars[0].done&&a.T>a.cars[0].time+N.two+12)finish(a)
 }
 const o3=a=>a.robot?.12:3
 function finish(a){
@@ -4222,20 +4319,534 @@ function finish(a){
  a.over=true
 }
 // The end can be run out quickly once you have crossed the line.
-function runOut(a){a.robot=true;let g=0;while(!a.over&&g++<30000)step(a,1/30)}
-function replay(seed,calls,o={}){let a=make(seed,{calls,...o});a.robot=o.robot;runOut(a);return a}
+// Finish every exact race on the same clock used on screen. Forecasts use the separate
+// runFrom/rerun coarse models; they are not deterministic replays of a player's commands.
+function runOut(a){let g=0;while(!a.over&&g++<60000)step(a,DT);return a.over}
+function replay(seed,calls,o={}){
+ let a=make(seed,{...o,calls});a.robot=!!o.robot;runOut(a);return a
+}
+function recordRace(a){
+ if(!a.over)throw Error('Race is not finished')
+ if(a.team)return {version:TEAM_VERSION,seed:a.seed,start:a.start,step:DT,calls:a.log.map(e=>e.slice()),outcome:{order:order(a).map(c=>c.id),rank:teamRank(a),table:teamTable(a),drivers:[0,5].map(id=>{let c=a.cars[id];return {id,place:place(a,id),time:c.out?null:c.total,retired:!!c.out,queue:c.queueSeconds,stops:c.stops.length}})}}
+ return {version:VERSION,seed:a.seed,start:a.start,step:DT,calls:a.log.map(e=>e.slice()),
+  outcome:{order:order(a).map(c=>c.id),time:a.cars[0].out?null:a.cars[0].total,retired:!!a.cars[0].out}}
+}
+function replayRecord(record){
+ let team=record?.version===TEAM_VERSION
+ if((!team&&record?.version!==VERSION)||record.step!==DT||!Number.isInteger(record.seed)||record.seed<0||record.seed>4294967295||![0,1,2].includes(record.start)||!Array.isArray(record.calls)||record.calls.length>20000)throw Error('Unsupported race record')
+ let t=-1
+ for(let e of record.calls){
+  if(!Array.isArray(e)||e.length!==(team?4:3)||team&&![0,5].includes(e[3])||!Number.isFinite(e[0])||e[0]<t||e[0]<0||e[0]>1000||!['box','mode','go','boost','catch',...(team?['yield']:[])].includes(e[1]))throw Error('Invalid race command')
+  let [_,cmd,arg]=e
+  if((cmd==='box'&&arg!==null&&![0,1,2].includes(arg))||(cmd==='mode'&&![0,1,2].includes(arg))||(cmd==='catch'&&(!Number.isFinite(arg)||arg<0||arg>1)))throw Error('Invalid race command argument')
+  t=e[0]
+ }
+ return replay(record.seed,record.calls,{start:record.start,team})
+}
 
-const api={N,SOFT,HARD,RAIN,make,step,command,runOut,replay,order,place,legal,lapOf,wetAt,chance,belief,crew,best,solo,tireTime,wearRate,pitLoss,ahead,gapTo,canBoost,reach,charges,odds,slip,snap,runFrom,rerun,arms,settle,worth,raining,rained,guess,rng,cl,sm}
+const api={VERSION,TEAM_VERSION,condition,own,teamTable,teamRank,yieldable,advice,DT,N,SOFT,HARD,RAIN,make,step,command,runOut,replay,recordRace,replayRecord,order,place,legal,lapOf,wetAt,chance,belief,crew,best,solo,tireTime,wearRate,pitLoss,ahead,gapTo,canBoost,reach,charges,odds,slip,snap,runFrom,rerun,arms,settle,worth,raining,rained,guess,rng,cl,sm}
 return api
 }
 if(typeof window!=='undefined')window.bwCore=bwCoreMake();else module.exports=bwCoreMake()
+</script>
+<script>
+// Bounded, progressive simulations. This function is serialized into a Web Worker.
+// A single pump services one live estimate and one safety-car comparison. New
+// requests are managed by the main page; no endless chains of stale work.
+function bwForecastWorker(B){
+ let job=null,side=null,duo=null,scheduled=false
+ const schedule=()=>{if(!scheduled&&(job||side||duo)){scheduled=true;setTimeout(pump,0)}}
+ function sendOdds(j){
+  postMessage({id:j.id,i:j.i,w:j.w,ts:j.ts,ps:j.ps,n:j.n})
+ }
+ function pump(){
+  scheduled=false
+  const begin=performance.now()
+  if(job){
+   let j=job
+   do{
+    let r=j.snap?B.runFrom(j.snap,j.salt+j.i*31):B.rerun(j.seed,j.i)
+    j.i++;j.w+=r.p===1;j.ps[r.p]++;if(!j.snap)j.ts.push(r.t)
+    if(j.i===j.n||j.i-j.last>=16){j.last=j.i;sendOdds(j)}
+   }while(j.i<j.n&&performance.now()-begin<22)
+   if(j.i>=j.n)job=null
+  }
+  // One arm at a time avoids a long uninterrupted block of several simulated races.
+  // Safety-car comparisons use the same sample for every competing plan.
+  if(side){
+   let s=side,k=s.k
+   let r=B.runFrom({...s.snap,plan:s.plans[k]},s.salt+s.i*31)
+   s.sums[k]+=B.worth(r.p);s.k++
+   if(s.k===s.plans.length){
+    s.k=0;s.i++
+    if(s.i===40||s.i===100||s.i===s.n)postMessage({arms:s.key,plans:s.plans,sums:s.sums,n:s.i,race:s.race})
+    if(s.i>=s.n)side=null
+   }
+  }
+  // Two team choices with matching weather/incident draws. A bounded paired comparison,
+  // one arm per pump, so it cannot enqueue an unbounded backlog.
+  if(duo){
+   let d=duo,k=d.k,r=B.runFrom(d.choices[k].snap,d.salt+d.i*31)
+   d.points[k]+=r.t;d.wins[k]+=r.p===1;d.k++
+   if(d.k===d.choices.length){d.i++;d.k=0
+    if(d.i===12||d.i===d.n)postMessage({compare:true,id:d.id,key:d.key,i:d.i,n:d.n,points:d.points.map(x=>x/d.i),wins:d.wins.map(x=>x/d.i)})
+    if(d.i>=d.n)duo=null
+   }
+  }
+  schedule()
+ }
+ onmessage=e=>{
+  let d=e.data
+  if(d.type==='reset'){job=side=duo=null;return}
+  if(d.compare){duo={...d,i:0,k:0,points:d.choices.map(()=>0),wins:d.choices.map(()=>0)};schedule();return}
+  if(d.plans){side={...d,i:0,k:0,sums:d.plans.map(()=>0)}}
+  else{job={...d,i:0,w:0,last:0,ts:[],ps:[0,0,0,0,0,0,0]}}
+  schedule()
+ }
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=bwForecastWorker
+</script>
+<script>
+// Race Lab: exact controlled counterfactuals. All non-edited commands retain their original race-clock
+// timestamps. Later calls can become ineffective; that fact is measured, not hidden.
+const bwIntelligenceMake=function(B){
+const VERSION='bw-lab-r3',LIMIT=18,IDS=[0,5],EPS=1e-8
+const names={0:'VEGA',5:'MORI'},name=id=>names[id]||['VEGA','NOK','RICHTER','BEE','#19','MORI'][id]||'CREW',tire=k=>['SOFT','HARD','RAIN'][k]||'—',pace=m=>['PUSH','STEADY','SAVE'][m]||'—'
+const tick=t=>Math.max(0,Math.round(t/B.DT))
+function metrics(a){
+ let o=B.recordRace(a).outcome,drivers=o.drivers.map(d=>({...d,penalty:a.cars[d.id].extra||0,illegal:!!a.cars[d.id].broke,spins:a.events.filter(e=>e.k==='spun'&&e.id===d.id).length}))
+ return {rank:o.rank,points:o.table.find(q=>q.i===0).points,drivers,queue:drivers.reduce((n,d)=>n+d.queue,0),retired:drivers.filter(d=>d.retired).length,unsafe:a.events.filter(e=>e.k==='cut').length}
+}
+function sameOutcome(a,r){return JSON.stringify(B.recordRace(a).outcome)===JSON.stringify(r.outcome)}
+function baseline(record){
+ if(record.version!==B.TEAM_VERSION)throw Error('Team race required')
+ let a=B.replay(record.seed,record.calls,{team:true,start:record.start,inspect:true})
+ if(!a.over||!sameOutcome(a,record)||a.log.length!==record.calls.length)throw Error('Recorded result did not reproduce')
+ return a
+}
+function incidents(a){
+ const selected=a.audit.filter(e=>IDS.includes(e.id)&&['queue','unqueued','cut','slide','spun','saved','crash','flag','pit','yield'].includes(e.k))
+ let list=[]
+ function add(e,title,detail,weight){list.push({T:e.T,lap:e.lap,id:e.id,title,detail,weight})}
+ const ctx=e=>tire(e.tire)+' · '+Math.round(e.wet*100)+'% water · '+Math.round(e.wear*100)+'% of wear limit · '+pace(e.mode)
+ for(let e of selected){
+  if(e.k==='crash')add(e,name(e.id)+' retired',e.why==='wet'?'Simulator selected a wet-slick hazard. '+ctx(e):e.why==='worn'?'Simulator selected a worn-tire hazard. '+ctx(e):e.why==='touch'?'Close-contact hazard with '+name(e.by)+'. '+ctx(e):'Stochastic incident; no single controllable cause established. '+ctx(e),10)
+  else if(e.k==='unqueued')add(e,name(e.id)+' waited '+e.s.toFixed(1)+'s','Measured queue time; shared service bay was occupied at arrival.',8)
+  else if(e.k==='cut')add(e,name(e.id)+' unsafe release','5s penalty incurred. Crew released during the crossing-car window.',9)
+  else if(e.k==='flag'&&a.cars[e.id].broke)add(e,name(e.id)+' tire-rule penalty','30s added at classification: both dry compounds or any rain compound required.',10)
+  else if(e.k==='spun'){let start=selected.filter(x=>x.id===e.id&&x.k==='slide'&&x.T<=e.T).at(-1)||e;add(start,name(e.id)+' spun',ctx(start)+' · '+Math.round(start.odds*100)+'% modeled slide chance/lap at onset; not a certain outcome.',7)}
+  else if(e.k==='saved'){let start=selected.filter(x=>x.id===e.id&&x.k==='slide'&&x.T<=e.T).at(-1)||e;add(start,name(e.id)+' caught a slide',ctx(start)+' · recovery succeeded.',4)}
+  else if(e.k==='yield')add(e,name(e.id)+' yielded','Pace reduced to let the other driver attack; position not guaranteed.',3)
+  else if(e.k==='pit')add(e,name(e.id)+' boxed for '+tire(e.requestedTire),Math.round(e.wet*100)+'% water · '+(e.sc?'safety car':'green flag')+' at entry.',2)
+ }
+ // Keep only the most meaningful moments, in chronological order.
+ return list.sort((a,b)=>b.weight-a.weight||a.T-b.T).slice(0,7).sort((a,b)=>a.T-b.T)
+}
+function candidates(a){
+ let arr=[],seen=new Set(),ct=a.callTrace,events=a.events
+ const add=(q,prio)=>{let key=JSON.stringify([q.remove,q.replace,q.insert]);if(seen.has(key))return;seen.add(key);arr.push({...q,prio})}
+ const pits=events.filter(e=>e.k==='pit'&&IDS.includes(e.id))
+ for(let e of pits){
+  let prev=pits.filter(p=>p.id===e.id&&p.T<e.T).at(-1)
+  let c=ct.filter(c=>c.id===e.id&&c.v==='box'&&c.changed&&c.T<e.T+EPS&&c.T>(prev?.T??-1)).at(-1)
+  if(!c||c.arg!==e.tire)continue
+  let queued=events.some(q=>q.k==='queue'&&q.id===e.id&&q.T>=e.T&&q.T<e.T+3)
+  for(let shift of [-1,1]){let L=e.lap+shift
+   if(L<1||L>=B.N.laps)continue
+   add({label:name(e.id)+' · box L'+L+' rather than L'+e.lap,id:e.id,remove:c.index,insert:{x:L-.55,v:'box',arg:e.tire,id:e.id},target:{kind:'pit',lap:L,tire:e.tire},from:e.lap,reason:queued&&shift===1?'Test staggered service':'Test stop timing'},queued&&shift===1?100:65)
+  }
+  for(let k of [0,1,2])if(k!==e.tire)add({label:name(e.id)+' · '+tire(k)+' at L'+e.lap,id:e.id,replace:{index:c.index,arg:k},target:{kind:'pit',lap:e.lap,tire:k},from:e.lap,reason:'Test compound choice'},60)
+ }
+ for(let e of events.filter(e=>e.k==='cut'&&IDS.includes(e.id))){
+  let c=ct.find(c=>c.id===e.id&&c.v==='go'&&c.changed&&Math.abs(c.T-e.T)<EPS)
+  if(c)add({label:name(e.id)+' · let crew release safely',id:e.id,remove:c.index,target:{kind:'release',T:e.T},reason:'Test avoiding unsafe release'},110)
+ }
+ for(let e of events.filter(e=>e.k==='spun'&&IDS.includes(e.id))){
+  let start=events.filter(s=>s.id===e.id&&s.k==='slide'&&s.T<=e.T).at(-1)
+  if(start)add({label:name(e.id)+' · catch the slide',id:e.id,insert:{T:start.T+.08,v:'catch',arg:.2,id:e.id},target:{kind:'catch',T:start.T},reason:'Test recovery before a full spin'},95)
+ }
+ for(let id of IDS){
+  let c=a.cars[id]
+  if(c.broke){
+   let k=c.used[0]?1:0
+   add({label:name(id)+' · fulfill tire rule at L7',id,insert:{x:6.35,v:'box',arg:k,id},target:{kind:'pit',lap:7,tire:k},reason:'Test avoiding the 30s tire-rule penalty'},108)
+  }
+  // Test risk mitigation before a high-exposure slide as well as recovery after onset.
+  let slide=a.audit.find(e=>e.id===id&&e.k==='slide'&&(e.wear>.85||e.tire!==2&&e.wet>.3))
+  if(slide){let L=Math.min(7,Math.floor(slide.x+.03)),k=slide.tire!==2&&slide.wet>.3?2:slide.tire===0?1:0
+   if(L>=1&&!pits.some(e=>e.id===id&&e.lap===L&&e.tire===k))
+    add({label:name(id)+' · '+tire(k)+' before the slide',id,insert:{x:Math.max(.12,L-.55),v:'box',arg:k,id},target:{kind:'pit',lap:L,tire:k},reason:'Test reducing an observed risk exposure'},91)
+  }
+  // If a driver never stopped or retired with a risk exposure, test a feasible earlier stint change.
+  let hit=a.audit.find(e=>e.id===id&&e.k==='crash'&&['wet','worn'].includes(e.why))
+  if(hit){let L=Math.min(7,Math.floor(hit.x+.03)),k=hit.why==='wet'?2:(hit.tire===0?1:0)
+   if(L>=1&&!pits.some(e=>e.id===id&&e.lap===L&&e.tire===k))add({label:name(id)+' · '+tire(k)+' one entry before retirement',id,insert:{x:Math.max(.12,L-.55),v:'box',arg:k,id},target:{kind:'pit',lap:L,tire:k},reason:'Test risk mitigation before the incident'},98)
+  }
+  // Even an inactive race has useful levers: save tires early, or choose a conventional stop.
+  if(!pits.some(e=>e.id===id)){
+   let k=c.startTire===0?1:0,L=c.startTire===0?3:5
+   add({label:name(id)+' · '+tire(k)+' at L'+L,id,insert:{x:L-.55,v:'box',arg:k,id},target:{kind:'pit',lap:L,tire:k},reason:'Test a basic split strategy'},82)
+  }
+ }
+ // A real team-order decision can help or hurt. Preserve it as an experiment, not a rule.
+ for(let c of ct.filter(c=>c.v==='yield'&&c.changed))add({label:name(c.id)+' · keep racing instead of yielding',id:c.id,remove:c.index,target:{kind:'yield'},reason:'Test the team order'},75)
+ // At most one early pace experiment for each driver; replay other decisions unchanged.
+ for(let id of IDS){let c=ct.find(c=>c.id===id&&c.v==='mode'&&c.changed&&c.x<6)
+  if(c)add({label:name(id)+' · '+pace(c.arg===2?1:2)+' at the pace call',id,replace:{index:c.index,arg:c.arg===2?1:2},target:{kind:'mode'},reason:'Test tire/pace tradeoff'},45)
+  else add({label:name(id)+' · save tires from L1',id,insert:{x:.2,v:'mode',arg:2,id},target:{kind:'mode'},reason:'Test a gentler first stint'},35)
+ }
+ return arr.sort((a,b)=>b.prio-a.prio).slice(0,LIMIT).map((q,i)=>({...q,key:i}))
+}
+// Replay prefix is an exact race boundary. 'index' counts original calls already issued,
+// including those preceding a changed command at the same boundary.
+function prefix(record,at){
+ if(!at||!Number.isInteger(at.tick)||!Number.isInteger(at.index)||at.tick<0||at.tick>60000||at.index<0||at.index>record.calls.length)throw Error('Invalid practice boundary')
+ let a=B.make(record.seed,{start:record.start,team:true,inspect:true}),i=0
+ const issue=()=>{while(i<at.index&&record.calls[i][0]<=a.T+EPS){let [,v,g,id]=record.calls[i++];B.command(a,v,g,id)}}
+ for(let n=0;n<at.tick;n++){issue();if(a.over)throw Error('Boundary after finish');B.step(a)}
+ issue();if(i!==at.index||a.over)throw Error('Invalid prefix')
+ return a
+}
+function variant(record,base,q){
+ let a=B.make(record.seed,{team:true,start:record.start,inspect:true}),i=0,n=0,injected=false,branch=null,editApplied=false,missed=0,changedLater=0
+ const mark=index=>{branch??={tick:n,index}}
+ const apply=(v,g,id)=>{B.command(a,v,g,id);return a.callTrace.at(-1).changed}
+ while(!a.over&&n<60000){
+  while(i<record.calls.length&&record.calls[i][0]<=a.T+EPS){
+   let source=i++, [,v,g,id]=record.calls[source]
+   if(source===q.remove){mark(source);editApplied=true;continue}
+   let edited=source===q.replace?.index
+   if(edited){mark(source);g=q.replace.arg}
+   let applied=apply(v,g,id)
+   if(edited)editApplied=applied
+   else if(base.callTrace[source]?.changed&&!applied)missed++
+   else if(!base.callTrace[source]?.changed&&applied)changedLater++
+  }
+  if(q.insert&&!injected){
+   let t=q.insert,c=a.cars[t.id]
+   if((t.T!=null?a.T+EPS>=t.T:c.x>=t.x)&&!c.done){
+    mark(i);injected=true;editApplied=apply(t.v,t.arg,t.id)
+   }
+  }
+  B.step(a);n++
+ }
+ // Commands after the alternate race has ended cannot take effect.
+ for(;i<record.calls.length;i++)if(i!==q.remove&&i!==q.replace?.index&&base.callTrace[i]?.changed)missed++
+ if(!a.over||!branch||!editApplied||q.insert&&!injected)return null
+ let t=q.target
+ if(t.kind==='pit'){
+  if(!a.events.some(e=>e.k==='pit'&&e.id===q.id&&e.lap===t.lap&&e.tire===t.tire))return null
+  if(base.events.some(e=>e.k==='pit'&&e.id===q.id&&e.lap===t.lap&&e.tire===t.tire))return null
+ }
+ if(t.kind==='catch'&&!a.events.some(e=>e.k==='saved'&&e.id===q.id&&Math.abs(e.T-t.T)<.3))return null
+ let result=metrics(a),actual=metrics(base)
+ return {key:q.key,label:q.label,reason:q.reason,id:q.id,branch,metrics:result,missed,changedLater,delta:result.points-actual.points,change:compare(result,actual),record:B.recordRace(a)}
+}
+function compare(a,b){
+ let rank=b.rank-a.rank,pts=a.points-b.points,life=b.retired-a.retired
+ if(rank||pts||life)return Math.sign(rank||pts||life)
+ if(a.drivers.some((d,i)=>d.retired!==b.drivers[i].retired))return 0
+ let delta=a.drivers.reduce((s,d,i)=>s+(d.time==null?0:b.drivers[i].time-d.time),0)
+ return Math.abs(delta)>.05?Math.sign(delta):0
+}
+const rankVariants=(xs)=>xs.slice().sort((a,b)=>compare(b.metrics,a.metrics)||a.missed-b.missed||a.key-b.key)
+function bestPractice(record,summary){let ranked=rankVariants(summary.variants);return ranked.find(q=>q.change>0)||ranked[0]||null}
+// Store a bounded local record of whole, unassisted attempts. Branch practice is never a PB.
+function mastery(previous,record,practice=false){
+ let all=previous&&typeof previous==='object'&&!Array.isArray(previous)?{...previous}:{},key=String(record.seed),prior=all[key]?.best&&Number.isFinite(all[key].best.rank)&&Number.isFinite(all[key].best.points)?all[key]:null,q=record.outcome,t=q.table.find(q=>q.i===0),now={rank:q.rank,points:t.points,retired:q.drivers.filter(d=>d.retired).length}
+ let good=!prior||now.rank<prior.best.rank||now.rank===prior.best.rank&&(now.points>prior.best.points||now.points===prior.best.points&&now.retired<prior.best.retired)
+ if(!practice){all[key]={tries:(prior?.tries||0)+1,best:good?now:prior.best,last:now};let keys=Object.keys(all);if(keys.length>64){let drop=keys.find(k=>k!==key);delete all[drop]}}
+ return {all,prior:prior?.best||null,current:now,tries:prior?.tries||0,newBest:!practice&&good,practice}
+}
+// Current, actionable team alternatives. Nothing reads hidden future rain.
+function live(a,c,keyOnly=false){
+ if(!a.team||c.done||c.pit||a.over)return null
+ let ad=B.advice(a,c),k=c.next??ad?.tire,other=a.cars[c.id===0?5:0],line=Math.max(1,Math.floor(c.x+.03)+1)
+ if(k==null||line>=B.N.laps)return null
+ const key=[c.id,k,line,c.next,other.next,other.pit?.stage,a.scOn,Math.floor(B.wetAt(a.sky,B.lapOf(c))*4)].join(':')
+ if(keyOnly)return {key,id:c.id,tire:k,line}
+ const snap=B.snap(a),box={...snap,cars:snap.cars.map(x=>x.id===c.id?{...x,next:k}:x)},hold={...snap,cars:snap.cars.map(x=>x.id===c.id?{...x,next:null,holdLine:line}:x)}
+ return {key,id:c.id,tire:k,line,choices:[{label:'BOX',snap:box},{label:'WAIT',snap:hold}]}
+}
+return {VERSION,LIMIT,baseline,metrics,incidents,candidates,variant,prefix,compare,rankVariants,bestPractice,mastery,live,name,tire}
+}
+function bwLabWorker(B,L){
+ onmessage=e=>{
+  const {record,id}=e.data
+  try{
+   let base=L.baseline(record),todo=L.candidates(base),total=todo.length,variants=[],done=0
+   postMessage({id,kind:'base',metrics:L.metrics(base),incidents:L.incidents(base),total})
+   function next(){
+    try{
+     if(done>=total){postMessage({id,kind:'complete',variants:L.rankVariants(variants),done,total});return}
+     let q=todo[done++],v=L.variant(record,base,q)
+     if(v)variants.push(v)
+     postMessage({id,kind:'progress',done,total,accepted:variants.length})
+     setTimeout(next,0)
+    }catch(e){postMessage({id,kind:'error',message:String(e.message||e)})}
+   }
+   setTimeout(next,0)
+  }catch(e){postMessage({id,kind:'error',message:String(e.message||e)})}
+ }
+}
+if(typeof window!=='undefined')window.bwIntelligence=bwIntelligenceMake(window.bwCore)
+else module.exports={make:bwIntelligenceMake,worker:bwLabWorker}
+</script>
+<script>
+// R4: presentation only. Nothing here issues a command, consumes simulation RNG,
+// modifies a car, or changes the race clock. Predictions are explicitly distinct from events.
+const bwShowMake=function(B){
+const N=B.N,IDS=[0,5],TIRES=['SOFT','HARD','RAIN'],MODES=['PUSH','STEADY','SAVE']
+const NAME=['VEGA','NOK','RICHTER','BEE','#19','MORI']
+const name=id=>NAME[id]||'CREW',fmt=x=>Math.max(0,x).toFixed(1)+'s'
+const active=c=>!c.done&&!c.pit
+function nearest(a,c){
+ let ahead=null,behind=null
+ for(let o of a.cars)if(o!==c&&active(o)){
+  if(o.x>c.x&&(!ahead||o.x<ahead.x))ahead=o
+  if(o.x<c.x&&(!behind||o.x>behind.x))behind=o
+ }
+ return {ahead,behind,up:ahead?B.gapTo(a,c,ahead):Infinity,down:behind?B.gapTo(a,behind,c):Infinity}
+}
+function intent(a,c){
+ let l=B.lapOf(c),left=N.laps-l,w=B.wetAt(a.sky,l),p=c.pit,near=nearest(a,c),ad=B.advice(a,c)
+ const make=(kind,label,sub,arg=null,enabled=true)=>({kind,label,sub,arg,enabled,id:c.id,key:[c.id,kind,arg].join(':')})
+ if(c.done)return make('none',c.out?'RETIRED':'FINISHED','Follow the other driver',null,false)
+ if(p)return make('none','PIT LANE','Crew handles your car',null,false)
+ if(c.slide&&!c.slide.stage)return make('catch','CATCH IT','Tap now',null,true)
+ if(left>1.03&&ad&&c.next==null&&['Rain grip','Tire rule','Worn tires','Drying track'].includes(ad.why))
+  return make('box','BOX '+TIRES[ad.tire],ad.why+(ad.conflict?' · possible queue':''),ad.tire)
+ if(c.mode!==2&&(w>.28&&c.tire!==2||c.u>.88||B.odds(c,w,c.mode)>.26))
+  return make('mode','SAVE TYRES','Reduce slide risk',2)
+ if(B.yieldable(a,c))return make('yield','LET '+name(c.id===0?5:0)+' PASS','Help the faster teammate through')
+ if(B.canBoost(a,c)){
+  let target=near.ahead&&near.up<1.25&&!B.own(a,near.ahead)?name(near.ahead.id):null
+  return make('boost',target?'BOOST · '+target:'BOOST',target?'Attack the car ahead':near.down<1?'Defend your gap':'Use stored energy')
+ }
+ if(left>1.03&&ad&&c.next==null)return make('box','BOX '+TIRES[ad.tire],ad.why+(ad.conflict?' · possible queue':''),ad.tire)
+ if(c.boost)return make('none','BOOST ACTIVE',fmt(c.boost)+' remaining',null,false)
+ if(a.scOn)return make('none','SAFETY CAR','No passing · plan your stop',null,false)
+ if(w>=.3)return make('none','BOOST OFF','Wet track · manage grip',null,false)
+ return make('none','CHARGING',Math.round(Math.min(1,c.fill)*100)+'% energy',null,false)
+}
+function controls(a,c){
+ let p=c.pit,l=B.lapOf(c)
+ return {box:!c.done&&!p&&l<N.laps-1.03,pace:!c.done&&!p,yield:!!B.yieldable(a,c),primary:intent(a,c)}
+}
+function story(a,c,prior=null){
+ let n=nearest(a,c),l=B.lapOf(c),p=c.pit,w=B.wetAt(a.sky,l),o=a.cars[c.id===0?5:0],ad=B.advice(a,c),other=B.advice(a,o)
+ let up=n.up,down=n.down,target=n.ahead?.id,dt=prior&&prior.id===c.id&&prior.target===target?a.T-prior.T:0
+ let trend=dt>.6&&dt<4&&Number.isFinite(up)&&Number.isFinite(prior.up)?prior.up-up:0
+ let snapshot=dt>=1.2||!prior||prior.id!==c.id||prior.target!==target?{T:a.T,id:c.id,target,up,trend}:prior
+ if(!trend&&snapshot?.trend&&a.T-snapshot.T<1.2)trend=snapshot.trend
+ const base=(key,title,hint,tone='calm')=>({key,title,hint,tone,snapshot,up,down,target,trend})
+ if(c.out)return base('retired',name(c.id)+' RETIRED',o.done?'Both drivers classified or retired':'Manage '+name(o.id)+' to the finish','warn')
+ if(c.done)return base('flag',name(c.id)+' FINISHED','Team result still being decided','good')
+ if(c.slide&&!c.slide.stage)return base('slide','CATCH THE SLIDE','Tap the recovery action now','danger')
+ if(p?.stage===3)return base('queue','WAITING FOR CREW','Shared crew: '+name(a.crewOwner)+' · '+fmt(p.t)+' queued','warn')
+ if(p?.stage===0)return base('entry','INTO THE PITS',TIRES[p.tire]+' · crew preparing','calm')
+ if(p?.stage===1){let ready=p.t>=p.ready,safe=Math.abs(p.t-p.cross)>=.42
+  return base('service',ready?(safe?'RELEASE WINDOW':'HOLD · CROSSING CAR'):'FOUR TYRES IN MOTION',ready?(safe?'Auto safe release or tap now':'Wait for a safe opening'):fmt(p.ready-p.t)+' to ready',ready&&safe?'good':'warn')}
+ if(p?.stage===2)return base('exit','BACK TO THE FIGHT','Fresh '+TIRES[c.tire]+' · pit exit','good')
+ // Keep the other driver's high-priority problem visible even if the selected driver is alone.
+ if(a.team&&!o.done&&!o.pit&&o.slide&&!o.slide.stage)return base('other-slide',name(o.id)+' SLIDING','Switch driver to help recover','danger')
+ if(a.team&&!o.done&&other&&['Rain grip','Tire rule','Worn tires'].includes(other.why)&&c.next==null&&!ad)return base('other-tyres',name(o.id)+' NEEDS TYRES',other.why+' · '+TIRES[other.tire]+' suggested','warn')
+ if(c.next!=null&&!o.done&&o.next!=null&&Math.abs(o.x-c.x)*N.lap<3)return base('stack','DOUBLE STACK AHEAD','Both booked · one crew; consider staggering','warn')
+ if(ad&&c.next==null&&['Rain grip','Tire rule','Worn tires','Drying track'].includes(ad.why))return base('strategy',ad.why.toUpperCase(),'Suggested '+TIRES[ad.tire]+(ad.conflict?' · possible queue':''),'warn')
+ if(a.scOn)return base('safety','SAFETY CAR','Field compressed · no passing','warn')
+ if(c.next!=null)return base('booked','PIT CALL BOOKED',TIRES[c.next]+' at next entry · tap Pit to change','good')
+ if(c.boost)return base('boost','ENERGY DEPLOYED',n.ahead?name(n.ahead.id)+' +'+fmt(up):'Clear road · '+fmt(c.boost)+' boost left','good')
+ if(l>=N.laps-1&&Math.min(up,down)<1.6)return base('last','LAST LAP · CLOSE FINISH',up<down?name(n.ahead.id)+' +'+fmt(up):name(n.behind.id)+' −'+fmt(down),'good')
+ if(up<1.3&&n.ahead)return base('attack','BATTLE FOR P'+B.place(a,n.ahead.id),name(n.ahead.id)+' +'+fmt(up)+(trend>.12?' · closing':trend<-.12?' · pulling away':''),'good')
+ if(down<1.3&&n.behind)return base('defend','HOLD YOUR POSITION',name(n.behind.id)+' −'+fmt(down),'warn')
+ if(n.ahead&&up<7)return base('hunt',trend>.15?'CLOSING THE GAP':'CHASE '+name(n.ahead.id),fmt(up)+' ahead'+(trend>.15?' · '+fmt(trend)+' gained':trend<-.15?' · '+fmt(-trend)+' lost':''),'calm')
+ if(c.u>.68)return base('wear','MAKE THE STINT COUNT','Wear '+Math.round(c.u*100)+'% of limit · consider save or box','warn')
+ if(w>.28)return base('rain','RACE THE RAIN',TIRES[c.tire]+' · '+Math.round(w*100)+'% water','calm')
+ if(l>=N.laps-1)return base('last','LAST LAP','Bring both cars home · current P'+B.place(a,c.id),'good')
+ if(a.fl&&l>=2&&w<.18&&c.u<.68&&up>2.5&&down>2.5)return base('lap-target','CLEAN LAP CHALLENGE','Race best '+a.fl.t.toFixed(2)+'s · '+name(a.fl.id)+(n.ahead?' · '+fmt(up)+' gap':''),'calm')
+ if(n.ahead)return base('clear','CLEAR AIR · '+name(n.ahead.id)+' AHEAD',fmt(up)+' gap · build charge and manage tyres','calm')
+ return base('lead','CLEAR AIR',down<Infinity?'Next car '+fmt(down)+' behind':'Keep a clean stint','calm')
+}
+// Camera shot selection is cinematic, not input selection. Remote cuts are short and never take
+// place in the middle of a selected driver's stop, imminent decision, close battle or slide.
+function safeRemote(a,c){
+ let n=nearest(a,c),l=B.lapOf(c),o=a.cars[c.id===0?5:0]
+ return !c.done&&!c.pit&&!c.slide&&!c.boost&&!a.scOn&&c.next==null&&!B.advice(a,c)&&!o.slide&&!o.pit&&n.up>2.2&&n.down>2.2&&l<N.laps-.65
+}
+function director(a,c,s,t,opt={}){
+ const manual=opt.view??3,reduced=!!opt.reduced,old=s||{},n=nearest(a,c),w=B.wetAt(a.sky,B.lapOf(c))
+ if(manual!==3)return {angle:manual,subject:c.id,reason:['OVERHEAD','MAP','ONBOARD','DIRECTOR','TRACKSIDE'][manual]||'LIVE',until:t+.1,manual:true,key:'manual:'+manual}
+ if(reduced)return {angle:0,subject:c.id,reason:'OVERHEAD',until:t+3,key:'calm'}
+ if(c.pit)return {angle:4,subject:c.id,reason:'PIT CAM',until:t+.2,key:'pit'}
+ if(c.slide)return {angle:4,subject:c.id,reason:'RECOVERY',until:t+.6,key:'slide'}
+ if(c.boost)return {angle:4,subject:c.id,reason:'ATTACK',until:t+.7,key:'boost'}
+ let cue=opt.cue
+ if(cue&&cue.to>t&&cue.id===c.id)return {angle:4,subject:c.id,reason:cue.reason||'ACTION',until:Math.min(cue.to,t+1),key:'cue'}
+ if(cue&&cue.to>t&&cue.id!==c.id&&safeRemote(a,c)&&!a.cars[cue.id]?.pit&&!a.cars[cue.id]?.done)
+  return {angle:4,subject:cue.id,reason:'ELSEWHERE · '+name(cue.id),until:Math.min(cue.to,t+.8),key:'remote'}
+ if(cue&&cue.to>t&&cue.id!==c.id&&safeRemote(a,c)&&a.cars[cue.id]?.out)
+  return {angle:4,subject:cue.id,reason:'INCIDENT · '+name(cue.id),until:Math.min(cue.to,t+.8),key:'remote'}
+ // A remote cut always returns promptly if the player's circumstances change.
+ if(old.key==='remote'&&!safeRemote(a,c))return {angle:0,subject:c.id,reason:'BACK TO '+name(c.id),until:t+1.5,key:'return'}
+ let key=a.scOn?'pack':Math.min(n.up,n.down)<1.35?'battle':w>.28?'rain':'clear'
+ if(old.subject===c.id&&old.key===key&&t<old.until)return old
+ let choices=key==='pack'?[0,2]:key==='battle'?[4,2,0]:key==='rain'?[2,4,0]:[2,4,0]
+ let j=(old.sequence??-1)+1,angle=choices[j%choices.length]
+ return {angle,subject:c.id,reason:key==='battle'?'CLOSE FIGHT':key==='pack'?'PACK CAM':key==='rain'?'WET TRACK':angle===2?'ONBOARD':angle===4?'TRACKSIDE':'CITY OVERHEAD',until:t+(key==='battle'?2.8:4.2),sequence:j,key}
+}
+const H={crash:10,spun:8,saved:9,passed:7,lost:5,out:6,flag:7,boost:4,green:5,yield:4}
+const labels={crash:'INCIDENT',spun:'SPIN',saved:'RECOVERY',passed:'OVERTAKE',lost:'POSITION LOST',out:'PIT EXIT',flag:'RACE FINISH',boost:'BOOST',green:'RACING AGAIN',yield:'TEAM ORDER'}
+function newReel(){return {pending:[],clips:[],seen:new Set()}}
+function frameGood(f,id){return f?.cars?.[id]&&!f.cars[id].gone&&Number.isFinite(f.cars[id].x)}
+function archive(reel,q){
+ if(q.frames.length<5)return
+ reel.clips.push(q)
+ reel.clips.sort((x,y)=>y.weight-x.weight||x.at-y.at)
+ if(reel.clips.length>8)reel.clips.length=8
+}
+function event(reel,e,now,tape,focus){
+ if(!H[e.k]||!tape?.length)return
+ let id=e.k==='passed'||e.k==='lost'?e.driver??focus:e.id??focus
+ if(id==null||!frameGood(tape.at(-1),id))return
+ if(e.k==='flag'&&!IDS.includes(id)||e.k==='boost'&&!IDS.includes(id))return
+ let key=[e.k,id,Math.round(now)].join(':')
+ if(reel.seen.has(key))return
+ if(reel.seen.size>180)reel.seen.clear()
+ reel.seen.add(key)
+ let weight=H[e.k]+(IDS.includes(id)?2:0),prior=reel.pending.find(q=>q.id===id&&Math.abs(q.at-now)<1.6)
+ if(prior){if(prior.weight>=weight)return;reel.pending=reel.pending.filter(q=>q!==prior)}
+ if(reel.pending.length>=5){reel.pending.sort((a,b)=>b.weight-a.weight);if(reel.pending.at(-1).weight>=weight)return;reel.pending.pop()}
+ let frames=tape.filter(f=>f.s>=now-1.3&&frameGood(f,id)).slice(-42)
+ reel.pending.push({id,label:labels[e.k]+' · '+name(id),at:now,weight,until:now+1.7,frames})
+}
+function capture(reel,frame){
+ for(let q of reel.pending){
+  if(frameGood(frame,q.id)&&frame.s>=(q.frames.at(-1)?.s??-99)+.016&&q.frames.length<120)q.frames.push(frame)
+ }
+ let done=reel.pending.filter(q=>frame.s>=q.until);reel.pending=reel.pending.filter(q=>frame.s<q.until);done.forEach(q=>archive(reel,q))
+}
+function finishReel(reel,tape,focus){
+ reel.pending.forEach(q=>archive(reel,q));reel.pending=[]
+ let clips=[]
+ for(let q of reel.clips){if(!clips.some(x=>Math.abs(x.at-q.at)<1.8))clips.push(q);if(clips.length>=4)break}
+ if(!clips.length&&tape?.length){let frames=tape.slice(-85).filter(f=>frameGood(f,focus));if(frames.length>=5)clips.push({id:focus,at:frames.at(-1).s,weight:1,label:'FINAL STINT · '+name(focus),frames})}
+ return clips.sort((a,b)=>a.at-b.at)
+}
+return {intent,controls,story,director,newReel,event,capture,finishReel,nearest,safeRemote,name,TIRES,MODES}
+}
+if(typeof window!=='undefined')window.bwShow=bwShowMake(window.bwCore)
+else module.exports=bwShowMake
+</script>
+<script>
+// R5 — view/interaction adapter, never writes a race or uses simulation RNG.
+// Actual commanded input goes through the pre-existing authoritative command API in full.js.
+const bwCockpitMake=function(B,S){
+const ids=[0,5],name=S.name,N=B.N,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+const waiting=c=>!c.done&&!!c.slide&&!c.slide.stage
+function emergency(a,c){
+ if(waiting(c))return c
+ let o=a.cars[c.id===0?5:0];return a.team&&waiting(o)?o:null
+}
+function action(a,c){
+ const make=(id,kind,label,sub,arg=null,enabled=true,token='',progress=0)=>({id,kind,label,sub,arg,enabled,key:[id,kind,arg,token].join(':'),progress:cl(progress)})
+ let z=emergency(a,c)
+ if(z)return make(z.id,'catch','SAVE '+name(z.id),'Tap to catch the slide',null,true,z.slide.T,1-z.slide.t/N.catch)
+ let p=c.pit
+ if(p&&!c.done){
+  if(p.stage===3)return make(c.id,'wait','CREW BUSY','Waiting for '+name(a.crewOwner),null,false)
+  if(p.stage===0)return make(c.id,'wait','PIT ENTRY','Preparing '+S.TIRES[p.tire],null,false,'',p.t/p.inTime)
+  if(p.stage===2)return make(c.id,'wait','PIT EXIT','Returning to the track',null,false,'',p.t/p.outTime)
+  if(p.stage===1){
+   const ready=p.t>=p.ready,safe=Math.abs(p.t-p.cross)>=.42
+   if(ready&&safe)return make(c.id,'release','SAFE RELEASE','Tap now · or crew releases automatically',null,true,p.lap,1)
+   if(ready)return make(c.id,'wait','HOLD','Crossing car · auto release when safe',null,false,'',1)
+   return make(c.id,'wait','CHANGING TYRES',Math.max(0,p.ready-p.t).toFixed(1)+'s to ready',null,false,'',p.t/p.ready)
+  }
+ }
+ const v=S.intent(a,c),o=a.cars[c.id===0?5:0],ad=a.team&&!o.done&&!o.pit&&o.next==null?B.advice(a,o):null
+ // A time-sensitive tyre call for the teammate can surface without requiring a view switch.
+ // The selected driver's own urgent advice remains higher priority.
+ if(ad&&['Rain grip','Tire rule','Worn tires','Drying track'].includes(ad.why)&&!['box','mode'].includes(v.kind)&&B.lapOf(o)<N.laps-1.03)
+  return make(o.id,'box',name(o.id)+' · PIT '+S.TIRES[ad.tire],ad.why+' · '+(ad.conflict?'crew may queue':'next entry'),ad.tire,true,'teammate')
+ if(v.kind==='yield'){
+  // Do not recommend a team swap merely because both teammates are close.
+  // Same free-air pace estimate ingredients as the authoritative engine; guidance only.
+  const pace=z=>{let w=B.wetAt(a.sky,B.lapOf(z));return N.lap+z.d.base+z.form+B.tireTime(z.tire,z.u,w)+z.d.wet*w+[N.push,[0,1],N.save][z.mode][0]}
+  if(pace(c)-pace(o)>.3)return {...v,sub:'Estimated teammate pace advantage',progress:0}
+  if(B.canBoost(a,c))return make(c.id,'boost','BOOST','Use stored energy',null,true,'',1)
+  let w=B.wetAt(a.sky,B.lapOf(c))
+  return make(c.id,'none',w>=.3?'BOOST OFF':'BOOST CHARGING',w>=.3?'Wet track · manage grip':Math.round(Math.min(1,c.fill)*100)+'% energy',null,false,'',cl(c.fill))
+ }
+ if(v.kind==='box')return {...v,label:'PIT · '+S.TIRES[v.arg],sub:v.sub+' · next entry',progress:0}
+ if(v.kind==='none'&&v.label==='CHARGING')return {...v,label:'BOOST CHARGING',progress:cl(c.fill)}
+ if(v.kind==='boost')return {...v,progress:1}
+ return {...v,progress:c.boost?cl(c.boost/N.kickFor):0}
+}
+// The catch input is derived from the slide's actual race clock, not a timer reset
+// by changing drivers. Both drivers receive the same existing slow-time allowance.
+function reaction(c){return waiting(c)?cl(c.slide.t/.35,.1,1):null}
+function newTrace(a,partial=false){
+ let d={};for(let id of ids){let c=a.cars[id];d[id]={line:c.lineT||0,completeStart:!partial&&(c.lineT||0)>0,dirty:true,laps:0,clean:0,best:null,passes:0,losses:0,manualSaves:0,autoSaves:0,exits:0}}
+ return {d,partial,latest:null}
+}
+function push(t,a,id,label,detail='',rank=1){
+ // Keep a meaningful recent confirmation briefly rather than flicker through many events.
+ if(t.latest&&a.T-t.latest.at<1.1&&rank<t.latest.rank)return
+ t.latest={id,label,detail,at:a.T,rank}
+}
+function tick(t,a){
+ for(let id of ids){
+  const c=a.cars[id],d=t.d[id],line=c.lineT||0,bad=!!(a.scOn||c.pit||c.slide||c.out)
+  if(line>d.line+1e-7){
+   if(d.completeStart){
+    d.laps++;const seconds=line-d.line
+    if(!d.dirty&&!bad&&Number.isFinite(seconds)&&seconds>0){
+     d.clean++;let pb=d.best==null||seconds<d.best-1e-7
+     if(pb){d.best=seconds;push(t,a,id,'CLEAN LAP · '+name(id),seconds.toFixed(2)+'s · '+(d.clean===1?'first clean time':'personal best this race'),3)}
+    }
+   }
+   d.line=line;d.completeStart=true;d.dirty=bad
+  }else if(bad)d.dirty=true
+ }
+}
+function event(t,a,e){
+ let id=e.k==='passed'||e.k==='lost'?e.driver:e.id,d=t.d[id]
+ if(!d)return
+ if(e.k==='passed'&&!ids.includes(e.id)){d.passes++;push(t,a,id,name(id)+' PASSED '+name(e.id),'On track',3)}
+ else if(e.k==='lost'&&!ids.includes(e.id)){d.losses++;push(t,a,id,name(id)+' LOST A PLACE','Keep racing',2)}
+ else if(e.k==='saved'){
+  // Manual catch commands have an exact changed-call entry in the inspected team race.
+  const manual=a.callTrace?.some(x=>x.changed&&x.v==='catch'&&x.id===id&&x.T===e.T)
+  if(manual){d.manualSaves++;push(t,a,id,name(id)+' · YOU CAUGHT IT','Manual recovery',4)}
+  else{d.autoSaves++;push(t,a,id,name(id)+' RECOVERED','Driver caught the slide',3)}
+ }else if(e.k==='out'){d.exits++;push(t,a,id,name(id)+' BACK ON TRACK','Fresh tyres',3)}
+ else if(e.k==='spun')push(t,a,id,name(id)+' SPUN','Recover and keep going',3)
+ else if(e.k==='queue')push(t,a,id,name(id)+' QUEUED','Shared crew',2)
+ else if(e.k==='boost')push(t,a,id,name(id)+' BOOSTED','Energy deployed',2)
+ else if(e.k==='yield')push(t,a,id,name(id)+' LET TEAMMATE PASS','Team order',2)
+ else if(e.k==='flag')push(t,a,id,name(id)+' FINISHED','P'+B.place(a,id),4)
+}
+function summary(t,a){
+ let ds=ids.map(id=>t.d[id]),sum=k=>ds.reduce((n,x)=>n+x[k],0)
+ return {finish:ids.filter(id=>a.cars[id].done&&!a.cars[id].out).length,passes:sum('passes'),manualSaves:sum('manualSaves'),autoSaves:sum('autoSaves'),clean:sum('clean'),exits:sum('exits'),best:ids.map(id=>({id,t:t.d[id].best})).filter(x=>x.t!=null).sort((p,q)=>p.t-q.t)[0]||null}
+}
+function feedback(t,a,id,v,arg,before,after){
+ if(before===after)return
+ if(v==='box')push(t,a,id,after==null?name(id)+' · PIT CALL CANCELLED':name(id)+' · '+S.TIRES[after]+' BOOKED',after==null?'Staying on track':'Next pit entry',4)
+ else if(v==='mode')push(t,a,id,name(id)+' · '+S.MODES[after],after===2?'Preserve tyre life':after===0?'More speed, more wear':'Balanced pace',3)
+ else if(v==='go')push(t,a,id,name(id)+' RELEASED','Back towards the track',3)
+}
+return {action,emergency,reaction,newTrace,tick,event,summary,feedback,push}
+}
+if(typeof window!=='undefined')window.bwCockpit=bwCockpitMake(window.bwCore,window.bwShow)
+else module.exports=bwCockpitMake
 </script>
 <script>
 // FULL RACE on screen: the race above, the laps ahead below it, and seven buttons.
 // The picture of the laps ahead is one strip of road: rain falls on it as thickly as it is likely,
 // your tread runs along it as long as it lasts, and under it the road shows where a stop would put you.
 (()=>{
-const B=window.bwCore,N=B.N
+const B=window.bwCore,N=B.N,I=window.bwIntelligence,S=window.bwShow,G=window.bwCockpit
 const FD={
  name:['FULL RACE','แข่งเต็มรอบ','ပြိုင်ပွဲ အပြည့်'],
  sub:['8 laps · your plan','8 รอบ · แผนของคุณ','၈ ပတ် · သင့်အစီအစဉ်'],
@@ -4286,11 +4897,25 @@ const FD={
  by:['{s}s ahead of {t}','นำ {t} {s} วิ','{t} ထက် {s}s ရှေ့'],behind:['{s}s behind {t}','ตาม {t} {s} วิ','{t} ထက် {s}s နောက်'],
  rule:['One kind of dry tire only: +30s','ใช้ยางแห้งแบบเดียว: +30 วิ','တာယာ တစ်မျိုးတည်း: +30s'],
  think:['Trying your race with other stops…','กำลังลองแข่งใหม่ด้วยแผนอื่น…','တခြား အစီအစဉ်နဲ့ စမ်းနေတယ်…'],
- best:['No other single change was faster.','เปลี่ยนจุดเดียวแบบไหนก็ไม่เร็วกว่านี้','တစ်ခုပဲ ပြောင်းရင် ဒီထက် မမြန်ဘူး။'],
- alt:['With hindsight: {t} on lap {k}, {s}s faster','ถ้ารู้ล่วงหน้า: {t} รอบ {k} เร็วขึ้น {s} วิ','ကြိုသိခဲ့ရင်: ပတ် {k} မှာ {t}၊ {s}s ပိုမြန်'],
- skip:['With hindsight: no stop on lap {k}, {s}s faster','ถ้ารู้ล่วงหน้า: ไม่เข้าพิทรอบ {k} เร็วขึ้น {s} วิ','ကြိုသိခဲ့ရင်: ပတ် {k} မှာ မဝင်ဘဲ {s}s ပိုမြန်'],
+ best:['No faster finish found among tested single changes.','ไม่พบการเปลี่ยนจุดเดียวที่เร็วกว่าจากที่ทดสอบ','စမ်းသပ်ခဲ့သော တစ်ချက်ပြောင်းလဲမှုများတွင် ပိုမြန်သည့် ရလဒ် မတွေ့ပါ။'],
+ estimate:['Estimate from {n} simulated futures with automatic tactics','ประมาณจาก {n} การจำลองด้วยแผนอัตโนมัติ','အလိုအလျောက်နည်းဗျူဟာဖြင့် အနာဂတ် {n} ကြိမ် ခန့်မှန်းထားသည်'],
+ calcUnavailable:['Estimate unavailable','ไม่สามารถประมาณได้','ခန့်မှန်းချက် မရနိုင်ပါ'],
+ alt:['Estimated alternate: {t}, lap {k}, ≈{s}s faster','ประมาณการ: {t} รอบ {k} เร็วขึ้น ≈{s} วิ','ခန့်မှန်းချက်: ပတ် {k}၊ {t}၊ ≈{s}s ပိုမြန်'],
+ skip:['Estimated alternate: skip lap {k} stop, ≈{s}s faster','ประมาณการ: ไม่เข้าพิทรอบ {k} เร็วขึ้น ≈{s} วิ','ခန့်မှန်းချက်: ပတ် {k} မဝင်ဘဲ ≈{s}s ပိုမြန်'],
  same:['SAME RACE','แข่งเดิม','ပွဲတူ'],sameS:['try another plan','ลองแผนอื่น','တခြား အစီအစဉ်'],fresh:['NEW RACE','แข่งใหม่','ပွဲသစ်'],freshS:['new weather','อากาศใหม่','ရာသီဥတုသစ်'],menu:['MENU','เมนู','မီနူး'],menuS:['more modes','โหมดอื่น','တခြား mode'],
  offer:['Ready for a longer one?','พร้อมแข่งยาวกว่านี้ไหม?','ပိုရှည်တဲ့ပွဲ အဆင်သင့်လား။'],
+ raceSave:['SAVE RACE RECORD','บันทึกข้อมูลการแข่งขัน','ပြိုင်ပွဲမှတ်တမ်း သိမ်းရန်'],
+ raceShare:['CHALLENGE A FRIEND','ท้าเพื่อน','သူငယ်ချင်းကို စိန်ခေါ်ရန်'],
+ raceCopied:['Link copied · same grid & weather','คัดลอกลิงก์แล้ว · กริดและอากาศเดิม','လင့်ခ် ကူးပြီး · မိုးနှင့် တန်းစီပုံ တူညီ'],
+ target:['Friend’s target: {p} · {t}','เป้าหมายของเพื่อน: {p} · {t}','သူငယ်ချင်း ရည်မှန်းချက်: {p} · {t}'],
+ finishBeat:['You beat the shared target!','คุณทำได้ดีกว่าเป้าหมาย!','မျှဝေရည်မှန်းချက်ကို ကျော်ဖြတ်နိုင်ပြီ!'],
+ finishTie:['You matched the shared target.','คุณทำได้เท่าเป้าหมาย','မျှဝေရည်မှန်းချက်နှင့် တူညီသည်။'],
+ finishMiss:['Try the same race to beat the target.','ลองแข่งเดิมเพื่อชนะเป้าหมาย','ရည်မှန်းချက် ကျော်ရန် ပွဲတူ ပြန်စမ်းပါ။'],
+ duelFree:['8 PIT CALLS','8 การตัดสินใจเข้าพิท','pit ဆုံးဖြတ်ချက် ၈ ခု'],
+ duelSub:['free strategy duel','ดวลกลยุทธ์ฟรี','အခမဲ့ နည်းဗျူဟာပြိုင်ပွဲ'],
+ studioTitle:['EXPLORE STUDIO','สำรวจ Studio','Studio ကြည့်ရန်'],
+ studioSub:['Two cars · one crew · solver & driving','สองรถ · ทีมเดียว · ตัวช่วยวิเคราะห์และขับรถ','ကားနှစ်စီး · အဖွဲ့တစ်ဖွဲ့ · တွက်ချက်မှုနှင့် မောင်းနှင်မှု'],
+
  laps:['LAPS AHEAD','รอบข้างหน้า','ရှေ့က ပတ်များ'],place:['YOUR RACE','การแข่งของคุณ','သင့်ပြိုင်ပွဲ'],
 }
 ;(window.bwDicts||=[]).push(FD)
@@ -4303,7 +4928,7 @@ if(LINES)Object.assign(LINES,{
  f_sc:[['Safety car! Box? Box?'],['เซฟตี้คาร์! เข้าพิทไหม?'],['Safety car! ဝင်မလား?']],
  f_miss:[['The rain missed us!'],['ฝนไม่มา!'],['မိုး မလာဘူး!']],
 })
-const TK=['soft','hard','rain'],INK=['#ff5a6e','#f8f3ff','#4fb8ff'],who=id=>{let s=id?(window.bwPersona?bwPersona.tag(id,0):numbers[id]):T('you');return /^\d/.test(s)?'#'+s:s}
+const TK=['soft','hard','rain'],INK=['#ff5a6e','#f8f3ff','#4fb8ff'],who=id=>{if(F?.team&&(id===0||id===5))return id===0?'VEGA':'MORI';let s=id?(window.bwPersona?bwPersona.tag(id,0):numbers[id]):T('you');return /^\d/.test(s)?'#'+s:s}
 const LAP=loopLength
 
 // ---------- page ----------
@@ -4312,6 +4937,43 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #fullBox[hidden]{display:none!important}
 body.full .row,body.full article,body.full #burst,body.full #views,body.full #tools,body.full #film,body.full #menu,body.full #boards,body.full #log,body.full #review,body.full #offer,body.full #tower,body.full #predBar,body.full #predAlt,body.full #verdict,body.full footer{display:none!important}
 #fullBox{display:grid;gap:8px;margin-top:6px}
+#fTeam{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 7px}
+#fTeam[hidden],#fYield[hidden],#fTeamNote[hidden]{display:none!important}
+#fTeam button{min-height:58px;text-align:left;padding:6px 9px;border-left:5px solid var(--driver);font-size:16px;line-height:1.18}
+#fTeam button[aria-pressed=true]{background:#263b50;outline:2px solid var(--driver);outline-offset:-2px}
+#fTeam button small{display:block;font:700 11px monospace;color:#d9dcf2;margin-top:3px}
+#fTeamNote{font:700 12px/1.25 monospace;color:#ffd266;margin:0 0 6px;min-height:1.25em}
+#fYield{min-height:44px;width:100%;margin-bottom:5px;color:#64ffda}
+#actions #teamBtn{border-color:#64ffda;color:#64ffda}
+body.full.team #fGo{min-height:116px;font-size:32px}
+@media(max-height:720px){#fTeam button{min-height:46px;font-size:14px}#fTeam button small{font-size:10px}#fTeamNote{font-size:11px}}
+
+#fAfter{display:grid;gap:6px;margin-top:8px}
+#fLab[hidden],#labChoice[hidden],#labPractice[hidden]{display:none!important}
+#fLab{margin-top:8px;border:1px solid #495776;background:#151b30;border-radius:5px;padding:9px;font:14px/1.35 system-ui,sans-serif;color:#e5e8fa}
+#fLab summary{cursor:pointer;min-height:36px;font:800 16px/1.5 monospace;color:#64ffda}
+#fLab p{margin:5px 0;font-size:13px;line-height:1.38}
+#labMetric{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+#labMetric div{background:#222b44;border:1px solid #455071;min-width:0;padding:7px;border-radius:3px}
+#labMetric b{display:block;font:900 22px monospace;color:#64ffda}
+#labMetric small{display:block;font:12px/1.3 monospace;color:#d9dcf2;white-space:normal}
+#labChoice{width:100%;min-height:44px;background:#202942;color:#fff;border:1px solid #8494bc;border-radius:3px;font-size:14px;margin-top:6px}
+#labPractice{width:100%;min-height:44px;color:#64ffda;margin:5px 0}
+#labIncidents{margin:6px 0;padding:0 0 0 18px;max-height:180px;overflow:auto}
+#labIncidents li{margin:4px 0;font-size:12px;color:#c7cfe7}
+#labIncidents strong{color:#fff;display:block}
+#labPb{font-weight:700;color:#ffd266}
+#labAssumption{color:#aab4dc;font-size:11px!important}
+body.full.team #fLab select:focus-visible,body.full.team #fLab button:focus-visible{outline:2px solid #64ffda}
+
+#fAfter .fExtraRow{display:flex;flex-wrap:wrap;gap:6px}
+#fAfter button,#fAfter a{min-height:44px;display:flex;align-items:center;justify-content:center;flex:1 1 130px;font:700 11px monospace;color:#e8edf9;background:#191f36;border:1px solid #455071;border-radius:4px;padding:7px;text-decoration:none;text-align:center}
+#fAfter a{color:#64ffda;border-color:#397d79}
+#fAfter small{font:700 12px monospace;color:#b9c3df;overflow-wrap:anywhere}
+#fStudio{display:grid!important;gap:3px}
+#fStudio span{font-size:10px;color:#b9c3df}
+#fAfter [hidden]{display:none!important}
+#actions #duelFreeBtn{flex:1 1 100%;min-height:48px;color:#ffd266}
 #plan{width:100%;display:block;background:#0b0f24}
 #fT{font-size:26px;line-height:1.05;letter-spacing:-.03em}#fM{margin:4px 0 8px;font-size:16px;line-height:1.25;min-height:1.25em;color:#d9dcf2}
 #fT.fWarn{color:#ffd266}#fT.fBad{color:#ff8a76}#fT.fGood{color:#64ffda}#fT.fPur{color:#c98bff}
@@ -4337,12 +4999,95 @@ body.full .tag{font-size:20px;letter-spacing:0;padding:3px 8px}
 @media(max-width:650px) and (max-height:650px){body.full .screen canvas{width:100%;margin-left:0}#plan{width:94%;margin:0 auto}}
 @media(min-width:651px) and (min-height:541px){#fullBox{grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}body.full main{width:min(100%,1020px)}}
 @media(max-height:540px) and (orientation:landscape){body.full main{display:grid;grid-template-columns:54% 46%}body.full .screen{grid-column:1;grid-row:2}body.full header button{min-height:38px!important}body.full header{padding:0 0 4px}#fullBox{display:contents}#plan{grid-column:1;grid-row:3;height:calc(100svh - 54vw*.375 - 72px);width:auto;max-width:100%;margin:4px auto 0}#fSide{grid-column:2;grid-row:2/5;margin-left:8px}#fT{font-size:20px}#fM{font-size:13px;margin:2px 0 4px}.fRow button{min-height:46px;font-size:15px}#fTires button{min-height:50px;font-size:16px}#fBoost{min-height:48px;font-size:15px}#fGo{min-height:150px}}
+/* R4 compact broadcast cockpit; the full analytical wall is still one tap away. */
+body.showrace main{width:min(100%,1440px);padding:8px;gap:10px}
+body.showrace .screen{aspect-ratio:16/9;overflow:hidden;background:#0d142a}
+body.showrace .screen canvas{width:150%;height:100%;margin-left:-25%;display:block;max-width:none;object-fit:fill}
+body.showrace.showmap .screen canvas{width:100%;margin:0;height:100%;object-fit:contain}
+body.showrace #fullBox{display:flex;flex-direction:column;gap:8px;margin:6px 0 0;min-width:0}
+body.showrace #fullBox[hidden],body.showrace #fullBox [hidden]{display:none!important}
+body.showrace #fSide{order:1;margin:0;min-width:0;width:100%}
+body.showrace #plan{order:2;width:100%;height:auto;max-height:430px;object-fit:contain}
+body.showrace .tag{font:800 clamp(12px,2.6vw,17px)/1.15 monospace;padding:5px 7px;max-width:59%}
+body.showrace header button{min-height:44px!important}body.showrace #fTeam{gap:6px;margin:5px 0}
+body.showrace #fTeam button{min-height:52px}
+body.showrace #fTeamNote{font-size:13px;line-height:1.3}
+#rRail{display:grid;grid-template-columns:minmax(100px,34%) minmax(0,1fr);gap:6px;align-items:stretch}
+#rRail.ended{grid-template-columns:1fr}#rMapBtn{padding:3px;display:grid;justify-items:center;align-content:center;background:#101a30;border:1px solid #43536e;min-height:75px;color:#b5c6e3;font:700 11px monospace}
+#rMapCanvas{width:100%;height:auto;display:block;max-height:105px;object-fit:contain}
+#rStory{background:#151d34;border-left:3px solid #8297be;padding:8px 9px;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow-wrap:anywhere}
+#rStory[data-tone=good]{border-color:#64ffda}#rStory[data-tone=warn]{border-color:#ffd266}#rStory[data-tone=danger]{border-color:#ff705c}
+#rStory{min-height:88px}#rStoryTitle{font:900 15px/1.12 monospace;color:#fff;display:block}
+#rStoryHint{font:500 12px/1.35 system-ui;color:#d1d9eb;display:block;margin-top:3px}
+#rTools{grid-column:1/-1;display:flex;align-items:center;gap:5px}
+#rTools button,#rCamera{min-height:44px;min-width:0;font:700 12px monospace;background:#1b2440;border:1px solid #48607a;color:#e5edff;border-radius:4px;padding:6px}
+#rCamera{flex:1}#rPlan,#rReplay{flex:1}
+#rCameraNote{grid-column:1/-1;display:block;font:700 10px monospace;color:#9aafce;min-height:12px}
+#rActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(62px,23%) minmax(62px,23%);gap:6px;margin:6px 0}
+#rActions button{min-height:66px;padding:5px;line-height:1.15;font:800 13px monospace;min-width:0;overflow-wrap:anywhere}
+#rPrimary{background:#64ffda;color:#081321;border-color:#64ffda;font-size:15px!important;text-shadow:none}
+#rPrimary:disabled{background:#20324b;color:#d3e0f9;border-color:#3d5772;opacity:1!important}
+#rPrimary[data-kind=box]{background:#ffd266;color:#191107;border-color:#ffd266}
+#rPrimary[data-kind=mode]{background:#f2aa7f;color:#191107;border-color:#f2aa7f}
+#rPrimary small,#rPrimary b{display:block;color:inherit}
+#rPrimary small{font:500 11px/1.25 system-ui;margin-top:3px}
+#rBox[aria-expanded=true],#rPace[aria-expanded=true],#rPlan[aria-expanded=true]{border-color:#64ffda;color:#64ffda}
+#rActions button:focus-visible,#rTools button:focus-visible,#rMapBtn:focus-visible,#rCamera:focus-visible{outline:3px solid #fff;outline-offset:1px}
+body.showrace #fGo{min-height:110px;font-size:32px}
+@media(min-width:780px) and (orientation:landscape){
+ body.showrace main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);align-items:start}
+ body.showrace header{grid-column:1/-1;grid-row:1}
+ body.showrace .screen{grid-column:1;grid-row:2;position:sticky;top:6px}
+ body.showrace #fullBox{grid-column:2;grid-row:2;margin:0}
+ body.showrace #breaks{grid-column:1/-1;grid-row:3}
+ body.showrace footer{grid-column:1/-1}
+}
+/* R5: direct attention to drivers and the stable command row before secondary information. */
+body.showrace #fSide{display:flex;flex-direction:column;gap:5px}
+body.showrace #fSide>*{min-width:0}
+body.showrace #fT{order:0}body.showrace #fM{order:1;margin:0 0 5px}
+body.showrace #fTeam{order:2;margin:0;gap:6px}
+body.showrace #fPlay,body.showrace #fGo{order:3;margin:0}
+body.showrace #rMoment{order:4}
+body.showrace #rRail{order:5;margin:0}
+body.showrace #fTeamNote{order:6;margin:0}
+body.showrace #rReceipt{order:7}
+body.showrace #fLab{order:8}body.showrace #fAfter{order:9}
+body.showrace #fTeam button{position:relative;height:60px;min-height:60px;padding:6px 8px 9px;text-align:left;overflow:hidden;line-height:1.1}
+body.showrace #fTeam button small{font:700 11px/1.2 monospace;letter-spacing:0;color:#dce4f3;margin-top:4px;white-space:normal}
+body.showrace #fTeam button::after{content:"";position:absolute;left:7px;right:7px;bottom:4px;height:3px;background:linear-gradient(90deg,var(--tyre-col,#fff) 0 var(--rubber,0%),#39435d var(--rubber,0%) 100%);border-radius:2px;pointer-events:none}
+body.showrace #fTeam button[data-alert=slide]{border-color:#ff7965;background:#51262b;outline:2px solid #ff7965;outline-offset:-2px}
+body.showrace #fTeam button[data-alert=pit]{border-left-color:#ffd266}
+#rActions{grid-template-columns:minmax(0,1fr) minmax(70px,23%) minmax(70px,23%);margin:0 0 5px}
+#rActions button{height:76px;min-height:76px;touch-action:manipulation}
+#rPrimary{position:relative;padding:5px 5px 10px}
+#rPrimary::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:3px;border-radius:2px;background:linear-gradient(90deg,currentColor 0 var(--action-progress,0%),#75869faa var(--action-progress,0%) 100%);opacity:.65}
+#rPrimary[data-kind=catch]{background:#ff7965;color:#241018;border-color:#ff7965}
+#rPrimary[data-kind=release]{background:#64ffda;color:#081321;border-color:#64ffda}
+#rPrimary[data-kind=wait]:disabled{background:#29344e;color:#e0e8ff;opacity:1}
+#rPrimary b{font-size:clamp(12px,3.5vw,16px);line-height:1.05}
+#rPrimary small{font-size:11px;line-height:1.18;max-width:24ch;margin:4px auto 0}
+#rBox,#rPace{font-size:12px!important}
+#rMoment{min-height:29px;padding:4px 8px;border-left:3px solid #6887ac;background:#121a2d;font:700 11px/1.3 monospace;color:#cbd8ec;overflow-wrap:anywhere}
+#rMoment[data-tone=earned]{border-color:#64ffda;color:#a9f8e7}
+#rStory{min-height:75px;padding:6px 8px}
+#rStoryTitle{font-size:14px}
+#rStoryHint{font-size:12px}
+#rRail{grid-template-columns:minmax(100px,32%) minmax(0,1fr);gap:5px}
+#rReceipt{padding:10px;background:#121d34;border:1px solid #344a6b;border-radius:4px;font:700 13px/1.45 monospace;color:#e5edf9}
+#rReceipt b{color:#64ffda}
+#rReceipt small{display:block;color:#aebfdd;font:500 12px/1.4 system-ui}
+body.showrace #rRail.ended{grid-template-columns:1fr}
+body.showrace #rRail.ended #rStory{display:none}
+@media(max-height:510px) and (orientation:landscape){body.showrace #fTeam button{min-height:60px}#rActions button{height:69px;min-height:69px}#rStory{min-height:64px}}
+@media(prefers-reduced-motion:reduce){body.showrace *{scroll-behavior:auto!important;transition:none!important}}
 </style>`)
 const box=document.createElement('section');box.id='fullBox';box.hidden=true
-box.innerHTML='<canvas id=plan width=800 height=470 role=img></canvas><div id=fSide><h2 id=fT aria-live=polite></h2><p id=fM></p><div id=fPlay><div class=fRow id=fTires></div><div class=fRow id=fPace></div><button id=fBoost></button></div><button id=fGo hidden></button></div>'
+box.innerHTML='<canvas id=plan width=800 height=470 role=img></canvas><div id=fSide><div id=rRail hidden><button id=rMapBtn aria-label="Toggle full circuit map"><canvas id=rMapCanvas width=240 height=106 aria-hidden=true></canvas>MAP</button><div id=rStory><strong id=rStoryTitle></strong><small id=rStoryHint></small></div><div id=rTools><select id=rCamera aria-label="Race camera"><option value=3>Auto camera</option><option value=2>Onboard</option><option value=4>Trackside</option><option value=0>Overhead</option><option value=1>Circuit map</option></select><button id=rReplay hidden>Play highlights</button><button id=rPlan aria-expanded=false>Pit wall</button></div><small id=rCameraNote></small></div><div id=fTeam hidden><button id=fVega style="--driver:#ff644c" aria-pressed=true>VEGA 14<small></small></button><button id=fMori style="--driver:#f175b7" aria-pressed=false>MORI 27<small></small></button></div><p id=fTeamNote hidden></p><div id=rMoment hidden><span id=rMomentText></span></div><div id=rReceipt hidden><b id=rReceiptTitle></b><div id=rReceiptStats></div><small id=rReceiptBest></small></div><h2 id=fT aria-live=polite></h2><p id=fM></p><div id=fPlay><div id=rActions hidden><button id=rPrimary type=button><b id=rPrimaryTitle></b><small id=rPrimarySub></small></button><button id=rBox aria-expanded=false aria-controls=fTires>BOX</button><button id=rPace aria-expanded=false aria-controls=fPace>PACE</button></div><button id=fYield hidden></button><div class=fRow id=fTires></div><div class=fRow id=fPace></div><button id=fBoost></button></div><button id=fGo hidden></button><details id=fLab hidden><summary>RACE LAB · what changed the result?</summary><p id=labPb></p><p id=labStatus role=status></p><select id=labChoice aria-label="Tested alternate race decision" hidden></select><div id=labMetric></div><p id=labEffect></p><button id=labPractice hidden>Practice this moment</button><p id=labAssumption></p><ul id=labIncidents></ul></details><div id=fAfter hidden><small id=fChallenge hidden></small><div class=fExtraRow><button id=fShare hidden></button><button id=fRecord></button></div><small id=fShareStatus hidden role=status></small><a id=fStudio href="https://hongdam.net/box-window-studio/" target=_blank rel=noopener><b></b><span></span></a></div></div>'
 $('breaks').after(box)
 const pc=$('plan').getContext('2d')
 const text=(id,s,cls)=>{let e=$(id);if(e.textContent!==s)e.textContent=s;if(cls!=null&&e.className!==cls)e.className=cls}
+const attr=(e,k,v)=>{v=String(v);if(e.getAttribute?.(k)!==v)e.setAttribute(k,v)}
 
 // ---------- state ----------
 let F=null
@@ -4353,23 +5098,24 @@ window.bwFull={on:on1,get:()=>F,start:open,say:()=>FD}
 const ROAD=(()=>{let cum=[0];for(let i=0;i<LAP;i++)cum.push(cum[i]+Math.pow(road.limits[i],-.75));let all=cum[LAP],out=[],j=0;for(let k=0;k<=1024;k++){let q=k/1024*all;while(j<LAP&&cum[j+1]<q)j++;out.push(Math.min(LAP,j+(q-cum[j])/(cum[j+1]-cum[j]||1)))}return out})()
 const toPx=x=>{let k=Math.floor(x),f=(x-k)*1024,i=Math.floor(f);return k*LAP+ROAD[i]+(ROAD[Math.min(1024,i+1)]-ROAD[i])*(f-i)}
 
-function open(seed){
- F={seed:seed??Math.floor(Math.random()*4294967296),phase:'grid',t:0,tape:[],shot:0,held:0,seen:0,told:{},lead:0,win:null,hist:[],slow:0,flash:0,chain:0,page:0,asked:-9}
- F.a=B.make(F.seed,{});F.near=0
- beginner=true;duel=false;guest=0;n=0;scene=null;paused=false;$('actions').inert=false
+function open(seed,challenge=null,team=false){
+ resetForecast();resetLab()
+ F={team:!!team,focus:0,seed:seed??Math.floor(Math.random()*4294967296),phase:'grid',t:0,tape:[],shot:0,held:0,seen:0,told:{},lead:0,win:null,hist:[],slow:0,flash:0,chain:0,page:0,asked:-9}
+ F.a=B.make(F.seed,{team:F.team,inspect:F.team});F.show=F.team?{wall:false,drawer:null,cam:null,story:null,reel:S.newReel(),trace:G.newTrace(F.a)}:null;$('fLab').hidden=true;numbers[5]=F.team?'27':'03';F.near=0;F.challenge=challenge;$('fAfter').hidden=true;$('fShareStatus').hidden=true
+ beginner=true;duel=false;guest=0;n=0;scene=null;paused=false;$('actions').inert=false;$('fTeam').inert=$('fPlay').inert=$('fGo').inert=false;document.body.classList.remove('frozen');$('pause').textContent='II'
  try{audio??=new AudioContext();if(on)audio.resume()}catch{}
- document.body.classList.add('full','rookie');window.scrollTo(0,0)
+ document.body.classList.add('full','rookie');document.body.classList.toggle('team',F.team);document.body.classList.toggle('showrace',F.team);$('rRail').hidden=!F.team;$('rActions').hidden=!F.team;$('fTeam').hidden=$('fTeamNote').hidden=!F.team;$('fYield').hidden=true;window.scrollTo(0,0)
  stage('race');$('burst').hidden=true;box.hidden=false;$('pause').hidden=false
  $('fPlay').hidden=false;$('fGo').hidden=true;$('fPace').hidden=$('fBoost').hidden=true
  setCars(0);wet=0;actual=0;choice=0
- text('fT',T('pickT'),'');text('fM',T('pickM'))
- buttons('fTires',[0,1].map(k=>[T(TK[k]),T(TK[k]+'S'),()=>grid(k),INK[k]]))
- $('fTires').style.gridTemplateColumns='1fr 1fr'
+ text('fT',F.team?'Choose starting tyres':T('pickT'),'');text('fM',F.team?'They steer; you call the race. Vega takes your tyre, Mori the other. Each needs both dry compounds or rain tyres.':T('pickM')+(challenge?' · '+targetText(challenge):''));teamStrip()
+ buttons('fTires',[0,1].map(k=>[F.team?'START · '+S.TIRES[k]:T(TK[k]),F.team?(k===0?'Faster · wears sooner':'Slower · lasts longer'):T(TK[k]+'S'),()=>grid(k),INK[k]]))
+ $('fTires').style.gridTemplateColumns='1fr 1fr';syncShow()
 }
 function buttons(id,list){$(id).replaceChildren(...list.map(([a,b,f,ink])=>{let e=document.createElement('button');e.innerHTML=a+'<em>'+b+'</em>';e.onclick=()=>{if(!paused)f();e.blur()};if(ink)e.style.setProperty('--ink',ink);return e}))}
 function grid(k){
  if(!F||F.phase!=='grid')return
- F.start=k;F.a=B.make(F.seed,{start:k});F.phase='lights';F.t=0;tone(430+150*k)
+ F.start=k;F.a=B.make(F.seed,{start:k,team:F.team,inspect:F.team});if(F.show)F.show.trace=G.newTrace(F.a);F.phase='lights';F.t=0;tone(430+150*k)
  text('fT',T('lights'),'');text('fM','')
  $('fTires').style.gridTemplateColumns='';$('fPace').hidden=$('fBoost').hidden=false
  buttons('fTires',[0,1,2].map(i=>[T(TK[i]),T(TK[i]+'S'),()=>callBox(i),INK[i]]))
@@ -4377,11 +5123,52 @@ function grid(k){
  $('fBoost').onclick=()=>{boost();$('fBoost').blur()};$('fGo').onclick=()=>{if(performance.now()-(F?.caughtAt||0)>600)goTap();$('fGo').blur()}
  panelState()
 }
-const me=()=>F.a.cars[0],racing=()=>F?.phase==='race'
-function callBox(i){if(!racing()||me().pit||me().done||B.lapOf(me())>N.laps-1.03)return;let c=me();B.command(F.a,'box',c.next===i?null:i);tone(c.next==null?300:430+150*i,.1);panelState()}
-function pace(i){if(!racing()||me().done)return;B.command(F.a,'mode',i);tone([670,450,320][i],.07);panelState()}
-function boost(){if(!racing())return;if(!B.canBoost(F.a,me())){window.bwSound?.cue?.thud();return}B.command(F.a,'boost');tone(196,.73,'sawtooth',.052,980)}
-function goTap(){if(racing()&&me().slide&&!me().slide.stage){grab();return}let p=me().pit;if(!racing()||!p||p.stage!==1)return;if(p.t<p.ready){window.bwSound?.cue?.thud();return}B.command(F.a,'go')}
+const me=()=>F.a.cars[F.focus||0],racing=()=>F?.phase==='race'&&!paused
+const cmd=(v,arg=null,id=me().id)=>{
+ let c=F.a.cars[id],before=v==='box'?c.next:v==='mode'?c.mode:v==='go'?c.pit?.stage:null
+ B.command(F.a,v,arg,id)
+ if(F.show){let after=v==='box'?c.next:v==='mode'?c.mode:v==='go'?c.pit?.stage:null;G.feedback(F.show.trace,F.a,id,v,arg,before,after)}
+}
+const teamName=i=>['BOX WINDOW','NOK / BEE','RICHTER / #19'][i]
+function focusDriver(id){if(!F?.team||!racing()||paused||F.a.cars[id].done||id===F.focus)return;F.focus=id;if(F.show){F.show.drawer=null;F.show.cam=null;F.show.story=null;F.show.cue=null}F.cut=null;F.held=0;F.slideFor=0;F.goHtml=null;globals();panelState();tags();tone(480,.06)}
+$('fVega').onclick=()=>focusDriver(0);$('fMori').onclick=()=>focusDriver(5);$('fYield').onclick=()=>{if(!paused&&racing()){cmd('yield');panelState()}}
+function teamStrip(){
+ if(!F?.team)return
+ let a=F.a,c=me(),other=a.cars[c.id===0?5:0],q=B.teamTable(a).find(q=>q.i===0)
+ for(let id of [0,5]){
+  let x=a.cars[id],b=$(id===0?'fVega':'fMori'),t=S.TIRES[x.tire],n=x.out?'DNF':x.done?'FIN P'+B.place(a,id):x.pit?.stage===3?'PIT QUEUE':x.pit?'IN PITS':x.slide&&!x.slide.stage?'SLIDE · SAVE':x.next!=null?'PIT '+S.TIRES[x.next]:t+' '+Math.max(0,Math.round((1-x.u)*100))+'%'
+  let status=(x.done?'':'P'+B.place(a,id)+' · ')+n+(!x.done&&!x.pit&&!x.slide&&B.canBoost(a,x)?' · ⚡':'')
+  b.style.setProperty('--rubber',Math.max(0,Math.min(100,(1-x.u)*100))+'%');b.style.setProperty('--tyre-col',INK[x.tire]);attr(b,'data-alert',x.slide&&!x.slide.stage?'slide':x.pit?'pit':'')
+  attr(b,'aria-label',who(id)+' · '+status+(B.canBoost(a,x)?' · Boost ready':'')+' · select driver')
+  if(b.lastChild.textContent!==status)b.lastChild.textContent=status
+  attr(b,'aria-pressed',id===F.focus);b.disabled=F.phase!=='race'||!!x.done
+ }
+ let ad=B.advice(a,c),otherAd=B.advice(a,other),note='';if(F.phase==='grid')note='One crew · max combined points wins. Tap either driver (R to switch).'
+ else if(F.phase==='end')note='TEAM P'+B.teamRank(a)+' · '+q.points+' points'
+ else if(c.pit?.stage===3)note='Crew busy with '+who(a.crewOwner)+' · waiting '+c.pit.t.toFixed(1)+'s'
+ else if(other.pit?.stage===3)note=who(other.id)+' waiting for this crew'
+ else if(c.next!=null&&!other.done&&other.next!=null&&Math.abs(other.x-c.x)*N.lap<3)note='Both called in: expect a queue. Tap a booked tire to cancel.'
+ else if(other.slide&&!other.done)note=who(other.id)+' sliding · tap driver to follow'
+ else if(otherAd&&['Rain grip','Tire rule','Worn tires'].includes(otherAd.why))note=who(other.id)+': '+otherAd.why+' → '+T(TK[otherAd.tire])+' · switch driver'
+ else if(ad)note=who(c.id)+': '+ad.why+' → '+T(TK[ad.tire])+(ad.conflict?' · crew conflict':'')
+ else if(other.next!=null)note=who(other.id)+' boxes next lap'
+ else note='TEAM P'+B.teamRank(a)+' · '+q.points+' live pts · '+(a.crewOwner==null?'crew free':'crew: '+who(a.crewOwner))
+ // Only show a paired estimate for the exact still-current choice; never a stale recommendation.
+ let lr=F.liveResult,lk=F.phase==='race'&&lr?I.live(a,c,true):null
+ if(lk&&lr.key===lk.key&&a.T-lr.at<8&&lr.i>=24&&!otherAd&&(!other.slide||other.done)&&!c.pit){
+  note=who(c.id)+' · '+I.tire(lk.tire)+' L'+lk.line+' · ≈'+lr.points[0].toFixed(1)+' pts BOX / '+lr.points[1].toFixed(1)+' SKIP ENTRY ('+lr.i+' paired)'
+ }
+ if(F.practice&&F.phase==='race'&&a.T-F.practice.at<4)note='PRACTICE · '+F.practice.label
+ text('fTeamNote',note)
+ let y=$('fYield');y.hidden=!racing()||!B.yieldable(a,c);if(!y.hidden)text('fYield','LET '+who(other.id)+' PASS')
+}
+
+function callBox(i,id=me().id){if(!racing())return;let c=F.a.cars[id];if(!c||!B.own(F.a,c)||c.pit||c.done||B.lapOf(c)>N.laps-1.03)return;cmd('box',c.next===i?null:i,id);if(F.show)F.show.drawer=null;tone(c.next==null?300:430+150*i,.1);panelState()}
+function pace(i){if(!racing()||me().done)return;cmd('mode',i);if(F.show)F.show.drawer=null;tone([670,450,320][i],.07);panelState()}
+function boost(){if(!racing())return;if(!B.canBoost(F.a,me())){window.bwSound?.cue?.thud();return}cmd('boost');tone(196,.73,'sawtooth',.052,980)}
+function goTap(){if(racing()&&me().slide&&!me().slide.stage){grab();return}let p=me().pit;if(!racing()||!p||p.stage!==1)return;if(p.t<p.ready){window.bwSound?.cue?.thud();return}cmd('go')}
+const pauseFull0=pause
+pause=()=>{pauseFull0();if(F)$('fTeam').inert=$('fPlay').inert=$('fGo').inert=paused}
 const act0=act
 act=v=>{
  if(!F){act0(v);return}
@@ -4389,58 +5176,127 @@ act=v=>{
  if(v===4){if(F.phase!=='end')pause();return}
  if(v===8){changeView(view+1);return}
  if(paused){if(v===3)pause();return}
- if(v===7)return
+ if(v===7){if(F.team)focusDriver(F.focus===0?5:0);return}
  if(F.phase==='grid'){if(v<2)grid(v);else if(v===3)grid(0);return}
  if(F.phase==='end'){if(v===3)$('fTires').children[1]?.click();else if(v<3)$('fTires').children[v]?.click();return}
  if(!racing())return
+ if(F.show&&v===3&&G.emergency(F.a,me())){grab(G.emergency(F.a,me()).id);return}
  if(me().slide&&!me().slide.stage){if(v<4)grab();return}
  if(me().pit){if(v===3)goTap();return}
  if(v<3)callBox(v);else if(v===3)boost();else if(v===5||v===6)pace(Math.max(0,Math.min(2,me().mode+(v===5?-1:1))))
 }
 
 // A slide: the world slows down and any tap catches it. How quick you were is what it costs.
-function grab(){let s=F.slideFor||0;if(s<.1)return;F.caughtAt=performance.now();B.command(F.a,'catch',Math.min(1,s))}
-addEventListener('pointerdown',e=>{if(F&&racing()&&!paused&&me().slide&&!me().slide.stage&&!e.target.closest?.('header,dialog')){e.preventDefault();grab()}},{capture:true,passive:false})
+function grab(id=me().id){
+ if(!racing())return false
+ if(F.show){let z=F.a.cars[id],arg=G.reaction(z);if(arg==null)return false;F.caughtAt=performance.now();cmd('catch',arg,id);panelState();return !!z.slide?.stage}
+ let s=F.slideFor||0;if(s<.1)return false;F.caughtAt=performance.now();cmd('catch',Math.min(1,s));return true
+}
+addEventListener('pointerdown',e=>{
+ if(!F||!racing()||paused)return
+ if(F.show){
+  // The race image is a recovery surface too; menu/map/pace/tyre touches never
+  // become recovery commands. The main action handles its own pointer gesture.
+  if(e.target.closest?.('.screen')){let z=G.emergency(F.a,me());if(z){e.preventDefault();grab(z.id)}}
+  return
+ }
+ if(me().slide&&!me().slide.stage&&!e.target.closest?.('header,dialog,#fTeam,#rTools,#rMapBtn')){e.preventDefault();grab()}
+},{capture:true,passive:false})
 
 // ---------- the odds ----------
 // Your win chance: the rest of the race, run over and over on a second thread. Each run draws its own
 // weather, safety car and slides, so this is a count and not an opinion.
-let mill=null
-const MILL=`let job=null,on=false
-let side=null
-onmessage=e=>{if(e.data.plans){side=e.data;side.i=0;side.sums=side.plans.map(()=>0);if(!on)weigh();return}job=e.data;job.i=job.w=0;job.ts=[];job.ps=[0,0,0,0,0,0,0];if(!on){on=true;go()}}
-function go(){let j=job,z=performance.now();while(j.i<j.n&&performance.now()-z<30){let r=j.snap?B.runFrom(j.snap,j.salt+j.i*31):B.rerun(j.seed,j.i);j.i++;j.w+=r.p===1;j.ps[r.p]++;if(!j.snap)j.ts.push(r.t)}
- postMessage({id:j.id,i:j.i,w:j.w,ts:j.ts,ps:j.ps,n:j.n});if(side)weigh();if(job!==j||j.i<j.n)setTimeout(go,4);else on=false}
-function weigh(){let s=side,z=performance.now();while(s.i<s.n&&performance.now()-z<30){for(let k=0;k<s.plans.length;k++)s.sums[k]+=B.worth(B.runFrom({...s.snap,plan:s.plans[k]},s.salt+s.i*31).p);s.i++
-  if(s.i===40||s.i===100||s.i===s.n)postMessage({arms:s.key,plans:s.plans,sums:s.sums,n:s.i,race:s.race})}
- if(s.i>=s.n)side=null;else if(!on)setTimeout(()=>{if(!on&&side)weigh()},4)}`
-function ask(o){
- if(mill==null){try{mill=new Worker(URL.createObjectURL(new Blob(['const B=('+bwCoreMake+')();'+MILL],{type:'text/javascript'})));mill.onmessage=e=>heard(e.data);mill.onerror=()=>{mill=false}}catch{mill=false}}
- if(mill)mill.postMessage(o)
+let mill=null,askId=0,liveSeq=0
+function resetForecast(){
+ if(mill)mill.terminate()
+ mill=null
+ if(F){F.pending=null;F.liveReq=null;F.liveResult=null;F.forecastUnavailable=false}
 }
-let askId=0
+function ask(o){
+ if(!F||F.forecastUnavailable)return false
+ if(!mill){
+  let url
+  try{
+   url=URL.createObjectURL(new Blob(['const B=('+bwCoreMake+')();('+bwForecastWorker+')(B);'],{type:'text/javascript'}))
+   const w=new Worker(url);mill=w
+   const failure=()=>{if(mill!==w)return;w.terminate();mill=null;if(F){F.forecastUnavailable=true;F.pending=null;F.liveReq=null;F.liveResult=null;F.oddsAt=null}}
+   w.onmessage=e=>{if(mill===w)heard(e.data)};w.onerror=failure;w.onmessageerror=failure
+  }catch{if(F){F.forecastUnavailable=true;F.pending=null};return false}
+  finally{if(url)URL.revokeObjectURL(url)}
+ }
+ try{mill.postMessage(o);return true}
+ catch{resetForecast();F.forecastUnavailable=true;return false}
+}
 function heard(m){
- if(m.arms){if(F&&F.seed===m.race&&F.phase==='race'&&B.settle(F.a,m.arms,m.plans,m.sums,m.n))F.key=null;return}
+ if(m.compare){
+  let q=F?.liveReq
+  if(q&&m.id===q.id&&m.key===q.key){
+   if(m.i>=24)F.liveResult={...m,at:q.at}
+   if(m.i>=m.n)F.liveReq=null
+  }
+  return
+ }
+ if(m.arms){
+  if(F&&F.seed===m.race&&F.phase==='race'&&B.settle(F.a,m.arms,m.plans,m.sums,m.n))F.key=null
+  return
+ }
  if(!F||m.id!==askId)return
  if(F.phase==='end'){F.crews=m;return}
- if(m.i<60)return
- let p=m.w/m.i;if(F.fresh)F.fresh=m.i<m.n;else if(m.i<m.n)return
- F.goal=F.goal==null||F.fresh!=null&&F.newsAt>F.t-3?p:F.goal*.5+p*.5
- // With the win gone, the number is for the best place still in reach, and never for one below yours.
- let k=1,s=m.ps[1],p0=B.place(F.a);while(k<p0&&s<m.i*(F.aim===k?.04:.07))s+=m.ps[++k];if(k!==F.aim){F.aim=k;F.num=F.trail=null}F.reach=F.aim===1?F.goal:s/m.i
- if(m.i>=m.n){F.fresh=null;F.hist.push([B.lapOf(me()),F.goal])}
+ const req=F.pending
+ if(!req||req.id!==m.id)return
+ if(m.i>=32){
+  let p=m.w/m.i,oldAim=F.aim
+  F.goal=p
+  let k=1,s=m.ps[1],p0=F.team?1:B.place(F.a)
+  while(k<p0&&s<m.i*(oldAim===k?.04:.07))s+=m.ps[++k]
+  F.aim=k;F.reach=k===1?p:s/m.i
+  if(k!==oldAim){F.num=F.trail=F.reach}
+  F.oddsAt=req.at;F.oddsN=m.i;F.win??=p
+ }
+ if(m.i>=m.n){
+  // Fit the next sample budget to observed throughput, not a hardcoded desktop rate.
+  // The completed estimate is never displaced by a periodic tick while it is running.
+  let elapsed=Math.max(200,performance.now()-req.started)
+  F.sampleBudget=Math.round(B.cl(.65*m.n+.35*m.n*1900/elapsed,48,140))
+  F.pending=null
+  if(F.goal!=null)F.hist.push([req.lap,F.goal])
+ }
 }
 function wonder(dt){
- let c=me(),a=F.a;if(c.done){let p=B.place(a)===1&&!c.pen&&B.legal(c);F.goal=p?1:0;if(F.aim!==1)F.num=F.trail=F.goal;F.aim=1;F.reach=F.goal}
- else{let key=[c.next,c.mode,c.stops.length,c.pit?.stage,c.slide?.stage,a.scOn,B.place(a)].join()
-  if(key!==F.key&&F.t-F.asked>.25||F.t-F.asked>1.8){if(key!==F.key){F.fresh=true;F.newsAt=F.t}F.key=key;F.asked=F.t;B.crew(a);let o=B.arms(a);if(o&&o.key!==a.counted?.key&&o.key!==F.armKey){F.armKey=o.key;ask({...o,snap:B.snap(a),salt:Math.floor(a.T*89),n:240,race:F.seed})};ask({id:++askId,snap:B.snap(a),salt:Math.floor(a.T*97),n:140})}}
+ let c=me(),a=F.a
+ if(c.done&&(!F.team||a.cars[0].done&&a.cars[5].done)){
+  let p=F.team?B.teamRank(a)===1:B.place(a)===1&&!c.pen&&B.legal(c);F.goal=p?1:0
+  if(F.aim!==1)F.num=F.trail=F.goal
+  F.aim=1;F.reach=F.goal
+ }else if(!F.forecastUnavailable){
+  if(F.pending&&performance.now()-F.pending.started>15000){resetForecast();F.forecastUnavailable=true;F.oddsAt=null;return}
+  let key=(F.team?[a.cars[0],a.cars[5]]:[c]).flatMap(x=>[x.next,x.mode,x.stops.length,x.pit?.stage,x.slide?.stage]).concat(a.scOn,F.team?B.teamRank(a):B.place(a)).join()
+  // Only one outstanding estimate per race. Coalesce inputs and periodic updates.
+  if(!F.pending&&((key!==F.key&&F.t-F.asked>.25)||F.t-F.asked>2)){
+   F.key=key;F.asked=F.t;if(!F.team)B.crew(a,2)
+   let o=F.team?null:B.arms(a)
+   if(o&&o.key!==a.counted?.key&&o.key!==F.armKey){
+    F.armKey=o.key;ask({...o,snap:B.snap(a),salt:Math.floor(a.T*89),n:100,race:F.seed})
+   }
+   let id=++askId, n=F.sampleBudget||80
+   F.pending={id,at:a.T,lap:B.lapOf(c),started:performance.now()}
+   if(!ask({id,snap:B.snap(a),salt:Math.floor(a.T*97),n}))F.pending=null
+  }
+ }
+ if(F.team&&F.phase==='race'&&!F.forecastUnavailable&&!F.liveReq&&a.T-(F.liveAsked??-99)>3.5){
+  let q=I.live(a,c,true)
+  if(q&&(!F.liveResult||F.liveResult.key!==q.key||a.T-F.liveResult.at>6)){
+   let full=I.live(a,c),id='team-choice-'+(++liveSeq);F.liveAsked=a.T;F.liveReq={id,key:q.key,at:a.T}
+   if(!ask({compare:true,id,key:q.key,choices:full.choices,salt:Math.floor(a.T*127)+a.seed,n:24}))F.liveReq=null
+  }
+ }
  if(F.goal!=null){F.win??=F.goal;F.win+=(F.goal-F.win)*Math.min(1,dt*3);let to=F.reach??F.goal;F.num??=to;F.num+=(to-F.num)*Math.min(1,dt*3);F.trail??=F.num;F.trail+=(F.num-F.trail)*Math.min(1,dt*.45)}
 }
 
 // ---------- what the screen says ----------
 function panelState(){
  if(!F||F.phase==='grid'||F.phase==='end')return
- let a=F.a,c=me(),l=B.lapOf(c),w=B.wetAt(a.sky,l),left=N.laps-l,owes=!B.legal(c),t2=T(c.used[0]?'hard':'soft'),pit=c.pit
+ teamStrip();let a=F.a,c=me(),l=B.lapOf(c),w=B.wetAt(a.sky,l),left=N.laps-l,owes=!B.legal(c),t2=T(c.used[0]?'hard':'soft'),pit=c.pit
  $('fPlay').hidden=!!pit;$('fGo').hidden=!pit
  let sl=c.slide&&!c.slide.stage;if(sl){$('fPlay').hidden=true;$('fGo').hidden=false;let b=$('fGo');b.className='save';b.disabled=false;b.style.setProperty('--left',Math.round(100*(1-c.slide.t/N.catch))+'%');let h=T('catchT')+'<em>'+T('catchS')+'</em>';if(F.goHtml!==h){F.goHtml=h;b.innerHTML=h}text('fT',T('sliding'),'fBad');text('fM','');return}
  if(pit){pitState(pit);return}
@@ -4449,7 +5305,7 @@ function panelState(){
  let od=[0,1,2].map(m=>Math.round(100*B.odds(c,w,m))),scary=od[0]>=5
  ;[...$('fPace').children].forEach((b,i)=>{b.setAttribute('aria-pressed',c.mode===i);let e=b.lastChild,s=scary?T('spin',{r:od[i]}):T(['pushS','steadyS','saveS'][i]);if(e.textContent!==s)e.textContent=s;e.className=scary&&od[i]>=15?'risky':''})
  let b=$('fBoost'),can=B.canBoost(a,c),f=B.ahead(a,c),gap=f?B.gapTo(a,c,f):9,near=gap<1.2,need=B.charges(a,c,f),hit=need>0,tail=null
- for(let o of a.cars)if(o.id&&!o.pit&&!o.done&&o.x<c.x&&B.gapTo(a,o,c)<.7)tail=o
+ for(let o of a.cars)if(o.id!==c.id&&!o.pit&&!o.done&&o.x<c.x&&B.gapTo(a,o,c)<.7)tail=o
  let off=a.scOn||w>=.3;b.style.setProperty('--fill',off||c.done||F.phase!=='race'?'0%':Math.round(Math.min(1,c.fill)*100)+'%');b.style.setProperty('--two',Math.round(Math.max(0,c.fill-1)*100)+'%');b.style.color=off?'#aab4dc':'';b.className=can&&F.phase==='race'?need===2?'two':hit||tail&&!near?'near':'full':''
  text('fBoost',c.done?T('boost'):c.boost?'⚡ '+c.boost.toFixed(1)+'s':a.scOn?T('offSc'):w>=.3?T('offWet'):c.fill<1?T('fill'):F.phase!=='race'?T('boost'):hit?T(need===2?'pass2':'pass',{t:who(f.id)}):near?T('far',{t:who(f.id),s:gap.toFixed(1)}):tail?T('guard',{t:who(tail.id)}):T(c.fill>=2?'boost2':'boost'))
  if(c.done)for(let b of $('fPlay').querySelectorAll('button')){b.disabled=true;b.className=''}else for(let b of [$('fBoost'),...$('fPace').children])b.disabled=false
@@ -4466,10 +5322,71 @@ function panelState(){
  else say=['lap',owes?'owe':'both','',{k:Math.min(N.laps,Math.floor(l)+1),t:t2}]
  text('fT',T(say[0],say[3]),say[2]);text('fM',c.pen?T('cut')+': '+T('cutS'):T(say[1],say[3]))
 }
+const panelState0=panelState
+panelState=()=>{panelState0();syncShow()}
+const reducedShow=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+function syncShow(){
+ let sh=F?.show
+ if(!sh){$('rMoment').hidden=$('rReceipt').hidden=true;$('rRail').hidden=$('rActions').hidden=true;$('plan').hidden=$('fTires').hidden=false;$('fT').hidden=$('fM').hidden=false;return}
+ let a=F.a,c=me(),live=F.phase==='race',grid=F.phase==='grid',end=F.phase==='end',busy=!!c.pit||!!(c.slide&&!c.slide.stage),compact=live&&!sh.wall
+ if(!live||busy||c.done)sh.drawer=null
+ $('plan').hidden=!sh.wall&&!end
+ $('rActions').hidden=!compact
+ if(compact){$('fPlay').hidden=false;$('fGo').hidden=true}
+ $('fTires').hidden=compact&&(busy||sh.drawer!=='box')||F.phase==='lights'&&!sh.wall
+ $('fPace').hidden=grid||end||busy||(!sh.wall&&sh.drawer!=='pace')
+ $('fBoost').hidden=grid||end||busy||!sh.wall
+ $('fT').hidden=$('fM').hidden=compact
+ let q=S.story(a,c,sh.story);sh.story=q.snapshot
+ text('rStoryTitle',grid?'YOU RUN BOTH CARS':end?'TEAM P'+F.p:F.phase==='lights'?'WATCH THE LIGHTS':q.title)
+ text('rStoryHint',grid?'They steer. You choose pit stops, pace and boost.':end?'Both drivers contributed to the result.':F.phase==='lights'?'The race starts automatically.':q.hint)
+ $('rStory').setAttribute('data-tone',q.tone)
+ $('fTeamNote').hidden=compact&&!/waiting|queue|sliding|suggest|→|paired|PRACTICE|boxes next/i.test($('fTeamNote').textContent)
+ $('rPlan').setAttribute('aria-expanded',sh.wall);text('rPlan',sh.wall?'Close pit wall':'Pit wall')
+ $('rRail').className=end?'ended':'';$('rCamera').hidden=end;$('rMapBtn').hidden=end;$('rReplay').hidden=!end||!sh.clips?.length
+ if(!end){$('rCamera').value=String(view);document.body.classList.toggle('showmap',view===1)}
+ else document.body.classList.remove('showmap')
+ let ctl=S.controls(a,c),v=G.action(a,c);sh.action=v
+ $('rMoment').hidden=!live;$('rReceipt').hidden=!end
+ let recent=sh.trace.latest
+ if(live){let msg=recent&&a.T-recent.at<=7?recent.label+' · '+recent.detail:who(c.id)+' · '+(B.legal(c)?'Tyre rule complete':'Must use both dry tyres or rain tyres')
+  text('rMomentText',msg);attr($('rMoment'),'data-tone',recent&&a.T-recent.at<=7&&recent.rank>=3?'earned':'normal')
+ }
+ if(end){let m=G.summary(sh.trace,a);text('rReceiptTitle',F.practice?'YOUR PRACTICE STINT':'YOUR RACE')
+  text('rReceiptStats',(F.practice?'Final: ':'')+m.finish+'/2 finishers · '+m.passes+' competitive passes · '+m.clean+' clean timed laps · '+m.manualSaves+' manual saves')
+  text('rReceiptBest',m.best?'Best observed clean lap: '+who(m.best.id)+' · '+m.best.t.toFixed(2)+'s. Driver auto saves: '+m.autoSaves+'.':'Driver auto saves: '+m.autoSaves+'. Clean lap time requires a full line-to-line lap without a pit, slide or safety car.')
+ }
+ $('rPrimary').style.setProperty('--action-progress',Math.round((v.progress||0)*100)+'%')
+ text('rPrimaryTitle',v.label);text('rPrimarySub',v.sub)
+ attr($('rPrimary'),'data-kind',v.kind);$('rPrimary').disabled=!racing()||!v.enabled
+ $('rBox').disabled=!racing()||busy||!ctl.box;$('rPace').disabled=!racing()||busy||!ctl.pace
+ text('rBox',c.next!=null?'PIT · '+S.TIRES[c.next]:'PIT TYRES');text('rPace','PACE · '+S.MODES[c.mode]);$('rBox').setAttribute('aria-label','Pit stop and tyre selection');$('rPace').setAttribute('aria-label','Pace: '+S.MODES[c.mode]);if(live)$('fYield').hidden=busy||!racing()||!ctl.yield||compact
+ $('rBox').setAttribute('aria-expanded',sh.drawer==='box');$('rPace').setAttribute('aria-expanded',sh.drawer==='pace')
+ if(grid)text('rCameraNote','LIVE · starting grid')
+}
+$('rBox').onclick=()=>{if(racing()&&F.show){F.show.drawer=F.show.drawer==='box'?null:'box';syncShow()}}
+$('rPace').onclick=()=>{if(racing()&&F.show){F.show.drawer=F.show.drawer==='pace'?null:'pace';syncShow()}}
+$('rPlan').onclick=()=>{if(F?.show){F.show.wall=!F.show.wall;F.show.drawer=null;panelState()}}
+$('rCamera').onchange=()=>{if(F?.show){changeView(Number($('rCamera').value));F.show.cam=null;syncShow()}}
+$('rMapBtn').onclick=()=>{if(F?.show&&F.phase!=='end'){changeView(view===1?3:1);F.show.cam=null;syncShow()}}
+$('rPrimary').onpointerdown=e=>{
+ if(!F?.show||!racing()||e&&e.button!==undefined&&e.button!==0)return
+ let sh=F.show,v=G.action(F.a,me());sh.pressed=sh.action?.key;sh.handledPointer=false
+ if(v.kind==='catch'&&v.key===sh.pressed){sh.handledPointer=grab(v.id);sh.pressed=null}
+}
+$('rPrimary').onpointercancel=()=>{if(F?.show){F.show.pressed=null;F.show.handledPointer=false}}
+$('rPrimary').onclick=e=>{
+ if(!racing()||!F.show)return
+ let sh=F.show,v=G.action(F.a,me()),pressed=sh.pressed,handled=sh.handledPointer;sh.pressed=null;sh.handledPointer=false
+ if(e?.detail>0&&handled)return
+ if(!v.enabled||v.key!==sh.action?.key||e?.detail>0&&pressed!==v.key){syncShow();return}
+ if(v.kind==='box')callBox(v.arg,v.id);else if(v.kind==='mode')pace(v.arg);else if(v.kind==='boost')boost();else if(v.kind==='yield')cmd('yield');else if(v.kind==='catch')grab(v.id);else if(v.kind==='release')goTap()
+ syncShow()
+}
 function pitState(p){
  let b=$('fGo'),ready=p.stage===1&&p.t>=p.ready,busy=Math.abs(p.t-p.cross)<.42&&p.stage===1,serving=p.served&&p.stage===1&&p.t<p.served
- let main=p.stage===0?T('inT'):p.stage===2?T('outP',{p:B.place(F.a)}):ready?busy?T('carT'):T('go'):serving?T('serve',{s:(p.served-p.t).toFixed(1)}):T('wait')
- let em=ready?busy?T('car5'):T('goS'):'',cls=p.stage===2?'':ready?busy?'hot':'go':''
+ let main=p.stage===3?'WAITING FOR CREW':p.stage===0?T('inT'):p.stage===2?T('outP',{p:B.place(F.a,me().id)}):ready?busy?T('carT'):T('go'):serving?T('serve',{s:(p.served-p.t).toFixed(1)}):T('wait')
+ let em=p.stage===3?'One crew · '+p.t.toFixed(1)+'s':ready?busy?T('car5'):F.team?'Auto safe release · tap for early release':T('goS'):'',cls=p.stage===2?'':ready?busy?'hot':'go':''
  let html=main+(em?'<em>'+em+'</em>':'');if(F.goHtml!==html){F.goHtml=html;b.innerHTML=html}b.className=cls;b.disabled=!ready
  text('fT',T(TK[p.tire]),'');text('fM',T(TK[p.tire]+'S'))
 }
@@ -4477,7 +5394,7 @@ function pitState(p){
 const PUR='#c98bff'
 function chase(){
  let a=F.a,c=me(),l=B.lapOf(c);if(!a.fl||a.scOn||c.pit||c.done||l<4||c.tire===2||B.wetAt(a.sky,l)>.15)return null
- for(let o of a.cars)if(o.id&&!o.done&&!o.pit){let s=B.gapTo(a,c,o);if(s>-1.5&&s<3.5)return null}
+ for(let o of a.cars)if(o.id!==c.id&&!o.done&&!o.pit){let s=B.gapTo(a,c,o);if(s>-1.5&&s<3.5)return null}
  return {s:((a.T-c.lineT)/a.fl.t-(l-Math.floor(l)))*a.fl.t}
 }
 const stamp=(...x)=>window.bwStamp?.show(...x)
@@ -4485,7 +5402,21 @@ const later=(s,...x)=>{let f=F;setTimeout(()=>{if(F===f&&F.phase==='race'&&!paus
 function events(){
  let a=F.a
  while(F.seen<a.events.length){
-  let e=a.events[F.seen++],p=B.place(a)
+  let e=a.events[F.seen++],p=B.place(a,me().id)
+  if(F.team){
+   let sh=F.show;S.event(sh.reel,e,F.t,F.tape,me().id);G.event(sh.trace,a,e)
+   if(['passed','lost','spun','saved','crash'].includes(e.k))sh.cue={id:e.k==='passed'||e.k==='lost'?e.driver??me().id:e.id,to:F.t+1.9,reason:e.k==='passed'?'OVERTAKE':e.k==='saved'?'RECOVERY':e.k==='lost'?'POSITION LOST':'INCIDENT'}
+   if(e.k==='queue'){let q=a.audit?.findLast(x=>x.k==='queue'&&x.id===e.id&&x.T===e.T);stamp(who(e.id)+' · QUEUE',q?.crew!=null?'Crew servicing '+who(q.crew):'Shared pit crew','#ffd266',2);continue}
+   if(e.k==='unqueued'){stamp(who(e.id)+' · BOX',e.s.toFixed(1)+'s waiting','#64ffda',1.4);continue}
+   if(e.k==='yield'){stamp(who(e.id)+' · TEAM ORDER','Let teammate through','#64ffda',1.5);continue}
+   if(e.k==='out'){stamp(who(e.id)+' · P'+e.p,'Back on track','#64ffda',1.4);continue}
+   if(e.k==='cut'){stamp(who(e.id)+' · UNSAFE RELEASE','+5s','#ff523f',2.2);continue}
+   if(e.k==='flag'&&(e.id===0||e.id===5)){stamp(who(e.id)+' · FINISHED','P'+B.place(a,e.id),'#64ffda',1.5);continue}
+   if(e.k==='passed'||e.k==='lost'){if(e.driver!==me().id)continue;else if(e.id===0||e.id===5){stamp(who(e.driver)+' · P'+p,'Teammates swap positions','#64ffda',1.2);continue}}
+   if(e.k==='slide'&&(e.id===0||e.id===5)){skid();continue}
+   if(e.k==='saved'&&e.id===me().id){stamp(who(e.id)+' · SAVED','Slide caught','#64ffda',1.4);continue}
+   if(e.k==='slide'||e.k==='saved')continue
+  }
   if(e.k==='sc'){stamp(T('sc'),T('scM'),'#ffd266',2.4);window.bwSound?.cue?.safety();say('f_sc',1200)}
   else if(e.k==='crash'){later(.8,T('crashT',{t:who(e.id)}),e.why?T('why_'+e.why,{t:who(e.by)}):'','#ff8a76',1.6);if(!me().pit&&view===3){F.cut={id:e.id,to:F.t+3.6}}}
   else if(e.k==='short'){stamp(T('short',{t:who(e.id)}),e.reply?T('shortR',{t:who(e.id)}):T('shortBy',{s:Math.max(.1,e.gap).toFixed(1)}),'#ffd266',1.8)}
@@ -4502,7 +5433,7 @@ function events(){
   else if(e.k==='out')stamp(T('outP',{p:e.p}),'','#64ffda',1.6)
  }
 }
-function say(k,wait=0,tries=0){let f=F;if(LINES)setTimeout(()=>{if(F!==f||F.phase!=='race'||me().pit)return;if(k==='f_near'&&B.wetAt(F.a.sky,B.lapOf(me()))>.05)return;if(!$('stamp2').hidden||!$('radio').hidden){if(tries<4)say(k,900,tries+1);return}window.bwRadio.say('VEGA',k,2.8,true)},wait)}
+function say(k,wait=0,tries=0){let f=F;if(LINES)setTimeout(()=>{if(F!==f||F.phase!=='race'||me().pit)return;if(k==='f_near'&&B.wetAt(F.a.sky,B.lapOf(me()))>.05)return;if(!$('stamp2').hidden||!$('radio').hidden){if(tries<4)say(k,900,tries+1);return}window.bwRadio.say(F.team?who(me().id):'VEGA',k,2.8,true)},wait)}
 const kit=()=>window.bwSound?.kit?.live?.()?bwSound.kit:null
 // The stand answers a pass: louder for each one in a row, and a deep drop when you take the lead.
 function roar(k=1,top){let q=kit();window.bwSound?.cheer?.();if(!q)return;q.duck(.5,.3,.55);for(let i=0;i<Math.min(6,k+2);i++)q.note(440*Math.pow(2,[0,4,7,12,16,19][i]/12),i*.055,.16,.13,'triangle');q.note(top?130:98,0,top?.9:.4,.42,'sine',top?32:40);if(top)for(let i=0;i<4;i++)q.note(587.3*[1,1.26,1.5,2][i],.3,.9,.07,'sawtooth')}
@@ -4513,49 +5444,52 @@ const once=(k,yes)=>{if(yes&&!F.told[k]){F.told[k]=1;return true}return false}
 const update0=update
 update=dt=>{
  if(!F){update0(dt);return}
- world+=dt;let a=F.a,z0=F.phase==='race'?me().slide:null,real=dt
+ world+=dt;let a=F.a,z0=F.phase==='race'?(F.show?(G.emergency(a,me())?.slide||me().slide):me().slide):null,real=dt
  // Time runs slow while you can still catch a slide, for a blink as you get past, and at a close finish.
  if(z0&&!z0.stage)F.slideFor=(F.slideFor||0)+real
  F.slow=Math.max(0,F.slow-real);F.flash=Math.max(0,F.flash-real);dt*=z0&&!z0.stage?.35:F.slow>0?.4:1;F.t+=dt
  if(F.phase==='lights'){
   let k=Math.floor(F.t/.4);if(k!==F.lamp&&k<5){F.lamp=k;tone(420,.12,'square',.05)}
-  if(F.t>2.5){F.phase='race';tone(840,.5,'square',.06);stage('race');$('burst').hidden=true;setCars(0)}
+  if(F.t>2.5){F.phase='race';tone(840,.5,'square',.06);stage('race');$('burst').hidden=true;setCars(0);panelState()}
   t=F.t;tags();return
  }
  if(F.phase==='race'){
   F.owed=(F.owed||0)+Math.min(dt,.25)
-  while(F.owed>=1/60){F.owed-=1/60;B.step(a,1/60);if(a.over)break}
-  setCars(dt);events();globals();wonder(real);panelState();tags()
+  while(F.owed>=B.DT){F.owed-=B.DT;B.step(a,B.DT);if(F.show)G.tick(F.show.trace,a);if(a.over)break}
+  setCars(dt);events();if(F.show){let sh=F.show,q=sh.trace.latest
+   if(q?.label.startsWith('CLEAN LAP')&&q.at!==sh.lapRewardAt&&a.T-q.at<1.5&&!G.emergency(a,me())&&!me().pit&&!reducedShow()&&$('stamp2').hidden){sh.lapRewardAt=q.at;stamp(q.label,q.detail,'#64ffda',1.35);tone(660,.09,'triangle',.05,880)}
+  }if(F.team&&me().done&&!a.cars[F.focus===0?5:0].done)focusDriver(F.focus===0?5:0);globals();wonder(real);panelState();tags()
   let c=me(),l=B.lapOf(c),w=B.wetAt(a.sky,l)
   if(once('near',a.mine.p>.6&&w<.05&&B.chance(a.sky,l+1.6,l,a.mine)>.45))say('f_near')
   if(once('rain',w>.12))say('f_rain');if(once('dry',F.told.rain&&w<.2&&a.sky.comes&&l>a.sky.at+a.sky.dur))say('f_dry')
   if(once('miss',a.mine.p<.04&&!a.sky.comes&&a.sky.p0>.4&&l>2))say('f_miss')
   if(once('worn'+c.stops.length,c.u>.82&&w<.2))say('worn_vega')
-  let up=B.ahead(a,c),gu=up?B.gapTo(a,c,up):9,dn=null;for(let o of a.cars)if(o.id&&!o.done&&!o.pit&&o.x<c.x&&(!dn||o.x>dn.x))dn=o;let gd=dn?B.gapTo(a,dn,c):9
+  let up=B.ahead(a,c),gu=up?B.gapTo(a,c,up):9,dn=null;for(let o of a.cars)if(o.id!==c.id&&!o.done&&!o.pit&&o.x<c.x&&(!dn||o.x>dn.x))dn=o;let gd=dn?B.gapTo(a,dn,c):9
   if(once('last',l>=N.laps-1&&!c.pit&&!c.done)){stamp(T('last'),gu<9?T('toGo',{t:who(up.id),s:gu.toFixed(1)}):gd<9?T('chased',{t:who(dn.id),s:gd.toFixed(1)}):'','#ffd266',2.2);roar(1)}
   if(l>N.laps-1&&!c.done&&!c.slide&&Math.min(gu,gd)<1.2&&world>(F.beat||0)){F.beat=world+.5+.4*Math.min(gu,gd);window.bwSound?.cue?.beat(1-Math.min(gu,gd)/1.2)}
   if(once('line',l>N.laps-.025&&Math.min(gu,gd)<.4))F.slow=1.3
-  if(c.done&&!F.doneAt){F.doneAt=F.t;let p=B.place(a);tone(360,.55,'triangle',.15,1300)}
+  if((F.team?a.over:c.done)&&!F.doneAt){F.doneAt=F.t;let p=B.place(a,c.id);tone(360,.55,'triangle',.15,1300)}
   if(F.doneAt&&F.t>F.doneAt+(c.out?5.2:1.6))end()
  }else if(F.phase==='grid'){t=F.t;tags()}
 }
 function tags(){
  let c=me();if(F.phase==='end')return
+ if(F.team){let a=F.a,q=B.teamTable(a).find(q=>q.i===0),fresh=F.oddsAt!=null&&a.T-F.oddsAt<8&&!F.forecastUnavailable&&F.num!=null;$('cam').textContent=(F.practice?'PRACTICE · ':'TEAM ')+'P'+B.teamRank(a)+(fresh?' · WIN ≈'+Math.round(100*F.num)+'%':' · '+q.points+' pts');$('carid').textContent=who(c.id)+' · '+(c.out?'DNF':'P'+B.place(a,c.id))+' · '+T('lapS',{k:Math.min(8,Math.floor(B.lapOf(c))+1)});return}
  if(c.out){$('cam').textContent=bwWreck.word('out');return}
- let d=F.win==null?0:Math.round(100*(F.num-F.trail)),p=B.place(F.a);$('cam').textContent='P'+p+(F.win==null||c.done&&F.goal<1?'':(F.aim>1?F.aim<p?' → P'+F.aim:' · '+T('keepS'):' · '+T('winS'))+' '+Math.round(100*F.num)+'%'+(Math.abs(d)>5?d>0?'▲':'▼':''));$('cam').className=$('cam').className.replace(/ ?(up|down)\b/g,'')+(d>5?' up':d<-5?' down':'');$('carid').textContent=T('lapS',{k:Math.min(N.laps,Math.floor(B.lapOf(c))+1)})
+ let fresh=F.oddsAt!=null&&F.a.T-F.oddsAt<8&&!F.forecastUnavailable, d=!fresh||F.win==null?0:Math.round(100*(F.num-F.trail)),p=B.place(F.a);$('cam').title=fresh?T('estimate',{n:F.oddsN}):'';$('cam').textContent='P'+p+(!fresh||F.win==null||c.done&&F.goal<1?'':(F.aim>1?F.aim<p?' → P'+F.aim:' · '+T('keepS'):' · '+T('winS'))+' ≈'+Math.round(100*F.num)+'%'+(Math.abs(d)>5?d>0?'▲':'▼':''));$('cam').className=$('cam').className.replace(/ ?(up|down)\b/g,'')+(d>5?' up':d<-5?' down':'');$('carid').textContent=T('lapS',{k:Math.min(N.laps,Math.floor(B.lapOf(c))+1)})
 }
 // The game's own names, so its pictures and its sound engine follow this race.
 function globals(){
  let a=F.a,c=me(),l=B.lapOf(c),p=c.pit;wet=actual=rainBefore=forecast=Math.round(100*B.wetAt(a.sky,l));choosing=false
  if(p){
   let s=p.served||0;choice=p.tire;ideal=p.tire;errorSize=0;done=p.done;cross=p.cross>0?p.cross-s:-9
-  if(p.stage===0){mode='call';t=4-p.inTime+p.t}
+  if(p.stage===0||p.stage===3){mode='call';t=p.stage===3?2.3:4-p.inTime+p.t}
   else if(p.stage===1){mode='stop';t=Math.max(0,p.t-s)}
   else{mode='exit';release=Math.max(...p.done)+p.lag;t=p.t}
  }else{mode='race';t=a.T;choice=c.tire}
  let f=B.ahead(a,c),led=B.order(a)[0]
  delta=c===led?-.1:(led.x-c.x)*N.lap/2
- Object.assign(race,{rank:B.place(a),until:c.boost?a.T+c.boost:0,spent:c.fill<1||a.scOn||wet>=30?Math.floor(race.cars[0].x/LAP):-1,wear:Math.min(1,c.u),drive:[0,1,2][c.mode],temp:90,energy:60})
+ Object.assign(race,{focus:c.id,rank:B.place(a,c.id),until:c.boost?a.T+c.boost:0,spent:c.fill<1||a.scOn||wet>=30?Math.floor(race.cars[c.id].x/LAP):-1,wear:Math.min(1,c.u),drive:[0,1,2][c.mode],temp:90,energy:60})
 }
 function setCars(dt){
  let a=F.a,LANE=[0,-17,17,-9,12,-14]
@@ -4577,7 +5511,7 @@ function setCars(dt){
   }
   v.x=x;v.gone=!!c.pit
  }
- if(dt>0&&(!F.tape.length||F.t-F.tape.at(-1).s>=1/30)){F.tape.push({s:F.t,cars:race.cars.map(c=>c.gone?{...c,x:c.x-9000}:{...c})});if(F.tape.length>240)F.tape.shift()}
+ if(dt>0&&(!F.tape.length||F.t-F.tape.at(-1).s>=1/30)){let frame={s:F.t,cars:race.cars.map(c=>c.gone?{...c,x:c.x-9000}:{...c})};if(F.show){frame.wet=a.cars.map(c=>Math.round(100*B.wetAt(a.sky,B.lapOf(c))));S.capture(F.show.reel,frame)}F.tape.push(frame);if(F.tape.length>240)F.tape.shift()}
 }
 
 // A slide: the tail comes round. Caught, it swings back; not caught, it is once around and away again.
@@ -4606,24 +5540,79 @@ function wreck(c,v,x,dt){
 const motion0=motion
 motion=dt=>{
  if(!F){motion0(dt);return}
- if(F.phase==='end'){party();plan();return}
+ if(F.phase==='end'){if(!F.show||!renderReel(dt))party();plan();if(F.show)drawMini();return}
  let c=me()
  if(c.pit&&F.phase==='race'){
-  let keep=[view,colors.slice()];view=3;colors.splice(0,3,...INK);try{motion0(0)}finally{view=keep[0];colors.splice(0,3,...keep[1])}
+  if(F.show&&view===1){directorDraw(race.cars,0,F.t,1,[{cars:race.cars,s:F.t}],0,[],c.id);text('rCameraNote','LIVE · CIRCUIT MAP')}
+  else{if(F.show)text('rCameraNote','LIVE · '+who(c.id)+' · PIT CAM')
+  let keep=[view,colors.slice(),n,livery];view=3;colors.splice(0,3,...INK);if(F.team&&c.id===5){n=1;livery=paints[5]}try{motion0(0)}finally{view=keep[0];colors.splice(0,3,...keep[1]);n=keep[2];livery=keep[3]}}
  }else{
   let cars=(F.tape.at(-1)?.cars)||race.cars,k=F.tape.length-1,tm=F.t
-  let near=Infinity,cut=F.cut&&F.t<F.cut.to&&view===3?F.cut.id:0;race.ear=cut;for(let o of cars)if(o.id&&!o.gone)near=Math.min(near,Math.abs(o.x-cars[0].x))
+  let near=Infinity,cut=F.cut&&F.t<F.cut.to&&view===3?F.cut.id:null,focus=cut??c.id;race.ear=focus;for(let o of cars)if(o.id!==c.id&&!o.gone)near=Math.min(near,Math.abs(o.x-cars[c.id].x))
   if(F.t>F.held){let s=F.phase!=='race'?0:near<70?4:F.shot===2?0:2;F.held=F.t+(s===F.shot?1:s===4?2.6:4.2);F.shot=s}
-  let sliding=!!c.slide&&view===3;if(cut||sliding||c.done&&view===3)F.shot=4
-  directorDraw(cars,0,tm,cut||sliding?4:view===3?F.shot:view,F.tape.length?F.tape:[{s:0,cars}],Math.max(0,k),[],cut)
+  let sliding=!!c.slide&&view===3;if(cut!=null||sliding||c.done&&view===3)F.shot=4
+  let angle=cut!=null||sliding?4:view===3?F.shot:view
+  if(F.show){
+   let d=S.director(F.a,c,F.show.cam,tm,{view,reduced:reducedShow(),cue:F.show.cue||F.cut}),z=G.emergency(F.a,c)
+   if(view===3&&!reducedShow()&&z&&z.id!==c.id&&!c.pit)d={angle:4,subject:z.id,reason:'SAVE WINDOW',until:tm+.1,key:'team-recovery'}
+   F.show.cam=d;angle=d.angle;focus=d.subject;cut=focus===c.id?null:focus;race.ear=focus
+   text('rCameraNote','LIVE · '+who(focus)+' · '+d.reason)
+  }
+  let localWet=wet;if(F.show&&focus!==c.id)localWet=Math.round(100*B.wetAt(F.a.sky,B.lapOf(F.a.cars[focus])))
+  let priorWet=wet;wet=localWet;try{directorDraw(cars,0,tm,angle,F.tape.length?F.tape:[{s:0,cars}],Math.max(0,k),[],focus)}finally{wet=priorWet}
+  if(F.show){if(cut!=null){r(143,7,194,15,'#0b1020cc');txt(152,18,(F.show.cam?.key==='team-recovery'?'SAVE · ':'ELSEWHERE · ')+who(focus),Y,10)}if(!reducedShow())showAtmosphere(angle,tm,focus)}
   if(c.done&&!c.out)for(let i=0;i<60;i++)for(let y of [0,154])for(let j of [0,1])r(i*8,y+j*4,8,4,(i+j)%2?W:K)
-  if(!cut)sparks(c,cars[0],cut||sliding?4:view===3?F.shot:view)
-  if(c.boost&&!paused)for(let j=0;j<12;j++){let y=36+j*9,w=8+Math.round(noise(j+Math.floor(F.t*17))*53);r(84,y,w,1,'#72ffda88');r(396-w,y,w,1,'#72ffda88')}
-  if(F.a.scOn){let q=Math.sin(world*6)>0;r(0,0,480,5,q?Y:'#7a5d1c');r(0,153,480,5,q?'#7a5d1c':Y)}
+  if(cut==null&&(!F.show||!reducedShow())&&angle!==1)sparks(c,cars[c.id],angle)
+  if(c.boost&&!paused&&cut==null&&angle!==1&&(!F.show||!reducedShow()))for(let j=0;j<12;j++){let y=36+j*9,w=8+Math.round(noise(j+Math.floor(F.t*17))*53);r(84,y,w,1,'#72ffda88');r(396-w,y,w,1,'#72ffda88')}
+  if(F.a.scOn){let q=F.show&&reducedShow()?true:Math.sin(world*6)>0;r(0,0,480,5,q?Y:'#7a5d1c');r(0,153,480,5,q?'#7a5d1c':Y)}
   if(F.phase==='lights'||F.phase==='grid'){r(168,34,144,34,K);let k=F.phase==='grid'?-1:F.t>2.2?-1:Math.floor(F.t/.4);for(let i=0;i<5;i++){disc(184+i*28,51,11,'#1b1f33');disc(184+i*28,51,9,i<=k?'#ff3324':'#3a1c26');if(i<=k)glow(184+i*28,51,20,'#ff3324',.6)}}
   if(paused){r(0,0,480,180,'#080a2077');txt(231,94,'II',W,20)}
  }
- plan()
+ if(F.show){document.body.classList.toggle('showmap',view===1);drawMini();if(! $('plan').hidden)plan()}else plan()
+}
+function drawMini(){
+ if(!F?.show||typeof trace==='undefined')return
+ let sh=F.show,now=performance.now();if(now-(sh.mapAt??-999)<70)return;sh.mapAt=now
+ let m=$('rMapCanvas').getContext('2d'),a=F.a
+ const xy=x=>{let p=trace[Math.floor(wrap(toPx(x)))];return [(p.x-100)*.95+6,(p.y-20)*.86+5]}
+ m.fillStyle='#0d142a';m.fillRect(0,0,240,106)
+ m.lineCap='round';m.lineJoin='round'
+ m.beginPath();for(let j=0;j<=2240;j+=10){let p=trace[j%2240];m.lineTo((p.x-100)*.95+6,(p.y-20)*.86+5)}m.closePath()
+ m.lineWidth=8;m.strokeStyle='#526780';m.stroke();m.lineWidth=5;m.strokeStyle='#202b43';m.stroke();m.lineWidth=1;m.strokeStyle='#8092ad';m.stroke()
+ m.fillStyle='#ffd266';m.fillRect(44,98,80,2)
+ for(let c of [...a.cars].sort((p,q)=>Number(p.id===F.focus)-Number(q.id===F.focus))){
+  let [x,y]=xy(c.x),own=B.own(a,c);if(c.pit)y=Math.min(100,y+9)
+  m.beginPath();m.arc(x,y,c.id===F.focus?5.5:3.8,0,Math.PI*2);m.fillStyle=c.out?'#596477':paintFor({id:c.id},0);m.fill()
+  m.strokeStyle=c.id===F.focus?'#fff':own?'#ffd266':'#0b142b';m.lineWidth=c.id===F.focus?2:1;m.stroke()
+  if(c.out){m.fillStyle='#fff';m.font='10px monospace';m.fillText('×',x-3,y+3)}
+ }
+}
+function showAtmosphere(angle,tm,id){
+ if(angle!==4&&angle!==2)return
+ const cw=B.wetAt(F.a.sky,B.lapOf(F.a.cars[id])),rain=cw>.18
+ g.save()
+ if(rain&&angle===4){for(let i=0;i<15;i++){let j=(noise(i+28)+tm*.42)%1;g.globalAlpha=.1+.17*noise(i);r(80+noise(i+55)*320,135+j*17,6+24*j,1,'#9fcaff')}}
+ else if(!rain){for(let i=0;i<16;i++){let j=(noise(i+61)+tm*.014)%1,x=100+noise(i+78)*280,y=12+27*j;g.globalAlpha=.24+.22*Math.sin(tm*1.1+i)**2;r(x,y,2,3,'#ffd69a');glow(x,y,7,'#ffb35a',.22)}}
+ g.restore()
+}
+function startReel(){
+ let sh=F.show;sh.clips=S.finishReel(sh.reel,F.tape,F.focus);sh.replayOn=!!sh.clips.length&&!reducedShow();sh.clipIndex=0;sh.clipTime=0
+ if(typeof g!=='undefined'&&g.canvas){F.still=document.createElement('canvas');F.still.width=g.canvas.width;F.still.height=g.canvas.height;F.still.getContext('2d').drawImage(g.canvas,0,0);F.lift=world}
+ text('rReplay',sh.replayOn?'Stop highlights':'Play highlights')
+}
+$('rReplay').onclick=()=>{if(F?.show?.clips?.length&&F.phase==='end'){let sh=F.show;sh.replayOn=!sh.replayOn;sh.clipIndex=0;sh.clipTime=0;text('rReplay',sh.replayOn?'Stop highlights':'Play highlights')}}
+function renderReel(dt){
+ let sh=F.show;if(!sh.replayOn){text('rCameraNote','RESULT · actual race');return false}
+ let q=sh.clips[sh.clipIndex];if(!q){sh.replayOn=false;text('rReplay','Play highlights');return false}
+ let f=q.frames,duration=f.at(-1).s-f[0].s,clock=f[0].s+sh.clipTime
+ let i=f.findIndex(x=>x.s>=clock);if(i<0)i=f.length-1
+ let fr=f[i],oldWet=wet;wet=fr.wet?.[q.id]??wet
+ try{directorDraw(fr.cars,0,fr.s,reducedShow()?0:sh.clipIndex%3===1?2:4,f,i,[],q.id)}finally{wet=oldWet}
+ r(146,6,188,16,'#101a31df');txt(155,18,'REPLAY · '+q.label,Y,10)
+ text('rCameraNote','REPLAY '+(sh.clipIndex+1)+'/'+sh.clips.length+' · '+q.label)
+ sh.clipTime+=dt*.85
+ if(sh.clipTime>=Math.max(.7,duration)){sh.clipIndex++;sh.clipTime=0}
+ return true
 }
 
 // Sparks from the floor when you boost or push, and cameras in the stand when something happens.
@@ -4638,9 +5627,10 @@ function sparks(c,v,shot){
 }
 // Lanterns go up over the old city for a podium; the whole sky of them for a win.
 function party(){
- let n=F.p===1?64:F.p<4?16:0;if(!n)return
+ let n=F.p===1?64:F.p<(F.team?3:4)?16:F.show?8:0;if(!n)return
  if(!F.still){F.still=document.createElement('canvas');F.still.width=g.canvas.width;F.still.height=g.canvas.height;F.still.getContext('2d').drawImage(g.canvas,0,0);F.lift=world}
  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(F.still,0,0);g.restore()
+ if(F.show&&reducedShow())return
  for(let i=0;i<n;i++){let s=(world-F.lift)-noise(i+5)*5;if(s<0)continue;let far=noise(i+70),v=9+9*far,y=188-((s*v)%215),x=noise(i)*480+7*Math.sin(world*.5+i),k=.5+far*.8,a=Math.min(1,s/1.2)
   g.globalAlpha=a*.8;glow(x,y,15*k,'#ff9d3c',.45);g.globalAlpha=a;let w0=Math.round(7*k),h0=Math.round(9*k);r(x-w0/2,y-h0/2,w0,h0,'#ffb347');r(x-w0/2+1,y-h0/2,Math.max(1,w0-2),Math.round(h0*.5),'#ffd98a');r(x-1,y+h0/2-1,2,2,'#fff6d0');g.globalAlpha=1}
 }
@@ -4668,7 +5658,7 @@ function rainBand(y0,y1,fn,a=.62){
 }
 function tireIcon(x,y,k,a=10){disc(x,y,a,'#05060f');disc(x,y,a-1,INK[k]);disc(x,y,a-4,'#05060f');disc(x,y,2,INK[k])}
 function cloud(x,y,dark){for(let [dx,dy,a] of [[-26,4,11],[-12,-3,14],[5,-5,16],[22,1,12],[0,6,13]])disc(Math.round(x+dx),y+dy,a,dark?'#39456f':'#4a5580');for(let [dx,dy,a] of [[-24,1,9],[-11,-6,12],[5,-8,14],[21,-2,10]])disc(Math.round(x+dx),y+dy,a,dark?'#7484b8':'#8b98c4')}
-function plan(){if(F.phase==='end'&&!F.touched&&F.t-(F.endT??F.t)>0){let s=world-(F.endW??=world);F.page=s>5.5&&Math.floor(s/5.5)%2}lay(F.phase==='end'?F.page?oddsPicture:endPicture:planPicture);if(paused&&F.phase!=='end')lay(()=>{g.globalAlpha=.25;r(0,0,400,235,'#080a20');g.globalAlpha=1})}
+function plan(){if(F.team)F.page=0;if(!F.team&&F.phase==='end'&&!F.touched&&F.t-(F.endT??F.t)>0){let s=world-(F.endW??=world);F.page=s>5.5&&Math.floor(s/5.5)%2}lay(F.phase==='end'?F.page?oddsPicture:endPicture:planPicture);if(paused&&F.phase!=='end')lay(()=>{g.globalAlpha=.25;r(0,0,400,235,'#080a20');g.globalAlpha=1})}
 function planPicture(){
  let a=F.a,c=me(),l=B.lapOf(c),s=a.sky,w=B.wetAt(s,l),bel=a.mine,G0=74,G1=112,grid=F.phase==='grid'
  r(0,0,400,235,'#0b0f24');r(PX,0,N.laps*PW,G0,'#121834');for(let i=0;i<40;i++)r(PX+noise(i)*N.laps*PW,noise(i+90)*60,1,1,'#5d6796')
@@ -4679,16 +5669,16 @@ function planPicture(){
  // Tread: what you used, and what is left at this pace.
  if(grid){tread(0,N.laps,0,0,G0+2,15);tread(0,N.laps,1,0,G0+20,15)}
  else{
-  let at=0,k=F.start;for(let q of c.stops){r(lx(at),G1-9,lx(Math.min(l,q.x))-lx(at),6,INK[k]);at=q.x;k=q.to}
+  let at=0,k=c.startTire;for(let q of c.stops){r(lx(at),G1-9,lx(Math.min(l,q.x))-lx(at),6,INK[k]);at=q.x;k=q.to}
   if(l>at)r(lx(at),G1-9,(l-at)*PW,6,INK[k])
   if(!c.done){
    let stopL=c.pit?null:c.next!=null?Math.max(1,Math.floor(l+.03)+1):null,mul=MUL[c.mode],e
    if(stopL!=null&&stopL<N.laps){tread(l,stopL,c.tire,c.u,G0+5,28,mul);tread(stopL,N.laps,c.next,0,G0+5,28,mul);let x=lx(stopL);r(x-2,G0-6,4,G1-G0+6,C);tireIcon(x,G0-14,c.next,11)}
    else tread(l,N.laps,c.tire,c.u,G0+5,28,mul)
-   let k=F.phase==='race'&&!c.pit&&c.next==null?B.crew(a,2):null
+   let k=F.phase==='race'&&!c.pit&&c.next==null?(F.team?B.advice(a,c):B.crew(a,2)):null
    if(k){let x=lx(k.lap);for(let y=G0-4;y<G1;y+=6)r(x-1,y,2,3,W);tireIcon(x,G0-13,k.tire,9);big(T('crew'),x+12,G0-8,W,13)}
    for(let q of c.stops)tireIcon(lx(q.x),G1-6,q.to,6)
-   topCarAt(0,lx(l),(G0+G1)/2+6,1.15)
+   topCarAt(c.id,lx(l),(G0+G1)/2+6,1.15)
   }
  }
  // The cloud and its chance, over the lap it is most likely to reach.
@@ -4706,8 +5696,8 @@ function ghostCar(x,y){g.save();g.translate(Math.round(x),Math.round(y));g.scale
 function outPicture(){
  let a=F.a,c=me(),Y0=168,Y1=218,mid=(Y0+Y1)/2,S=46,ox=300,X=s=>ox+s*S
  r(0,134,400,2,'#2a3049')
- if(F.phase==='grid'||c.done){r(0,Y0,400,Y1-Y0,'#2a3049');for(let x=0;x<400;x+=26)r(x,mid,12,2,'#6d7699');let o=B.order(a).filter(q=>!q.out);o.forEach((q,i)=>topCarAt(q.id,350-i*58,mid+(i%2?9:-9),1.3));big('P'+B.place(a),12,159,C,24);return}
- let loss=B.pitLoss(a),pit=c.pit,rows=a.cars.filter(q=>q.id&&!q.done&&!q.pit).map(q=>({id:q.id,s:(q.x-c.x)*N.lap})),out=1+rows.filter(q=>q.s>-loss).length+a.cars.filter(q=>q.id&&!q.out&&(q.done||q.pit&&q.x>c.x)).length
+ if(F.phase==='grid'||c.done){r(0,Y0,400,Y1-Y0,'#2a3049');for(let x=0;x<400;x+=26)r(x,mid,12,2,'#6d7699');let o=B.order(a).filter(q=>!q.out);o.forEach((q,i)=>topCarAt(q.id,350-i*58,mid+(i%2?9:-9),1.3));big('P'+B.place(a,c.id),12,159,C,24);return}
+ let loss=B.pitLoss(a,c),pit=c.pit,rows=a.cars.filter(q=>q.id!==c.id&&!q.done&&!q.pit).map(q=>({id:q.id,s:(q.x-c.x)*N.lap})),out=1+rows.filter(q=>q.s>-loss).length+a.cars.filter(q=>q.id!==c.id&&!q.out&&(q.done||q.pit&&q.x>c.x)).length
  let ahead=rows.filter(q=>q.s>-loss).sort((p,q)=>p.s-q.s)[0],gap=ahead?ahead.s+loss:99,stuck=gap<1.1,col=pit?C:stuck?R:gap<2?Y:C,last=B.lapOf(c)>N.laps-1.03
  let gh=chase(),scroll=(world*150)%26;r(0,Y0,400,Y1-Y0,'#2a3049');r(0,Y0-2,400,2,W);r(0,Y1,400,2,W);for(let x=-scroll;x<400;x+=26)r(x,mid,12,2,'#6d7699')
  if(!pit&&!last){
@@ -4715,27 +5705,119 @@ function outPicture(){
   g.save();g.strokeStyle=col;g.lineWidth=3;g.setLineDash([7,4]);g.lineDashOffset=-world*14;g.strokeRect(x-22,mid-15,44,30);g.restore()
   let x1=ox-30,x0=x+30;for(let i=0;i<5;i++){let px=x1-((i/5+world*.35)%1)*(x1-x0-8);g.globalAlpha=.8;for(let j=0;j<5;j++){r(px+j,mid-j-1,3,2,col);r(px+j,mid+j,3,2,col)}g.globalAlpha=1}
   big(T('stopNow')+' → P'+out,8,159,col,20);if(!gh)big(stuck?T('stuck',{t:who(ahead.id)}):T('clear'),392,159,col,17,'right')
- }else big('P'+B.place(a),12,159,C,24)
+ }else big('P'+B.place(a,c.id),12,159,C,24)
  for(let q of rows){let x=X(q.s);if(x<-30||x>430)continue;topCarAt(q.id,x,mid+[0,-11,11,-11,11,-11][q.id],1.12)}
  if(gh){let x=bound(X(gh.s),24,384);g.globalAlpha=.75;ghostCar(x,mid+(Math.abs(x-ox)<50?12:0));g.globalAlpha=1;big(T('fl')+' '+a.fl.t.toFixed(1)+'s',392,159,PUR,16,'right')}
- if(!pit)topCarAt(0,ox,mid-(gh&&Math.abs(X(gh.s)-ox)<50?11:0),1.35)
- big(T('you'),ox,Y1+15,C,14,'center',0);if(!pit&&!last)big(T('out'),X(-loss),Y1+15,col,14,'center',0)
+ if(!pit)topCarAt(c.id,ox,mid-(gh&&Math.abs(X(gh.s)-ox)<50?11:0),1.35)
+ big(F.team?who(c.id):T('you'),ox,Y1+15,C,14,'center',0);if(!pit&&!last)big(T('out'),X(-loss),Y1+15,col,14,'center',0)
 }
 
+// ---------- Race Lab ----------
+let labWorker=null,labTimer=null,labSeq=0
+function resetLab(){
+ if(labWorker)labWorker.terminate()
+ labWorker=null;clearTimeout(labTimer);labTimer=null
+}
+function startLab(record){
+ resetLab()
+ let f=F,el=$('fLab');el.hidden=false;el.open=true
+ $('labChoice').hidden=$('labPractice').hidden=true;$('labPractice').disabled=false;$('labMetric').replaceChildren();$('labIncidents').replaceChildren()
+ text('labStatus','Replaying your exact race…');text('labEffect','');text('labAssumption','')
+ let prior={};try{prior=JSON.parse(localStorage.bwTeamMasteryR3||'{}')}catch{}
+ let m=I.mastery(prior,record,!!f.practice)
+ if(!f.practice)try{localStorage.bwTeamMasteryR3=JSON.stringify(m.all)}catch{}
+ text('labPb',f.practice?'Practice result · original P'+f.practice.rank+' / '+f.practice.points+' pts · now P'+m.current.rank+' / '+m.current.points+' pts. Not a whole-race personal best.':m.prior?(m.newBest?'New personal best!':'Same-race personal best')+' · previous P'+m.prior.rank+' / '+m.prior.points+' pts · attempt '+(m.tries+1):'First full attempt · set a personal best. Retry this seed to improve.')
+ f.lab={record,variants:[],metrics:I.metrics(f.a)};renderLabChoice();renderIncidents(I.incidents(f.a))
+ let id=++labSeq,url
+ try{
+  url=URL.createObjectURL(new Blob(['const B=('+bwCoreMake+')();const L=('+bwIntelligenceMake+')(B);('+bwLabWorker+')(B,L);'],{type:'text/javascript'}))
+  let w=new Worker(url);labWorker=w
+  let fail=()=>{if(F!==f||labWorker!==w)return;resetLab();text('labStatus','Analysis unavailable on this device. Race result and export are intact.')}
+  const watchdog=()=>{clearTimeout(labTimer);labTimer=setTimeout(fail,25000)}
+  w.onerror=fail;w.onmessageerror=fail
+  w.onmessage=e=>{
+   if(F!==f||labWorker!==w||e.data.id!==id)return;watchdog();let q=e.data
+   if(q.kind==='error'){fail();return}
+   if(q.kind==='base'){
+    f.lab.metrics=q.metrics
+    text('labStatus','Exact result reproduced. Testing '+q.total+' single decisions…')
+    renderIncidents(q.incidents)
+   }else if(q.kind==='progress')text('labStatus','Tested '+q.done+'/'+q.total+' alternate decisions…')
+   else if(q.kind==='complete'){
+    f.lab.variants=q.variants;f.lab.total=q.total
+    let improved=q.variants.filter(v=>v.change>0)
+    text('labStatus',q.variants.length?(improved.length?'Found '+improved.length+' better result'+(improved.length===1?'':'s')+' in '+q.variants.length+' effective alternatives.':'No improvement found among '+q.variants.length+' effective tests.'):'No valid alternate decision executed.')
+    text('labAssumption','Same seed and race clock; one decision altered. Other calls keep their original times and may no longer apply. These are model experiments, not proof of an optimal strategy. Practice lets you decide for yourself.')
+    if(q.variants.length){
+     let sel=$('labChoice');sel.replaceChildren(...q.variants.map((v,j)=>{let o=document.createElement('option');o.value=String(j);o.textContent=v.label+' → P'+v.metrics.rank+' / '+v.metrics.points+' pts';return o}));sel.hidden=false;sel.value='0';sel.onchange=renderLabChoice;renderLabChoice()
+    }else renderLabChoice()
+    resetLab()
+   }
+  }
+  watchdog();w.postMessage({id,record})
+ }catch(e){resetLab();text('labStatus','Analysis unavailable on this device. Race result and export are intact.')}
+ finally{if(url)URL.revokeObjectURL(url)}
+}
+function renderIncidents(incidents){
+ $('labIncidents').replaceChildren(...incidents.map(x=>{let li=document.createElement('li'),b=document.createElement('strong');b.textContent='L'+x.lap+' · '+x.title;li.append(b,document.createTextNode(x.detail));return li}))
+ if(!incidents.length){let li=document.createElement('li');li.textContent='No major recorded incident.';$('labIncidents').append(li)}
+}
+function renderLabChoice(){
+ if(!F?.lab)return
+ let a=F.lab.metrics,v=F.lab.variants[Number($('labChoice').value)]
+ if(!a)return
+ const card=(label,s)=>{let d=document.createElement('div'),small=document.createElement('small'),b=document.createElement('b'),tail=document.createElement('small');small.textContent=label;b.textContent='P'+s.rank+' · '+s.points+'pts';tail.textContent=s.drivers.map(x=>I.name(x.id)+' '+(x.retired?'DNF':'P'+x.place+' / '+x.time.toFixed(1)+'s')).join(' · ')+' · queue '+s.queue.toFixed(1)+'s';d.append(small,b,tail);return d}
+ $('labMetric').replaceChildren(card('ACTUAL',a),...(v?[card('IF CHANGED',v.metrics)]:[]))
+ $('labPractice').hidden=!v
+ if(!v){text('labEffect','');return}
+ let result=v.change>0?'Better in this run':v.change<0?'Worse in this run':'No meaningful change'
+ text('labEffect',result+' · '+(v.delta>0?'+':'')+v.delta+' points. '+v.reason+'. '+(v.missed?v.missed+' originally effective call'+(v.missed===1?'':'s')+' no longer worked. ':'')+(v.changedLater?v.changedLater+' formerly ineffective call'+(v.changedLater===1?'':'s')+' became effective.':''))
+ $('labPractice').textContent='Practice this moment · '+I.name(v.id)
+ $('labPractice').onclick=()=>practiceMoment(v)
+}
+function practiceMoment(v){
+ if(!F?.lab||F.phase!=='end')return
+ let f=F,record=f.lab.record,base=f.lab.metrics
+ $('labPractice').disabled=true;text('labStatus','Preparing exact race state…')
+ setTimeout(()=>{
+  if(F!==f)return
+  try{
+   let a=I.prefix(record,v.branch)
+   open(record.seed,null,true);grid(record.start);F.a=a;F.show.trace=G.newTrace(a,true);F.phase='race';F.t=a.T+2.5;F.owed=0;F.seen=a.events.length;F.focus=a.cars[v.id].done?(v.id===0?5:0):v.id
+   F.practice={at:a.T,label:v.label,rank:base.rank,points:base.points};F.slideFor=0
+   setCars(0);stage('race');$('burst').hidden=true;globals();panelState();tags()
+   // Pause before returning control so a critical pit/slide decision is not missed on load.
+   if(!paused)pause();window.scrollTo(0,0)
+   stamp('PRACTICE',v.label,'#64ffda',2.2)
+  }catch(e){if(F===f){text('labStatus','Could not reconstruct this practice moment. Retry the full race instead.');$('labPractice').disabled=false}}
+ },30)
+}
 // ---------- the end ----------
+function endTeam(){
+ let a=F.a;B.runOut(a);let r=B.recordRace(a),q=r.outcome.table.find(t=>t.i===0);F.phase='end';mode='fullend';F.p=r.outcome.rank
+ $('pause').hidden=true;$('fPlay').hidden=false;$('fGo').hidden=true;$('fPace').hidden=$('fBoost').hidden=$('fYield').hidden=true
+ $('cam').textContent='TEAM P'+F.p;$('carid').textContent=q.points+' POINTS'
+ text('fT',(F.p===1?'TEAM WIN':'TEAM P'+F.p)+' · '+q.points+' pts',F.p===1?'fGood':'')
+ const score=r.outcome.table.map(t=>teamName(t.i)+' '+t.points).join(' · '),wait=r.outcome.drivers.reduce((t,d)=>t+d.queue,0)
+ text('fM',score+'. '+(wait>.05?'Crew wait '+wait.toFixed(1)+'s.':'No crew queue.'))
+ buttons('fTires',[['RETRY','same race',()=>open(F.seed,null,true),C],['NEW RACE','new weather',()=>open(undefined,null,true),Y],[T('menu'),T('menuS'),leave,'#8c96bd']])
+ teamStrip();showAfter(a);resetForecast();startReel();syncShow();startLab(r);stamp(F.p===1?'TEAM WIN':'TEAM P'+F.p,q.points+' pts',F.p===1?'#64ffda':'#ffd266',2.4);if(F.p===1)window.bwSound?.cue?.win?.()
+}
 function end(){
+ if(F.team){endTeam();return}
  let a=F.a;B.runOut(a);let row=B.order(a),c=me(),p=B.place(a),o=p===1?row[1]:row[p-2],gap=Math.abs(o.total-c.total);F.phase='end';mode='fullend';F.p=p
  $('pause').hidden=true;$('fPlay').hidden=false;$('fGo').hidden=true;$('fPace').hidden=$('fBoost').hidden=true
  $('cam').textContent='P'+p;$('carid').textContent=T('name')
  text('fT',(p===1?T('win'):p<4?T('pod')+' · P'+p:'P'+p)+' · '+T(p===1?'by':'behind',{s:gap.toFixed(gap<.1?2:1),t:who(o.id)}),p<4?'fGood':'')
  if(c.out){text('fT',bwWreck.word('dnf')+' · '+T('lap',{k:Math.floor(c.out.x)+1}),'');text('fM',c.out.why&&c.out.why!=='touch'?T('why_'+c.out.why):bwWreck.word('noway'))}
  F.pre=(c.broke?T('rule')+'. ':'')+(a.fl?.id===0?T('fl')+' '+a.fl.t.toFixed(1)+'s · +40 XP. ':'');if(!c.out)text('fM',F.pre+T('think'))
- buttons('fTires',[[T('same'),T('sameS'),()=>open(F.seed),C],[T('fresh'),T('freshS'),()=>open(),Y],[T('menu'),T('menuS'),leave,'#8c96bd']])
+ buttons('fTires',[[T('same'),T('sameS'),()=>open(F.seed,F.challenge),C],[T('fresh'),T('freshS'),()=>open(),Y],[T('menu'),T('menuS'),leave,'#8c96bd']])
+ showAfter(a);
  let sv=saved();sv.runs=(sv.runs||0)+1;sv.wins=(sv.wins||0)+(p===1);try{localStorage.bwFull=JSON.stringify(sv)}catch{}
  try{bwCareer.gain([140,100,75,45,30,20][p-1]+(a.fl?.id===0?40:0));localStorage.bwCareer=JSON.stringify(bwCareer.state());bwCareer.draw()}catch{}
  stamp(c.out?bwWreck.word('dnf'):p===1?T('win'):'P'+p,p>1&&p<4?T('pod'):'',p<4?'#64ffda':'#ffd266',2.4);if(p<4)window.bwSound?.cue?.win?.();window.bwSound?.cheer?.()
  let f=F;setTimeout(()=>{if(F===f&&!c.out)hindsight()},500)
- F.goal=F.win=p===1?1:0;F.hist.push([N.laps,F.win]);ask({id:++askId,seed:F.seed,n:100})
+ F.goal=F.win=p===1?1:0;F.hist.push([N.laps,F.win]);resetForecast();ask({id:++askId,seed:F.seed,n:100})
  if(gap<.3){text('fT',T('photo')+' · P'+p+' · '+T('metres',{s:gap.toFixed(3),q:(gap*55.6).toFixed(1)}),p<4?'fGood':'');stamp(T('photo'),gap.toFixed(3)+'s','#ffd266',2.8)}
 }
 // The same race again with one stop moved or one tire changed. Both runs use the same stand-in for
@@ -4748,14 +5830,14 @@ function hindsight(){
    while(m<mx.length&&q.x>=mx[m][0])B.command(a,'mode',mx[m++][1])
    if(i<st.length&&!q.pit&&q.next==null&&q.x>st[i][0]-.5&&q.stops.length===i){B.command(a,'box',st[i][1]);i++}
    if(q.pit?.stage===1&&q.pit.t>=q.pit.ready+lag&&Math.abs(q.pit.t-q.pit.cross)>=.42)B.command(a,'go')
-   B.step(a,1/20)}return a.cars[0].total}
- let base=run(f.start,stops),list=[]
+   B.step(a,1/20)}return a.cars[0].done&&!a.cars[0].out?a.cars[0].total:null}
+ let base=run(f.start,stops),list=[];if(base==null){text('fM',F.pre+T('calcUnavailable'));return}
  stops.forEach(([l,k],i)=>{for(let d of [-2,-1,1,2]){let L=l+d,s=stops.map(x=>x.slice());s[i][0]=L;if(L>=1&&L<N.laps&&(i===0||L>stops[i-1][0])&&(i===stops.length-1||L<stops[i+1][0]))list.push([f.start,s,L,k])}
   if(stops.length>1)list.push([f.start,stops.filter((x,j)=>j!==i),l,null])
   for(let q=0;q<3;q++)if(q!==k){let s=stops.map(x=>x.slice());s[i][1]=q;list.push([f.start,s,l,q])}})
  for(let L=1;L<N.laps;L++)for(let q=0;q<3;q++)if(!stops.some(s=>s[0]===L)&&stops.length<2)list.push([f.start,[...stops,[L,q]].sort((a,b)=>a[0]-b[0]),L,q])
  let bestOf=null,i=0
- ;(function some(){if(F!==f)return;let t0=performance.now();while(i<list.length&&performance.now()-t0<9){let [s,st,L,k]=list[i++],v=base-run(s,st);if(v>.35&&(!bestOf||v>bestOf.v))bestOf={v,L,k}}
+ ;(function some(){if(F!==f)return;let t0=performance.now();while(i<list.length&&performance.now()-t0<9){let [s,st,L,k]=list[i++],time=run(s,st),v=time==null?-Infinity:base-time;if(v>.35&&(!bestOf||v>bestOf.v))bestOf={v,L,k}}
   if(i<list.length){setTimeout(some,0);return}
   F.alt=bestOf;text('fM',F.pre+(bestOf?T(bestOf.k==null?'skip':'alt',{t:T(TK[bestOf.k||0]),k:bestOf.L,s:bestOf.v.toFixed(1)}):T('best')))
  })()
@@ -4768,16 +5850,16 @@ function endPicture(){
  for(let i=0;i<=N.laps;i++)r(lx(i)-1,6,1,206,'#3a4570')
  if(a.sc?.from!=null){g.globalAlpha=.22;r(lx(a.sc.from),6,a.sc.len*PW,206,Y);g.globalAlpha=1;big('SC',lx(a.sc.from+a.sc.len/2),44,Y,14,'center')}
  let shown=Math.min(160,Math.floor((F.t-(F.endT??=F.t))*70))
- for(let id of [5,4,3,2,1,0]){g.beginPath();let y=null,stop=a.cars[id].out?.x*20;for(let i=0;i<=shown&&!(i>stop);i++){let Y2=py(F.chart[i][id]);y=y==null?Y2:y+(Y2-y)*.5;g.lineTo(lx(i/20),y)}g.lineJoin='round';if(!id){g.strokeStyle='#0b0f24';g.lineWidth=11;g.stroke()}g.strokeStyle=id?paints[id]:livery||R;g.lineWidth=id?3:7;g.globalAlpha=id?.75:1;g.stroke();g.globalAlpha=1}
+ for(let id of [5,4,3,2,1,0]){g.beginPath();let y=null,stop=a.cars[id].out?.x*20;for(let i=0;i<=shown&&!(i>stop);i++){let Y2=py(F.chart[i][id]);y=y==null?Y2:y+(Y2-y)*.5;g.lineTo(lx(i/20),y)}g.lineJoin='round';if(!id){g.strokeStyle='#0b0f24';g.lineWidth=11;g.stroke()}g.strokeStyle=id?paints[id]:livery||R;g.lineWidth=B.own(a,a.cars[id])?7:3;g.globalAlpha=B.own(a,a.cars[id])?1:.75;g.stroke();g.globalAlpha=1}
  for(let c of a.cars)if(c.out&&c.out.x*20<=shown)big('×',lx(c.out.x),py(F.chart[Math.min(160,Math.floor(c.out.x*20))][c.id])+8,'#ff8a76',24,'center')
- for(let c of a.cars)for(let q of c.stops)if(q.x*20<=shown){let y=py(F.chart[Math.min(160,Math.round(q.x*20))][c.id]);if(c.id)disc(lx(q.x),y,4,INK[q.to]);else tireIcon(lx(q.x),y,q.to,11)}
- if(shown>=160)for(let c of a.cars){let p=B.place(a,c.id);big((c.out?'× ':'')+(c.id?who(c.id):T('you')),381,py(p)+5,c.id?paints[c.id]:W,c.id?13:17,'right')}
+ for(let c of a.cars)for(let q of c.stops)if(q.x*20<=shown){let y=py(F.chart[Math.min(160,Math.round(q.x*20))][c.id]);if(!B.own(a,c))disc(lx(q.x),y,4,INK[q.to]);else tireIcon(lx(q.x),y,q.to,11)}
+ if(shown>=160)for(let c of a.cars){let p=B.place(a,c.id);big((c.out?'× ':'')+((F.team||c.id)?who(c.id):T('you')),381,py(p)+5,c.id?paints[c.id]:W,c.id?13:17,'right')}
  for(let i=0;i<N.laps;i++)big(String(i+1),lx(i+.5),229,'#aab4dc',15,'center',0)
- dots(0)
+ if(!F.team)dots(0)
 }
 function dots(k){for(let i=0;i<2;i++)disc(390,218+i*11,i===k?4:3,i===k?W:'#5d6796')}
 // Your win chance through the race, and the same race run by a hundred other crews.
-$('plan').addEventListener('pointerdown',()=>{if(F?.phase==='end'){F.page=F.page?0:1;F.touched=true;window.bwSound?.cue?.tap?.()}})
+$('plan').addEventListener('pointerdown',()=>{if(F?.phase==='end'&&!F.team){F.page=F.page?0:1;F.touched=true;window.bwSound?.cue?.tap?.()}})
 function oddsPicture(){
  let a=F.a,H=F.hist,top=30,bot=108,y=p=>bot-p*(bot-top)
  r(0,0,400,235,'#0b0f24');r(PX,top,N.laps*PW,bot-top,'#151b36');rainBand(top,bot,q=>B.wetAt(a.sky,q),.4)
@@ -4792,23 +5874,56 @@ function oddsPicture(){
  let peak=Math.max(6,...cells.filter(Boolean)),hh=Math.min(6,58/peak);r(PX,base,368,2,'#8c96bd')
  cells.forEach((n,b)=>{for(let i=0;i<n;i++)r(PX+b*W0,base-(i+1)*hh,W0-1,Math.max(1,hh-1),out||lo+(b+.5)/46*(hi-lo)<mine?'#ff8a76':'#64ffda')})
  if(!out){let mx=PX+(mine-lo)/(hi-lo)*368;r(mx-1,138,3,base-138,W);big(T('you'),mx,base+17,W,15,'center',0)}
- big(ts.length<100?T('again')+' '+ts.length:T('beat',{r:beaten}),PX,130,ts.length<100?'#aab4dc':beaten>=50?C:Y,ts.length<100?15:20)
+ big(F.forecastUnavailable?T('calcUnavailable'):ts.length<100?T('again')+' '+ts.length:T('beat',{r:beaten}),PX,130,ts.length<100?'#aab4dc':beaten>=50?C:Y,ts.length<100?15:20)
  dots(1)
 }
-function leave(){F=null;document.body.classList.remove('full');box.hidden=true;race=null;wet=36;stage('ready');home()}
+function targetText(c){return T('target',{p:'P'+c.place,t:c.time===null?'DNF':c.time.toFixed(3)+'s'})}
+function showAfter(a){
+ if(!a.over)return
+ const record=B.recordRace(a),target=F.challenge,url=F.team?null:bwLinks.raceURL(location.href,a.seed,B.place(a),record.outcome.time)
+ F.record=record
+ try{localStorage[F.team?'bwLastTeamR2':'bwLastRaceR1']=JSON.stringify(record)}catch{}
+ $('fAfter').hidden=false;$('fShareStatus').hidden=true
+ $('fRecord').textContent=T('raceSave');$('fRecord').onclick=()=>{
+  let href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}))
+  let link=document.createElement('a');link.href=href;link.download='box-window-'+(F.team?'team-r2-':'r1-')+record.seed+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000)
+ }
+ $('fShare').hidden=!url;$('fShare').textContent=T('raceShare')
+ if(url)$('fShare').onclick=async()=>{
+  try{if(navigator.share){await navigator.share({title:'Box Window GP',text:targetText({place:B.place(a),time:record.outcome.time}),url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);$('fShareStatus').textContent=T('raceCopied')}
+  catch{$('fShareStatus').textContent=url}
+  $('fShareStatus').hidden=false
+ }
+ let c=$('fChallenge');c.hidden=!target
+ if(target){
+  let p=B.place(a),time=record.outcome.time
+  let compare=(time===null?1:0)-(target.time===null?1:0)||p-target.place||(time===null||target.time===null?0:Math.round(time*1000)-Math.round(target.time*1000))
+  c.textContent=targetText(target)+' · '+T(compare<0?'finishBeat':compare===0?'finishTie':'finishMiss')
+ }
+ $('fStudio').querySelector('b').textContent=T('studioTitle');$('fStudio').querySelector('span').textContent=T('studioSub')
+}
+function leave(){resetForecast();resetLab();F=null;document.body.classList.remove('full','team','showrace','showmap');numbers[5]='03';box.hidden=true;race=null;wet=36;stage('ready');home()}
 
 // ---------- the way in ----------
 const home0=home
-home=()=>{if(F){F=null;document.body.classList.remove('full');box.hidden=true;race=null}home0();entry()}
-function entry(){if(mode!=='ready'||$('fullBtn')||document.querySelector('#actions.firstPick'))return;let b=document.createElement('button');b.id='fullBtn';b.innerHTML=T('name')+'<em>'+T('sub')+'</em>';b.onclick=()=>{if(!paused)open()};$('actions').append(b)}
+home=()=>{if(F){resetForecast();resetLab();F=null;document.body.classList.remove('full','team','showrace','showmap');numbers[5]='03';box.hidden=true;race=null}home0();entry()}
+function addTeam(){if($('teamBtn'))return;let b=document.createElement('button');b.id='teamBtn';b.innerHTML='TEAM RACE<em>2 drivers · 1 pit crew</em>';b.onclick=()=>{if(!paused)open(undefined,null,true)};$('actions').append(b)}
+function entry(){if(mode!=='ready'||$('fullBtn')||document.querySelector('#actions.firstPick'))return;let b=document.createElement('button');b.id='fullBtn';b.innerHTML=T('name')+'<em>'+T('sub')+'</em>';b.onclick=()=>{if(!paused)open()};$('actions').append(b);addTeam()
+ let duelLink=bwLinks.duelURL(location.href)
+ if(duelLink){let d=document.createElement('button');d.id='duelFreeBtn';d.innerHTML=T('duelFree')+'<em>'+T('duelSub')+'</em>';d.onclick=()=>location.assign(duelLink);$('actions').append(d)}
+}
 if(mode==='ready')entry()
 const results0=results
 results=()=>{results0();if(duel)return
- let runs=0;try{runs=bwCareer.state().runs}catch{}if(runs<3)return
+ let runs=0;try{runs=bwCareer.state().runs}catch{}if(runs<3)return;addTeam()
  let b=document.createElement('button');b.innerHTML=T('name')+'<em>'+T('sub')+'</em>';b.onclick=()=>{if(!paused)open()};$('actions').append(b)
  if(!saved().runs)$('msg').textContent+=' · '+T('offer')
 }
-if(/[?#&]full\b/.test(location.search+location.hash))setTimeout(()=>open(),250)
+const incoming=bwLinks.challenge(location.href)
+if(incoming)setTimeout(()=>open(incoming.seed,incoming),250)
+else if(window.bwPreferTeam||/[?#&]team\b/.test(location.search+location.hash))setTimeout(()=>open(undefined,null,true),250)
+else if(/[?#&]full\b/.test(location.search+location.hash))setTimeout(()=>open(),250)
 })()
 </script>
 <script>
@@ -5258,8 +6373,8 @@ bend=(s,time)=>{
  let {cx,offset}=api.top
  g.save();g.beginPath();g.rect(0,0,480,158);g.clip()
  let P=(x,y,z)=>[x-cx,offset+curve(x)+y-z*1.15,1+z*.02]
- paint(set,time,P,'top',s.frames[0][0]);g.restore()
- let e=main(set,time);if(e&&!paused){let q=time-e.t0,c=seen(e,q),me=s.frames[Math.min(s.frames.length-1,Math.floor(time*FPS))][0],near=e.id===0||clip?.focus===e.id?1:1-smooth((abs(c.x-me.x)-95)/70),k=near*smooth((q+.05)/.3)*(1-smooth((q-(e.out?5.6:e.D-.35))/.45));if(k>.01)post(1+.95*k,c.x-cx,offset+curve(c.x)+c.y-6,jolt(set,time)*.6)}
+ paint(set,time,P,'top',s.frames[0][s.focus||0]);g.restore()
+ let e=main(set,time);if(e&&!paused){let q=time-e.t0,c=seen(e,q),me=s.frames[Math.min(s.frames.length-1,Math.floor(time*FPS))][s.focus||0],near=e.id===(s.focus||0)||clip?.focus===e.id?1:1-smooth((abs(c.x-me.x)-95)/70),k=near*smooth((q+.05)/.3)*(1-smooth((q-(e.out?5.6:e.D-.35))/.45));if(k>.01)post(1+.95*k,c.x-cx,offset+curve(c.x)+c.y-6,jolt(set,time)*.6)}
 }
 function cam(hits,time,cars,me,target){
  let normal=me.x+min(28,max(-28,(target.x-me.x)*.48)),set=fxOf(hits);if(!set)return normal
@@ -5287,7 +6402,7 @@ const side0=sideFrame
 sideFrame=(q,ix,record,focus)=>{
  side0(q,ix,record,focus);let set=cur&&cur.set;if(!set)return
  let me=q.cars[focus],pan=me.x+3.2*sin(q.s*2),P=(x,y,z)=>{let sc=3.73+y*.012;return [240+(x-pan)*4.3,116+30*Math.tanh(y/14)-z*sc,sc]}
- g.save();g.beginPath();g.rect(0,0,480,160);g.clip();paint(set,q.s,P,'side',q.cars[0]);g.restore()
+ g.save();g.beginPath();g.rect(0,0,480,160);g.clip();paint(set,q.s,P,'side',q.cars[focus]);g.restore()
  let e=main(set,q.s);if(e&&!cur.pip){let s=q.s-e.t0,flat=e.kind.startsWith('spin')||['slapper','jturn'].includes(e.kind);post(1+(flat?.32:.0)*smooth(s/.25)*(1-smooth((s-e.D+.4)/.4)),240,112,jolt(set,q.s),160)}
 }
 // cockpit: rivals ahead in 3D, wreckage in perspective, and your own tumble turns the world over
@@ -5324,7 +6439,7 @@ const small=document.createElement('canvas');small.width=480;small.height=180
 function pip(cars,i,s,frames,k,hits,angle,focus){
  let set=fxOf(hits);if(!set||clip&&clip.focus==null&&!clip.pit)return
  let e=main(set,s);if(!e||angle===4&&focus===e.id)return
- let me=cars[0],c=cars.find(q=>q.id===e.id),far=abs(c.x-me.x)>(angle===2?1:angle===0?170:46),q=s-e.t0
+ let me=cars[focus||0],c=cars.find(q=>q.id===e.id),far=abs(c.x-me.x)>(angle===2?1:angle===0?170:46),q=s-e.t0
  if(!(angle===1||e.out&&far)||q<-.02||angle!==1&&e.t0<0&&q>6)return
  let old=g,save=cur;g=small.getContext('2d');cur={...cur,pip:true};try{sideFrame({cars,s},k,frames,e.id)}finally{g=old;cur=save}
  let grow=smooth((q+.02)/.18)*(1-smooth((q-(e.out?6.1:e.D-.1))/.3)),w=Math.round(150*grow),h=Math.round(84*grow);if(w<8)return
