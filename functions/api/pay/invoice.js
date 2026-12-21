@@ -3,21 +3,23 @@
  * POST /api/pay/invoice {slug, slip}   asks SlipOK about the slip, for the invoice's own amount
  *
  * Baht invoice pages on hongdam.net/invoice/<slug>/ (tools/build_invoice.py, her ask 2026-11-05).
- * The amount comes from functions/_invoices_data.js, never from the browser. A confirmed payment is
+ * The amount comes from KV (private:data/invoices.json, functions/_private.js), never from the browser. A confirmed payment is
  * mailed to PAY_MAIL_TO and to the invoice's own address. Secrets as /api/pay/verify.
  */
 import { checkSlip, slipOn } from './_verify.js'
-import { INVOICES } from '../../_invoices_data.js'
+import { stored } from '../../_private.js'
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
 
-export async function handle(request, env, { fetcher = fetch, waitUntil = null, invoices = INVOICES } = {}) {
+export async function handle(request, env, { fetcher = fetch, waitUntil = null, invoices = null } = {}) {
+  if (!invoices) { try { invoices = await stored(env, 'data/invoices.json', 'json') } catch { invoices = null } }
   if (request.method === 'GET') {
-    const inv = invoices[new URL(request.url).searchParams.get('slug') || '']
+    const inv = invoices?.[new URL(request.url).searchParams.get('slug') || '']
     return json({ on: !!inv && slipOn(env) })
   }
   if (request.method !== 'POST') return json({ ok: false, why: 'unread' }, 405)
+  if (!invoices) return json({ ok: false, why: 'service' }, 503)
   let body
   try { body = await request.formData() } catch { return json({ ok: false, why: 'nofile' }, 400) }
   const inv = invoices[String(body.get('slug') || '')]
