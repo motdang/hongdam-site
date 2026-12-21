@@ -3296,9 +3296,23 @@ const stop0=stop
 stop=()=>{let pickMade=choice>=0;stop0();if(beginner&&pickMade)verdict()}
 ;(function tick(){let b=$('verdict');if(!b.hidden&&(performance.now()>vUntil||mode==='ready'))b.hidden=true;requestAnimationFrame(tick)})()
 // After the run: the menu is there, and the first run is not shown again.
+const markSeen=()=>{try{localStorage.bwSeen='1'}catch{}}
+// The first run counts as seen once its first race is over, and Team Race is offered right there.
+const finish0=finish
+finish=()=>{finish0();if(!first||mode!=='report')return
+ markSeen()
+ if(!window.bwFull)return
+ let b=document.createElement('button');b.id='teamNow';b.innerHTML='TEAM RACE<em>2 drivers · 1 pit crew</em>';b.onclick=()=>{if(!paused){stage('ready');home();bwFull.start(undefined,null,true)}};$('actions').append(b)
+}
+// Main menu opens the menu, on a first visit and from a race link too.
+$('quit').onclick=()=>{
+ markSeen();if(paused)pause()
+ let u=new URL(location.href);for(let k of ['team','full'])u.searchParams.delete(k)
+ window.history.replaceState(null,'',u.pathname+u.search);location.reload()
+}
 const results0=results
 results=()=>{results0();if(duel&&guest===1)return
- if(first){first=false;try{localStorage.bwSeen='1'}catch{};$('msg').textContent+=' · '+T('hint')}
+ if(first){first=false;markSeen();$('msg').textContent+=' · '+T('hint')}
  let b=document.createElement('button');b.innerHTML=T('menu')+'<em>'+T('more')+'</em>';b.onclick=()=>{if(!paused){stage('ready');home()}};$('actions').append(b)}
 const home0=home;home=()=>{first=false;home0();label()}
 function label(){let em=$('actions').firstChild?.querySelector?.('em');if(mode==='ready'&&em&&em.textContent===L('one'))em.textContent=T('noClock')}
@@ -4608,6 +4622,16 @@ function nearest(a,c){
  }
  return {ahead,behind,up:ahead?B.gapTo(a,c,ahead):Infinity,down:behind?B.gapTo(a,behind,c):Infinity}
 }
+// Which pace suits this car now: SAVE on dead tyres or slicks in the wet, PUSH when both the tyres
+// and the tyre rule reach the flag, STEADY otherwise. The margins differ by current pace so the
+// advice does not flip back and forth.
+function paceFor(a,c){
+ let l=B.lapOf(c),left=N.laps-l,w=B.wetAt(a.sky,l)
+ if(a.scOn||left<.3)return c.mode
+ if(w>.28&&c.tire!==2||c.u>(c.mode===2?.7:.86))return 2
+ if(w<.2&&B.legal(c)&&c.u+left*B.wearRate(c.tire,w)*N.push[1]*(c.d.wear||1)<(c.mode===0?.86:.8))return 0
+ return 1
+}
 function intent(a,c){
  let l=B.lapOf(c),left=N.laps-l,w=B.wetAt(a.sky,l),p=c.pit,near=nearest(a,c),ad=B.advice(a,c)
  const make=(kind,label,sub,arg=null,enabled=true)=>({kind,label,sub,arg,enabled,id:c.id,key:[c.id,kind,arg].join(':')})
@@ -4618,11 +4642,14 @@ function intent(a,c){
   return make('box','BOX '+TIRES[ad.tire],ad.why+(ad.conflict?' · possible queue':''),ad.tire)
  if(c.mode!==2&&(w>.28&&c.tire!==2||c.u>.88||B.odds(c,w,c.mode)>.26))
   return make('mode','SAVE TYRES','Reduce slide risk',2)
+ const pace=paceFor(a,c)
+ if(c.next==null&&pace!==2&&c.mode===2)return make('mode',pace===0?'PUSH':'STEADY PACE',pace===0?'Tyres last to the finish':'Tyres are good · speed up',pace)
  if(B.yieldable(a,c))return make('yield','LET '+name(c.id===0?5:0)+' PASS','Help the faster teammate through')
  if(B.canBoost(a,c)){
   let target=near.ahead&&near.up<1.25&&!B.own(a,near.ahead)?name(near.ahead.id):null
   return make('boost',target?'BOOST · '+target:'BOOST',target?'Attack the car ahead':near.down<1?'Defend your gap':'Use stored energy')
  }
+ if(pace!==c.mode)return make('mode',['PUSH','STEADY PACE','SAVE TYRES'][pace],pace===0?'Tyres last to the finish':pace===1?'Make the tyres last':'Reduce slide risk',pace)
  if(left>1.03&&ad&&c.next==null)return make('box','BOX '+TIRES[ad.tire],ad.why+(ad.conflict?' · possible queue':''),ad.tire)
  if(c.boost)return make('none','BOOST ACTIVE',fmt(c.boost)+' remaining',null,false)
  if(a.scOn)return make('none','SAFETY CAR','No passing · plan your stop',null,false)
@@ -4732,7 +4759,7 @@ function finishReel(reel,tape,focus){
  if(!clips.length&&tape?.length){let frames=tape.slice(-85).filter(f=>frameGood(f,focus));if(frames.length>=5)clips.push({id:focus,at:frames.at(-1).s,weight:1,label:'FINAL STINT · '+name(focus),frames})}
  return clips.sort((a,b)=>a.at-b.at)
 }
-return {intent,controls,story,director,newReel,event,capture,finishReel,nearest,safeRemote,name,TIRES,MODES}
+return {intent,paceFor,controls,story,director,newReel,event,capture,finishReel,nearest,safeRemote,name,TIRES,MODES}
 }
 if(typeof window!=='undefined')window.bwShow=bwShowMake(window.bwCore)
 else module.exports=bwShowMake
@@ -5916,7 +5943,7 @@ function entry(){if(mode!=='ready'||$('fullBtn')||document.querySelector('#actio
 if(mode==='ready')entry()
 const results0=results
 results=()=>{results0();if(duel)return
- let runs=0;try{runs=bwCareer.state().runs}catch{}if(runs<3)return;addTeam()
+ let runs=0;try{runs=bwCareer.state().runs}catch{}addTeam();if(runs<3)return
  let b=document.createElement('button');b.innerHTML=T('name')+'<em>'+T('sub')+'</em>';b.onclick=()=>{if(!paused)open()};$('actions').append(b)
  if(!saved().runs)$('msg').textContent+=' · '+T('offer')
 }
@@ -6065,6 +6092,43 @@ const PIT=col(272)
 function wrapDraw(img,sx,w,dx,dy){sx=((sx%W0)+W0)%W0;let a=Math.min(w,W0-sx);g.drawImage(img,sx,0,a,H0,dx,dy,a,H0);if(a<w)g.drawImage(img,0,0,w-a,H0,dx+a,dy,w-a,H0)}
 // A layer at rate k sits at world x = follow*k + C, so on screen it drifts at (1-k) of the stands' speed.
 window.pitSky=follow=>{for(let [L,k] of [[layers.sky,.99],[layers.far,.97],[layers.mid,.92],[layers.near,.84]])wrapDraw(L,PIT-700,1400,follow*k+240-700,-42)}
+})()
+</script>
+<script>
+// Phones: a taller picture where the screen has room for it, and nothing you read in a race under 13px.
+(()=>{
+document.head.insertAdjacentHTML('beforeend',`<style>
+#fAfter button,#fAfter a{font-size:14px}#fStudio span,#fAfter small{font-size:13px}#labAssumption{font-size:13px!important}#labIncidents li,#labMetric small{font-size:13px}
+body.showrace #fTeam button small,#rPrimary small,#rMoment,#rMapBtn,#rCameraNote{font-size:12px}
+@media(max-width:650px) and (orientation:portrait){
+ header button,#setup{font-size:14px!important}
+ #actions button,body[data-phase=ready] #actions button,body:not(:lang(en)) #actions button{font-size:16px}
+ #actions button em{font-size:13px}
+ article p{font-size:15px}.tag{font-size:13px}
+ body{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+ small,footer,body:not(:lang(en)) small,#careerHead,#champHead,#careerBox,#careerPaints{font-size:12.5px}
+ #clipBtn,#tools button,#tools small{font-size:13px!important}
+ #views button{font-size:12.5px;letter-spacing:-.05em;padding:2px 1px}#careerPaints button{font-size:12.5px}
+ body.showrace .tag{font-size:clamp(13px,3.6vw,15px)}
+ body.showrace #fTeam button{height:66px;min-height:66px;font-size:17px}
+ body.showrace #fTeam button small{font-size:clamp(13px,3.6vw,15px);margin-top:5px}
+ #rPrimary b{font-size:clamp(15px,4.3vw,19px)}
+ #rPrimary small{font-size:clamp(13px,3.6vw,15px)}
+ #rBox,#rPace{font-size:clamp(13px,3.6vw,15px)!important}
+ #rMoment{font-size:clamp(13px,3.5vw,15px)}
+ #rStoryTitle{font-size:clamp(15px,4.2vw,17px)}#rStoryHint{font-size:14px}
+ #rMapBtn,#rCameraNote{font-size:13px}
+ #rTools button,#rCamera{font-size:14px}
+ body.showrace #fTeamNote{font-size:14px}
+ #rReceipt{font-size:14px}#rReceipt small{font-size:13px}
+}
+@media(max-width:650px) and (min-height:700px) and (orientation:portrait){
+ body.showrace .screen{aspect-ratio:auto;height:clamp(56.25vw,calc(100svh - 470px),76vw)}
+ body.showrace:not(.showmap) .screen canvas{position:absolute;top:0;left:50%;margin:0;width:auto;height:100%;aspect-ratio:8/3;transform:translateX(-50%)}
+ #rActions button{height:88px;min-height:88px}
+ body.showrace #fTeam button{height:72px;min-height:72px}
+}
+</style>`)
 })()
 </script>
 <script>
