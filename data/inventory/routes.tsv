@@ -38,6 +38,7 @@ route	lang	file	mark	template	service	kind	ready	action	to	sitemap	canonical	lan
 /bots/	en	docs/bots/index.html	-	tools/pages.py				Buy · ซื้อ	#buy	yes	/bots/		
 /box-window-studio/	en	docs/box-window-studio/index.html	-							no			no template
 /box-window/	en	docs/box-window/index.html	-							no			no template
+/box-window/duel/	en	docs/box-window/duel/index.html	-							no			no template
 /buy/	en	docs/buy/index.html	p-buy	tools/build_shop.py buy_page() + assets/shop.js				Message us on LINE	https://line.me/R/ti/p/@964yxgnk	noindex	/buy/	de,en,my,th,zh	
 /care/	en	docs/care/index.html	p-cat	tools/build_shop.py category()	care	category		Buy	/buy/?c=retire	yes	/care/	de,en,my,th,zh	
 /care/accident/	en	docs/care/accident/index.html	p-m	tools/build_minisites.py	accident	card	buy	Buy	/buy/?c=accident	yes	/care/accident/	de,en,my,th,zh	
