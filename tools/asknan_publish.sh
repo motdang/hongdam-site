@@ -49,5 +49,5 @@ fi
 git add -A data/asknan/columns data/asknan/ideas.txt data/asknan/cards.json data/asknan/cards.done.json data/dingbats.json docs/assets/db docs/ask-nan docs/th/ask-nan docs/og/ask-nan docs/index.html docs/th/index.html \
   docs/my/index.html docs/zh/index.html docs/de/index.html docs/sitemap.xml docs/llms.txt
 git diff --cached --quiet && { echo "asknan_publish: nothing changed"; exit 0; }
-git commit -q -m "Ask Nan $title" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git commit -q -m "Ask Nan $title"
 "$HOME/.claude/bin/pr-push" . "Ask Nan $title"

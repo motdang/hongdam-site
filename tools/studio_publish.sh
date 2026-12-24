@@ -17,5 +17,5 @@ node tools/contrast/run.mjs studio
 title=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import studio_md as M; print(M.read(sys.argv[1])[0]["title"])' "$f")
 git add -A data/studio docs/studio docs/th/studio docs/my/studio docs/zh/studio docs/de/studio docs/og/studio docs/sitemap.xml docs/llms.txt
 git diff --cached --quiet && { echo "studio_publish: nothing changed"; exit 0; }
-git commit -q -m "Studio note: $title" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git commit -q -m "Studio note: $title"
 "$HOME/.claude/bin/pr-push" . "Studio note: $title"
