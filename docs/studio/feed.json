@@ -15,6 +15,89 @@
  ],
  "items": [
   {
+   "id": "https://hongdam.net/studio/notes/n8n-stopgap-list-turns-execute-command-back-on/",
+   "url": "https://hongdam.net/studio/notes/n8n-stopgap-list-turns-execute-command-back-on/",
+   "title": "n8n's stopgap for yesterday's flaws turns Execute Command back on if pasted as written",
+   "summary": "n8n fixed seven flaws on 23 December in 1.123.112, 2.50.19 and 3.7.5. If you block nodes instead of updating, NODES_EXCLUDE replaces the default block list, and Docker's n8n:1 tag is still a March build.",
+   "content_html": "<p>n8n, the workflow automation tool, published seven security advisories on 23 December 2026, five of them rated high. The fixes are in 1.123.112, 2.50.19, 3.7.5 and the beta 3.8.1. n8n's own cloud is patched; a self-hosted n8n needs the update <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>.</p>\n<p>For anyone who cannot update today, the Onfleet advisory offers a stopgap: add two nodes (the building blocks of a workflow) to <code>NODES_EXCLUDE</code>, the setting that lists nodes n8n does not load <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. On n8n 2.x and 3.x, setting that variable for the first time replaces a default list that blocks Execute Command, the node that runs shell commands on your server <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup><sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>. Paste in only the two names and Execute Command loads again.</p>\n<h2 id=\"two-names-in-execute-command-out\">Two names in, Execute Command out</h2>\n<p>We ran n8n's published configuration package, the code that reads this setting, on 24 December 2026, with the versions that belong to each release.</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\"><code>NODES_EXCLUDE</code></th><th scope=\"col\">n8n 1.123.112</th><th scope=\"col\">n8n 2.50.19</th><th scope=\"col\">n8n 3.7.5</th></tr></thead><tbody><tr><th scope=\"row\">not set</th><td data-h=\"n8n 1.123.112\">loads</td><td data-h=\"n8n 2.50.19\">blocked</td><td data-h=\"n8n 3.7.5\">blocked</td></tr><tr><th scope=\"row\"><code>[&quot;n8n-nodes-base.onfleet&quot;, &quot;n8n-nodes-base.notion&quot;]</code></th><td data-h=\"n8n 1.123.112\">loads</td><td data-h=\"n8n 2.50.19\"><strong>loads</strong></td><td data-h=\"n8n 3.7.5\"><strong>loads</strong></td></tr><tr><th scope=\"row\"><code>n8n-nodes-base.onfleet,n8n-nodes-base.notion</code></th><td data-h=\"n8n 1.123.112\">loads</td><td data-h=\"n8n 2.50.19\"><strong>loads</strong></td><td data-h=\"n8n 3.7.5\"><strong>loads</strong></td></tr><tr><th scope=\"row\">all four names, as JSON</th><td data-h=\"n8n 1.123.112\">blocked</td><td data-h=\"n8n 2.50.19\">blocked</td><td data-h=\"n8n 3.7.5\">blocked</td></tr></tbody></table></div>\n<p>Each cell is the state of Execute Command. In the third row the value is a plain comma list instead of a JSON array. n8n reads it as an empty list, so Onfleet and Notion load too, and the configuration code printed no error <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>. On 1.x nothing is blocked by default, so there the setting only adds.</p>\n<p>n8n's documentation page states that the variable replaces the default <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup>. The advisories do not. We read all 261 on n8n's GitHub page on 24 December: 73 published since 2.0 came out on 8 December 2025 suggest <code>NODES_EXCLUDE</code>, and none of the 73 names the two nodes blocked by default <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup>.</p>\n<p>The full list, the two defaults plus the two new blocks, for a Compose file:</p>\n<div class=\"code\"><pre data-lang=\"yaml\"><code>services:\n  n8n:\n    environment:\n      NODES_EXCLUDE: &#x27;[&quot;n8n-nodes-base.executeCommand&quot;,&quot;n8n-nodes-base.localFileTrigger&quot;,&quot;n8n-nodes-base.onfleet&quot;,&quot;n8n-nodes-base.notion&quot;]&#x27;</code></pre></div>\n<p>To see what a running container has:</p>\n<div class=\"code\"><pre data-lang=\"bash\"><code>docker exec &lt;container&gt; printenv NODES_EXCLUDE</code></pre></div>\n<p>No output means the default applies. A list without <code>executeCommand</code> on 2.x or 3.x means that anyone who can edit workflows can run shell commands. If you followed an earlier n8n advisory this year, that line may already be in your file.</p>\n<h2 id=\"what-the-seven-flaws-need\">What the seven flaws need</h2>\n<p>Four of the five high ones need a login that can create and run workflows. The fifth needs an owner or admin.</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Flaw</th><th scope=\"col\">Who can use it</th><th scope=\"col\">What they get</th><th scope=\"col\">Stopgap besides limiting access</th></tr></thead><tbody><tr><th scope=\"row\">Onfleet node <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup></th><td data-h=\"Who can use it\">Member</td><td data-h=\"What they get\">Code on the server, the encryption key</td><td data-h=\"Stopgap besides limiting access\">Block Onfleet and Notion</td></tr><tr><th scope=\"row\">Code node, HTTP options <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup></th><td data-h=\"Who can use it\">Member</td><td data-h=\"What they get\">Code on the server</td><td data-h=\"Stopgap besides limiting access\">Block the Code node</td></tr><tr><th scope=\"row\">Edit Image 1 and 1.1 (n8n 1.x and 2.x) <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup></th><td data-h=\"Who can use it\">Member</td><td data-h=\"What they get\">Files and code on the server</td><td data-h=\"Stopgap besides limiting access\">Block Edit Image</td></tr><tr><th scope=\"row\">Binary data in expressions <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup></th><td data-h=\"Who can use it\">Member</td><td data-h=\"What they get\">Memory: the encryption key, other users' credentials</td><td data-h=\"Stopgap besides limiting access\">None listed</td></tr><tr><th scope=\"row\">Community packages <sup class=\"ref\"><a href=\"#s11\" aria-label=\"source 11\">11</a></sup></th><td data-h=\"Who can use it\">Owner or admin</td><td data-h=\"What they get\">Code from any npm package, though packages were switched off</td><td data-h=\"Stopgap besides limiting access\">Two settings, in the advisory</td></tr><tr><th scope=\"row\">MySQL node <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup></th><td data-h=\"Who can use it\">Anyone whose input reaches the query</td><td data-h=\"What they get\">Your database</td><td data-h=\"Stopgap besides limiting access\">Remove <code>NO_BACKSLASH_ESCAPES</code> from the server's <code>sql_mode</code></td></tr><tr><th scope=\"row\">External secrets <sup class=\"ref\"><a href=\"#s10\" aria-label=\"source 10\">10</a></sup></th><td data-h=\"Who can use it\">Member who edits credentials</td><td data-h=\"What they get\">Another project's secrets</td><td data-h=\"Stopgap besides limiting access\">Share only secrets every member may read</td></tr></tbody></table></div>\n<p>The encryption key is what n8n uses to lock the passwords and tokens you have saved in it. With it, a member can sign in as the instance owner <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>.</p>\n<p>If you are the only person with a login, the MySQL row is the one an outsider can reach, through a webhook that feeds a query. It needs a MySQL or MariaDB server running with <code>NO_BACKSLASH_ESCAPES</code> <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>. This query shows whether yours does:</p>\n<div class=\"code\"><pre data-lang=\"sql\"><code>SELECT @@GLOBAL.sql_mode;</code></pre></div>\n<p>n8n says of its stopgaps that they \"do not fully remediate the risk\" <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. The memory flaw has no node to block, so the update is the fix.</p>\n<h2 id=\"three-names-that-still-give-you-an-unpatched-n8n\">Three names that still give you an unpatched n8n</h2>\n<p>We read Docker Hub and npm on 24 December 2026 <sup class=\"ref\"><a href=\"#s13\" aria-label=\"source 13\">13</a></sup><sup class=\"ref\"><a href=\"#s14\" aria-label=\"source 14\">14</a></sup>.</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">What you ask for</th><th scope=\"col\">What you get</th><th scope=\"col\">Fixed</th></tr></thead><tbody><tr><th scope=\"row\">Docker <code>n8nio/n8n:latest</code>, <code>:stable</code></th><td data-h=\"What you get\">3.7.5</td><td data-h=\"Fixed\">yes</td></tr><tr><th scope=\"row\">Docker <code>n8nio/n8n:2</code></th><td data-h=\"What you get\">2.50.19</td><td data-h=\"Fixed\">yes</td></tr><tr><th scope=\"row\">Docker <code>n8nio/n8n:1</code></th><td data-h=\"What you get\">1.123.27, pushed 25 March 2026</td><td data-h=\"Fixed\"><strong>no</strong></td></tr><tr><th scope=\"row\">Docker <code>n8nio/n8n:3.6.8</code></th><td data-h=\"What you get\">3.6.8, 18 December</td><td data-h=\"Fixed\"><strong>no</strong></td></tr><tr><th scope=\"row\">npm <code>n8n@latest</code></th><td data-h=\"What you get\">2.50.19</td><td data-h=\"Fixed\">yes</td></tr><tr><th scope=\"row\">npm <code>n8n@stable</code></th><td data-h=\"What you get\">2.49.9, 30 November</td><td data-h=\"Fixed\"><strong>no</strong></td></tr></tbody></table></div>\n<p>The <code>1</code> tag stopped moving in March while 1.x releases went on to 1.123.112. Pulling it again changes nothing. On 1.x, write the full number:</p>\n<div class=\"code\"><pre data-lang=\"yaml\"><code>image: n8nio/n8n:1.123.112</code></pre></div>\n<p>Support for 1.x ends on 31 December 2026, a week from today, and the way to 3.x goes through 2.x <sup class=\"ref\"><a href=\"#s15\" aria-label=\"source 15\">15</a></sup>.</p>\n<p><code>latest</code> moves a 2.x install to 3.x, which has no way back without a backup <sup class=\"ref\"><a href=\"#s15\" aria-label=\"source 15\">15</a></sup><sup class=\"ref\"><a href=\"#s16\" aria-label=\"source 16\">16</a></sup>. Stay on <code>n8nio/n8n:2</code> until you have planned that move. Whichever tag you choose, n8n asks for the same version on every main, worker and webhook process <sup class=\"ref\"><a href=\"#s16\" aria-label=\"source 16\">16</a></sup>.</p>\n<h2 id=\"the-update-can-stop-workflows-that-use-community\">The update can stop workflows that use community nodes</h2>\n<p><code>N8N_COMMUNITY_PACKAGES_ENABLED=false</code> is meant to switch off community packages, the add-on nodes other people publish. Until this release it did not: packages already on disk still loaded after a restart <sup class=\"ref\"><a href=\"#s11\" aria-label=\"source 11\">11</a></sup>. An instance can have had the switch off for months while its workflows used those nodes.</p>\n<p>From this release the switch works. n8n skips the packages at startup and logs a warning that workflows using them will fail, with the package names <sup class=\"ref\"><a href=\"#s12\" aria-label=\"source 12\">12</a></sup>. Before you update, check the setting:</p>\n<div class=\"code\"><pre data-lang=\"bash\"><code>docker exec &lt;container&gt; printenv N8N_COMMUNITY_PACKAGES_ENABLED</code></pre></div>\n<p>If it says <code>false</code>, list what is installed, and decide which packages you want:</p>\n<div class=\"code\"><pre data-lang=\"bash\"><code>docker exec &lt;container&gt; ls /home/node/.n8n/nodes/node_modules</code></pre></div>\n<p>After the update, the log names the ones it skipped:</p>\n<div class=\"code\"><pre data-lang=\"bash\"><code>docker logs &lt;container&gt; 2&gt;&amp;1 | grep &quot;Community packages are not loaded&quot;</code></pre></div>\n<h2 id=\"the-order\">The order</h2>\n<ol><li>Back up the database and the encryption key.</li><li>Set the image to <code>2.50.19</code>, <code>3.7.5</code> or <code>1.123.112</code>, on every n8n and runners service, then <code>docker compose pull &amp;&amp; docker compose up -d</code>.</li><li>Run <code>docker exec &lt;container&gt; n8n --version</code>.</li><li>Read <code>NODES_EXCLUDE</code>. Put <code>executeCommand</code> and <code>localFileTrigger</code> back if they are missing and no workflow of yours needs them.</li></ol>",
+   "date_published": "2026-12-24T06:00:00+07:00",
+   "tags": [
+    "automation"
+   ],
+   "language": "en",
+   "image": "https://hongdam.net/og/studio/n/n8n-stopgap-list-turns-execute-command-back-on.jpg",
+   "_hongdam": {
+    "title_th": "วิธีแก้ชั่วคราวของ n8n สำหรับช่องโหว่ล่าสุด ถ้าใส่ตามตัวอักษรจะเปิด Execute Command กลับมา",
+    "summary_th": "n8n แก้ช่องโหว่ 7 รายการเมื่อ 23 ธ.ค. ในรุ่น 1.123.112, 2.50.19 และ 3.7.5 ถ้าเลือกบล็อก node แทนการอัปเดต ค่า NODES_EXCLUDE จะไปแทนที่รายการบล็อกเดิมทั้งชุด ส่วนแท็ก n8n:1 บน Docker ยังเป็นรุ่นเดือนมีนาคม",
+    "sources": [
+     {
+      "t": "Security update — 23 December 2026 · n8n Community",
+      "u": "https://community.n8n.io/t/security-update-23-december-2026/339735"
+     },
+     {
+      "t": "Onfleet Node Allows Members to Execute Code in the Main Process · GHSA-74cg-w924-5fhq",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-74cg-w924-5fhq"
+     },
+     {
+      "t": "Block specific nodes · n8n Docs",
+      "u": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/block-specific-nodes"
+     },
+     {
+      "t": "n8n 2.50.19: nodes.config.ts",
+      "u": "https://github.com/n8n-io/n8n/blob/n8n%402.50.19/packages/%40n8n/config/src/configs/nodes.config.ts"
+     },
+     {
+      "t": "Security Advisories · n8n-io/n8n",
+      "u": "https://github.com/n8n-io/n8n/security/advisories"
+     },
+     {
+      "t": "Code Node HTTP Request Agent Options Allow Members to Execute Code on the Host · GHSA-2mww-g3mx-q2gq",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-2mww-g3mx-q2gq"
+     },
+     {
+      "t": "Edit Image Node Color Parameters Allow Members to Execute Code on the Host · GHSA-grmv-q83v-hvpr",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-grmv-q83v-hvpr"
+     },
+     {
+      "t": "Binary Data in Expressions Exposes Main-Process Memory · GHSA-35pc-7m6h-6c56",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-35pc-7m6h-6c56"
+     },
+     {
+      "t": "SQL Injection via Query Values in the MySQL Node When NO_BACKSLASH_ESCAPES Is Enabled · GHSA-w8hp-vwfm-fppx",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-w8hp-vwfm-fppx"
+     },
+     {
+      "t": "External Secrets Project Restrictions Not Enforced When Testing or Connecting Credentials · GHSA-73vr-6rfj-jg48",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-73vr-6rfj-jg48"
+     },
+     {
+      "t": "Disabling Community Packages Does Not Stop Their Installation or Loading · GHSA-p92p-r46p-g8gw",
+      "u": "https://github.com/n8n-io/n8n/security/advisories/GHSA-p92p-r46p-g8gw"
+     },
+     {
+      "t": "n8n 2.50.19: community-packages.module.ts",
+      "u": "https://github.com/n8n-io/n8n/blob/n8n%402.50.19/packages/cli/src/modules/community-packages/community-packages.module.ts"
+     },
+     {
+      "t": "n8nio/n8n tags · Docker Hub",
+      "u": "https://hub.docker.com/r/n8nio/n8n/tags"
+     },
+     {
+      "t": "n8n · npm",
+      "u": "https://www.npmjs.com/package/n8n?activeTab=versions"
+     },
+     {
+      "t": "Today we're releasing n8n version 3.0.0 BETA · n8n Blog",
+      "u": "https://blog.n8n.io/introducing-n8n-v3/"
+     },
+     {
+      "t": "Update n8n · n8n Docs",
+      "u": "https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/update-n8n"
+     }
+    ]
+   }
+  },
+  {
    "id": "https://hongdam.net/studio/notes/better-auth-phone-fix-leaves-old-numbers-one-sql-line/",
    "url": "https://hongdam.net/studio/notes/better-auth-phone-fix-leaves-old-numbers-one-sql-line/",
    "title": "Better Auth's phone sign-in fix leaves old numbers in place: 1.7.16 needs one line of SQL",
@@ -1493,61 +1576,6 @@
      {
       "t": "Finish an app an AI tool wrote · Hongdam",
       "u": "https://hongdam.net/web/vibe/"
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://hongdam.net/studio/notes/workers-ai-retired-models-14-answer-410-two-still-reply/",
-   "url": "https://hongdam.net/studio/notes/workers-ai-retired-models-14-answer-410-two-still-reply/",
-   "title": "Workers AI retired 16 models on 20 November: 14 answer 410, two still reply",
-   "summary": "We called each retired model on 23 November. Fourteen fail on every call with error code 5028, streamed or not. Llama 3.2 3B and Gemma 2B LoRA answered 14 of 14. A check that needs no token, and a spare model in the call.",
-   "content_html": "<p>Cloudflare's Workers AI retired 16 language models on 20 November 2026 <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. On 23 November we called each of them four times through the OpenAI-compatible endpoint. Fourteen answered HTTP 410 with error code 5028 on 56 of 56 calls, in a median of 0.15 seconds. Two answered every call with a normal reply: <code>@cf/meta/llama-3.2-3b-instruct</code> and <code>@cf/google/gemma-2b-it-lora</code>, 14 of 14 each, though both pages read \"Deprecated 11/20/2026\" <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup><sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup>.</p>\n<p>An app that names one of the fourteen has failed on every model call since 20 November. The notice gives the date and no hour <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>.</p>\n<h2 id=\"the-refusal-names-the-model-and-the-date\">The refusal names the model and the date</h2>\n<p>HTTP 410 is the web's status for a thing removed on purpose. The body for a retired model:</p>\n<div class=\"code\"><pre data-lang=\"json\"><code>{&quot;errors&quot;:[{&quot;message&quot;:&quot;AiError: Model has been deprecated: @cf/zai-org/glm-5.3-flash was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (…request id…)&quot;,&quot;code&quot;:5028}],&quot;success&quot;:false,&quot;result&quot;:{},&quot;messages&quot;:[]}</code></pre></div>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Model id sent</th><th scope=\"col\">HTTP status</th><th scope=\"col\">Error code</th><th scope=\"col\">Calls</th><th scope=\"col\">Seconds</th></tr></thead><tbody><tr><th scope=\"row\">One of 14 retired ids</th><td data-h=\"HTTP status\">410</td><td data-h=\"Error code\">5028</td><td data-h=\"Calls\">56 of 56</td><td data-h=\"Seconds\">0.15 median, 0.12 to 0.44</td></tr><tr><th scope=\"row\">Llama 3.2 3B, Gemma 2B LoRA (retired)</th><td data-h=\"HTTP status\">200</td><td data-h=\"Error code\">none</td><td data-h=\"Calls\">28 of 28</td><td data-h=\"Seconds\">0.23 to 1.33</td></tr><tr><th scope=\"row\">An invented id, a misspelt id</th><td data-h=\"HTTP status\">400</td><td data-h=\"Error code\">5007</td><td data-h=\"Calls\">3 of 3</td><td data-h=\"Seconds\">0.18 to 1.16</td></tr></tbody></table></div>\n<p>Both codes match Cloudflare's error table: 5028 \"Model deprecated\" with 410, 5007 \"No such model\" with 400 <sup class=\"ref\"><a href=\"#s2\" aria-label=\"source 2\">2</a></sup>. A retired id and a typing mistake get different answers, so a log line can tell them apart.</p>\n<p>With <code>&quot;stream&quot;: true</code> (the reply sent word by word), the 410 came as the HTTP status with the same JSON body, before any stream opened: 14 of 14. Code that checks the status before reading the stream catches it.</p>\n<p>The OpenAI client libraries retry connection errors and statuses 408, 409, 429 and 500 and above, twice by default <sup class=\"ref\"><a href=\"#s6\" aria-label=\"source 6\">6</a></sup>. 410 is outside that list, so the first call raises the error. An app that catches every error and prints \"try again later\" now prints it on every request, and the cause sits in the log.</p>\n<h2 id=\"two-retired-models-still-answer\">Two retired models still answer</h2>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Model</th><th scope=\"col\">Calls answered</th><th scope=\"col\">Time span, Bangkok</th><th scope=\"col\">Docs page</th></tr></thead><tbody><tr><th scope=\"row\"><code>@cf/meta/llama-3.2-3b-instruct</code></th><td data-h=\"Calls answered\">14 of 14</td><td data-h=\"Time span, Bangkok\">10:13 to 10:18</td><td data-h=\"Docs page\">Deprecated 11/20/2026 <sup class=\"ref\"><a href=\"#s3\" aria-label=\"source 3\">3</a></sup></td></tr><tr><th scope=\"row\"><code>@cf/google/gemma-2b-it-lora</code></th><td data-h=\"Calls answered\">14 of 14</td><td data-h=\"Time span, Bangkok\">10:13 to 10:18</td><td data-h=\"Docs page\">Deprecated 11/20/2026 <sup class=\"ref\"><a href=\"#s4\" aria-label=\"source 4\">4</a></sup></td></tr></tbody></table></div>\n<p>The replies carried text and a usage block with token counts. Both models accept LoRA adapters (small add-on weights from fine-tuning). So do <code>gemma-7b-it-lora</code>, <code>llama-2-7b-chat-hf-lora</code> and <code>qwq-32b</code>, which returned 410, so the adapter flag does not explain it. The notice lists both among the 16 and names no exception <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. The cause is unknown, and so is the day they stop. We called from one account in Thailand.</p>\n<p>All 16 model pages show \"Deprecated\" and the date, and the pricing page still lists retired models with their prices <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup>. A price on that page is not a sign that a model answers.</p>\n<h2 id=\"find-retired-ids-without-a-token\">Find retired ids without a token</h2>\n<p>The docs serve each model page as plain text at <code>…/models/&lt;name&gt;/index.md</code>. This script lists every Workers AI id in a project and reads its page:</p>\n<div class=\"code\"><pre data-lang=\"bash\"><code>grep -rhoE &#x27;@(cf|hf)/[A-Za-z0-9._/-]+&#x27; . --include=&#x27;*.js&#x27; --include=&#x27;*.ts&#x27; --include=&#x27;*.py&#x27; \\\n  --include=&#x27;*.toml&#x27; --include=&#x27;*.json&#x27; --include=&#x27;*.jsonc&#x27; --exclude-dir=node_modules | sort -u |\nwhile read -r id; do\n  page=&quot;https://developers.cloudflare.com/workers-ai/models/${id##*/}/index.md&quot;\n  when=$(curl -s &quot;$page&quot; | grep -m1 -oE &#x27;Deprecated[^0-9]{0,12}[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}&#x27;)\n  echo &quot;${when:-in service or no page}  $id&quot;\ndone</code></pre></div>\n<p>Run on a test file with four ids on 23 November 2026:</p>\n<div class=\"code\"><pre data-lang=\"text\"><code>in service or no page  @cf/google/gemma-4-26b-a4b-it\nDeprecated | 11/20/2026  @cf/meta/llama-3.2-3b-instruct\nDeprecated | 11/20/2026  @cf/moonshotai/kimi-k2.6\nDeprecated | 11/20/2026  @cf/zai-org/glm-5.3-flash</code></pre></div>\n<p>Ids stored in a dashboard variable or a database are outside its reach. Pages showed the date before 20 November too: our 20 November note read the Llama 3.2 pages as listed for retirement that day. Run weekly, the script reports the next round while its date is still ahead.</p>\n<h2 id=\"a-spare-model-in-the-call\">A spare model in the call</h2>\n<div class=\"code\"><pre data-lang=\"python\"><code>import json, os, urllib.request, urllib.error\n\nURL = f&quot;https://api.cloudflare.com/client/v4/accounts/{os.environ[&#x27;CF_ACCOUNT_ID&#x27;]}/ai/v1/chat/completions&quot;\nTOKEN = os.environ[&quot;CF_API_TOKEN&quot;]\nMODELS = [&quot;@cf/zai-org/glm-5.3-flash&quot;, &quot;@cf/google/gemma-4-26b-a4b-it&quot;]   # first choice, then the spare\n\ndef ask(prompt):\n    for model in MODELS:\n        body = {&quot;model&quot;: model, &quot;max_tokens&quot;: 200, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}]}\n        req = urllib.request.Request(URL, json.dumps(body).encode(),\n                                     {&quot;Authorization&quot;: f&quot;Bearer {TOKEN}&quot;, &quot;Content-Type&quot;: &quot;application/json&quot;})\n        try:\n            reply = json.load(urllib.request.urlopen(req, timeout=120))\n            return model, reply[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]\n        except urllib.error.HTTPError as e:\n            errors = json.loads(e.read() or b&quot;{}&quot;).get(&quot;errors&quot;) or [{}]\n            if e.code == 410 and errors[0].get(&quot;code&quot;) == 5028:\n                print(&quot;RETIRED:&quot;, errors[0].get(&quot;message&quot;))    # send this line to your alerts\n                continue\n            raise\n    raise RuntimeError(&quot;every model in MODELS is retired&quot;)</code></pre></div>\n<p>Tested 23 November 2026 with the retired GLM-5.3 Flash first: it printed the RETIRED line and returned Gemma 4 26B's answer. The spare costs one extra call of about 0.15 seconds per request until someone edits the list. The spare is a different model, and its answers differ; our 9 November note measured the two small replacements on ten tasks <sup class=\"ref\"><a href=\"#s8\" aria-label=\"source 8\">8</a></sup>.</p>\n<p>Cloudflare's AI Gateway has the same idea without code: its Universal endpoint takes a list of steps and by default moves to the next when a model request returns an error <sup class=\"ref\"><a href=\"#s7\" aria-label=\"source 7\">7</a></sup>. The page names no status codes, and we did not test it with a 410.</p>\n<h2 id=\"one-named-replacement-took-11-to-54-seconds-for-\">One named replacement took 11 to 54 seconds for one word</h2>\n<p>The notice names four models to move to <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. Each got the prompt \"Reply with the one word: ok\".</p>\n<div class=\"tbl\"><table><thead><tr><th scope=\"col\">Replacement</th><th scope=\"col\">Calls</th><th scope=\"col\">Seconds per call</th></tr></thead><tbody><tr><th scope=\"row\">DeepSeek V4.1 Flash 1017</th><td data-h=\"Calls\">2</td><td data-h=\"Seconds per call\">1.3, 1.0 (streamed)</td></tr><tr><th scope=\"row\">GLM-5.3</th><td data-h=\"Calls\">1</td><td data-h=\"Seconds per call\">1.0</td></tr><tr><th scope=\"row\">Gemma 4 26B</th><td data-h=\"Calls\">1</td><td data-h=\"Seconds per call\">1.5</td></tr><tr><th scope=\"row\">Qwen3.8 27B</th><td data-h=\"Calls\">4</td><td data-h=\"Seconds per call\">54.5, 28.4, 14.4, 11.5</td></tr></tbody></table></div>\n<p>Qwen3.8 27B wrote a line of reasoning (the working a model writes before its answer) and then \"ok\", 33 output tokens in the first call. Why that took 54 seconds is unknown; the four calls ran within four minutes and each was faster than the one before. A chat that moved to it on 20 November may feel slower for a reason outside the app's code. Time your own prompt before choosing.</p>\n<h2 id=\"how-we-measured\">How we measured</h2>\n<p>97 calls between 10:13 and 10:18 Bangkok time on 23 November 2026, through Workers AI's chat completions endpoint, one account, from Thailand. Each of the 16 retired ids: three plain calls and one streamed. The two that answered: ten more plain calls each. Five calls to the four replacements, three to two invented ids, three more to Qwen3.8 27B, and two for the spare-model test. The prompt asked for one word, with 40 output tokens allowed. Seconds are whole-call times from our machine. The 97 calls cost under US$0.01 at list prices <sup class=\"ref\"><a href=\"#s5\" aria-label=\"source 5\">5</a></sup>. Not tested: the Workers binding (<code>env.AI.run()</code>), the <code>/ai/run/</code> path, AI Gateway, and the eight retired image, speech and embedding models in the same notice <sup class=\"ref\"><a href=\"#s1\" aria-label=\"source 1\">1</a></sup>. Hongdam moves an assistant to a new model by running the customer's own prompts on the candidates first <sup class=\"ref\"><a href=\"#s9\" aria-label=\"source 9\">9</a></sup>.</p>",
-   "date_published": "2026-11-23T06:00:00+07:00",
-   "tags": [
-    "models"
-   ],
-   "language": "en",
-   "image": "https://hongdam.net/og/studio/n/workers-ai-retired-models-14-answer-410-two-still-reply.jpg",
-   "_hongdam": {
-    "title_th": "Workers AI เลิกให้บริการ 16 โมเดลเมื่อ 20 พฤศจิกายน: 14 โมเดลตอบ HTTP 410 ภายใน 0.15 วินาที อีกสองโมเดลยังตอบตามปกติ",
-    "summary_th": "เราเรียกโมเดลที่ถูกเลิกให้บริการทุกตัวเมื่อ 23 พฤศจิกายน 14 โมเดลตอบ error code 5028 ทุกครั้ง ทั้งแบบ stream และไม่ stream ส่วน Llama 3.2 3B กับ Gemma 2B LoRA ยังตอบครบ 14 จาก 14 ครั้ง พร้อมสคริปต์ตรวจชื่อโมเดลในโค้ดโดยไม่ต้องใช้ token และโค้ดสลับไปโมเดลสำรอง",
-    "sources": [
-     {
-      "t": "Planned model deprecations on Workers AI · Cloudflare changelog, 5 November 2026",
-      "u": "https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/"
-     },
-     {
-      "t": "Errors · Cloudflare Workers AI docs",
-      "u": "https://developers.cloudflare.com/workers-ai/platform/errors/"
-     },
-     {
-      "t": "llama-3.2-3b-instruct · Cloudflare Workers AI docs",
-      "u": "https://developers.cloudflare.com/workers-ai/models/llama-3.2-3b-instruct/"
-     },
-     {
-      "t": "gemma-2b-it-lora · Cloudflare Workers AI docs",
-      "u": "https://developers.cloudflare.com/workers-ai/models/gemma-2b-it-lora/"
-     },
-     {
-      "t": "Pricing · Cloudflare Workers AI docs",
-      "u": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
-     },
-     {
-      "t": "openai-python README, Retries · GitHub",
-      "u": "https://github.com/openai/openai-python/blob/main/README.md"
-     },
-     {
-      "t": "Fallbacks · Cloudflare AI Gateway docs",
-      "u": "https://developers.cloudflare.com/ai-gateway/configuration/fallbacks/"
-     },
-     {
-      "t": "GLM-5.3 Flash's replacements: Gemma 4 26B costs less per task, Qwen3.8 27B 3.6 times more · Hongdam Studio",
-      "u": "https://hongdam.net/studio/notes/glm-5-3-flash-replacements-gemma-4-qwen-3-8-measured/"
-     },
-     {
-      "t": "Buy · Hongdam",
-      "u": "https://hongdam.net/buy/?c=ai-assistant"
      }
     ]
    }
